@@ -29,7 +29,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.55;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;min-height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:.97rem;line-height:1.55;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;min-height:100%}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:80;background:var(--forest-ink)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -50,6 +50,33 @@ p{margin:0}
 .utility .mode button{border:0;background:transparent;color:#d9e4da;padding:3px 8px;border-radius:4px;font-size:.78rem;font-weight:500}
 .utility .mode button[aria-pressed="true"]{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
 @media (max-width:620px){.utility .demo-note{display:none}.utility .wrap{justify-content:flex-end}}
+.a11y{display:flex;gap:2px;align-items:center;margin-left:auto;margin-right:10px}
+.a11y button{border:0;background:transparent;color:#d9e4da;padding:3px 7px;border-radius:4px;font-size:.78rem;font-weight:600;line-height:1.2}
+.a11y button:hover{background:rgba(255,255,255,.12);color:#fff}
+.a11y button[aria-pressed="true"]{background:rgba(255,255,255,.2);color:#fff}
+.a11y .sep{width:1px;height:14px;background:rgba(255,255,255,.25);margin:0 4px}
+html.fs1{font-size:112.5%} html.fs2{font-size:125%}
+html.hc{--forest:#ffe14d;--forest-2:#ffe14d;--forest-ink:#fff;--sage:#fff;--sage-2:#fff;--sage-soft:#000;--paper:#000;--white:#000;--beige:#000;--line:#fff;--line-2:#fff;--ink:#fff;--muted:#fff;--faint:#e6e6e6;--gold:#ffe14d;--gold-soft:#000;--alert:#ff8a73;--alert-soft:#000;--warn:#ffe14d;--warn-soft:#000;--info:#8fd3ff;--info-soft:#000}
+html.hc body{background:#000;color:#fff}
+html.hc a,html.hc .link-btn{color:#ffe14d!important;text-decoration:underline}
+html.hc .btn-primary,html.hc .btn-primary:hover{background:#ffe14d!important;color:#000!important;border-color:#ffe14d!important}
+html.hc .btn:not(.btn-primary):not(.on),html.hc .chip:not([aria-pressed="true"]),html.hc .tag:not(.official),html.hc .panel,html.hc .card,html.hc .modal,html.hc .popover,html.hc input,html.hc select,html.hc textarea{background-color:#000!important;color:#fff!important;border-color:#fff!important}
+html.hc .btn-primary *{color:#000!important}
+html.hc .avatar,html.hc .btn.on,html.hc .tag.official,html.hc .chip[aria-pressed="true"],html.hc .cat-list button[aria-pressed="true"],html.hc .opt.right .l,html.hc .access-card.prof .ai,html.hc .role-pill.prof,html.hc .trail-steps li.done .sn{color:#000!important;border-color:#ffe14d!important}
+html.hc body::before{background:#000}
+html.hc .alert,html.hc .alert *{color:#fff!important;border-color:#fff!important}
+html.hc .toast{background:#000!important;border:2px solid #fff;color:#fff}
+html.hc .logo b,html.hc h1,html.hc h2,html.hc h3,html.hc h4{color:#fff}
+html.hc .logo .mark rect{fill:#000;stroke:#fff}
+html.hc .tcover{filter:none}
+.a11y button{white-space:nowrap}
+html.hc .site-header,html.hc .utility,html.hc .site-footer{background:#000!important;border-color:#fff}
+html.hc .tcover{outline:1px solid #fff}
+html.hc :focus-visible{outline:3px solid #ffe14d!important}
+.privacy h3{font-size:1rem;margin:14px 0 4px}
+.privacy p,.privacy li{font-size:.9rem}
+.privacy ul{margin:4px 0;padding-left:18px}
+@media (max-width:620px){.a11y{margin-left:0}}
 .site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:var(--white);border-bottom:1px solid var(--line)}
 .site-header .wrap{display:flex;align-items:center;gap:22px;min-height:66px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--forest-ink);flex:none;border:0;background:none;padding:0}
@@ -556,8 +583,17 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background
 </style>
 <div class="utility"><div class="wrap">
   <span class="demo-note">Protótipo demonstrativo · os estudantes, a turma e os resultados exibidos são fictícios</span>
+  <div class="a11y" role="group" aria-label="Acessibilidade">
+    <button type="button" id="a11yMinus" aria-label="Diminuir letra">A−</button>
+    <button type="button" id="a11yPlus" aria-label="Aumentar letra">A+</button>
+    <span class="sep" aria-hidden="true"></span>
+    <button type="button" id="a11yHc" aria-pressed="false">Alto contraste</button>
+    <span class="sep" aria-hidden="true"></span>
+    <button type="button" data-act="privacy">Privacidade</button>
+  </div>
   <div class="mode" id="sessionBar"></div>
 </div></div>
+<div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div>
 <header class="site-header">
   <div class="wrap">
     <button type="button" class="logo" data-act="go-home" aria-label="Entrelinhas, página inicial">
@@ -1260,6 +1296,7 @@ function pageLogin(role){
         <div class="field"><label for="f_luser">Usuário ou e-mail</label><input id="f_luser" class="input" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"><span class="err" id="e_luser"></span></div>
         <div class="field"><label for="f_lpass">Senha</label><div class="pw-wrap"><input id="f_lpass" class="input" type="password" autocomplete="current-password"><button type="button" data-act="pw-toggle" aria-controls="f_lpass" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button></div><span class="err" id="e_lpass"></span></div>
         <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Entrar</button>
+        <p class="small muted" style="margin:0">Ao entrar, você concorda com o uso dos seus dados escolares para fins pedagógicos. <button type="button" class="link-btn" data-act="privacy" style="font-size:inherit;padding:0">Veja como cuidamos da sua privacidade</button>.</p>
       </form>
       <p class="small muted">${role==='aluno'?'É professor?':'É estudante?'} <a href="#${ROLES[other].login}">Acesse a ${ROLES[other].area}</a>.</p>
     </section>
@@ -1297,7 +1334,7 @@ function bindLogin(role){
   });
 }
 function renderFooter(){
-  const about = `<div><h4>Sobre o protótipo</h4><ul><li><button type="button" data-act="about">Dados, armazenamento e limitações</button></li>${session&&!isProf()?`<li><button type="button" data-act="rules">Como funciona a pontuação</button></li>`:''}${session?`<li><button type="button" data-act="reset">Restaurar dados de demonstração</button></li><li><button type="button" data-act="logout">Encerrar sessão</button></li>`:''}</ul></div>`;
+  const about = `<div><h4>Sobre o protótipo</h4><ul><li><button type="button" data-act="about">Dados, armazenamento e limitações</button></li><li><button type="button" data-act="privacy">Privacidade e proteção de dados (LGPD)</button></li><li><button type="button" data-act="a11y-info">Acessibilidade</button></li>${session&&!isProf()?`<li><button type="button" data-act="rules">Como funciona a pontuação</button></li>`:''}${session?`<li><button type="button" data-act="reset">Restaurar dados de demonstração</button></li><li><button type="button" data-act="logout">Encerrar sessão</button></li>`:''}</ul></div>`;
   const links = (title, list) => `<div><h4>${title}</h4><ul>${list.map(([r,l])=>`<li><button type="button" data-act="go" data-to="${r}">${l}</button></li>`).join('')}</ul></div>`;
   const cols = !session ? links('Acesso', [['entrada','Página inicial'],['login-aluno','Área do Estudante'],['login-prof','Área do Professor']])
     : isProf() ? links('Área do Professor', [['prof-turmas','Minhas Turmas'], ...(ui.classId ? PROF_CLASS_PAGES.map(([r,l])=>[`${r}/${ui.classId}`, `${l} · ${CLASS_BY_ID[ui.classId].name}`]) : []), ['prof-recursos','Recursos pedagógicos']])
@@ -2051,6 +2088,53 @@ function openRules(){
     <dt>Metas diárias e semanais</dt><dd>conforme a meta</dd><dt>Meta de longo prazo alcançada</dt><dd>+${XP_RULES.achievementMarks} marcadores</dd></dl>
   <p class="xs muted">A cada 100 pontos você avança um nível. Marcadores registram as metas cumpridas.</p>` });
 }
+/* ---------- Acessibilidade (eMAG): tamanho da letra, alto contraste e VLibras ---------- */
+const A11Y_KEY = 'entrelinhas.a11y';
+let a11y = (()=>{ try{ return Object.assign({ fs:0, hc:false }, JSON.parse(localStorage.getItem(A11Y_KEY)||'{}')); }catch(e){ return { fs:0, hc:false }; } })();
+function applyA11y(){
+  const h = document.documentElement;
+  h.classList.toggle('fs1', a11y.fs===1); h.classList.toggle('fs2', a11y.fs===2); h.classList.toggle('hc', !!a11y.hc);
+  const b = document.getElementById('a11yHc'); if(b) b.setAttribute('aria-pressed', String(!!a11y.hc));
+  const mi = document.getElementById('a11yMinus'), pl = document.getElementById('a11yPlus');
+  if(mi) mi.disabled = a11y.fs===0; if(pl) pl.disabled = a11y.fs===2;
+  try{ localStorage.setItem(A11Y_KEY, JSON.stringify(a11y)); }catch(e){}
+}
+document.getElementById('a11yMinus').addEventListener('click', ()=>{ a11y.fs = Math.max(0, a11y.fs-1); applyA11y(); });
+document.getElementById('a11yPlus').addEventListener('click', ()=>{ a11y.fs = Math.min(2, a11y.fs+1); applyA11y(); });
+document.getElementById('a11yHc').addEventListener('click', ()=>{ a11y.hc = !a11y.hc; applyA11y(); });
+applyA11y();
+(function loadVLibras(){
+  const s = document.createElement('script');
+  s.src = 'https://vlibras.gov.br/app/vlibras-plugin.js'; s.async = true;
+  s.onload = ()=>{ try{ new window.VLibras.Widget('https://vlibras.gov.br/app'); }catch(e){} };
+  s.onerror = ()=>{ const w = document.querySelector('[vw]'); if(w) w.remove(); };
+  document.body.appendChild(s);
+})();
+
+/* ---------- Privacidade (LGPD) ---------- */
+function openPrivacy(){
+  openModal({ title:'Privacidade e proteção de dados', wide:true, body:`<div class="privacy">
+  <p>O Entrelinhas é usado por estudantes do Ensino Médio, em sua maioria menores de idade. Por isso, seguimos a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018), em especial o artigo 14, que trata dos dados de crianças e adolescentes: coletamos o mínimo necessário, sempre no melhor interesse do estudante.</p>
+  <h3>Quais dados guardamos</h3>
+  <ul><li><b>Identificação escolar:</b> nome, escola, turma e série.</li>
+  <li><b>Leitura:</b> livros na estante, páginas lidas, tempo de leitura e empréstimos.</li>
+  <li><b>Aprendizagem:</b> respostas às trilhas, aos desafios do dia e às questões de vestibular, com os pontos e metas alcançadas.</li></ul>
+  <p>Não pedimos CPF, endereço, telefone, foto ou localização, e não há anúncios.</p>
+  <h3>Para que usamos</h3>
+  <ul><li>Mostrar ao estudante o próprio progresso e sugerir próximas leituras.</li>
+  <li>Dar ao professor da turma uma visão do que precisa ser reforçado, para planejar as aulas.</li>
+  <li>Gerar indicadores da escola e da rede em números agregados, sem identificar estudantes.</li></ul>
+  <h3>Quem vê os dados</h3>
+  <ul><li>O estudante vê os próprios dados.</li><li>O professor vê apenas as turmas em que leciona.</li><li>Gestores da escola e da secretaria veem apenas totais e médias.</li></ul>
+  <p>Os dados não são vendidos nem compartilhados com empresas, e não são usados para publicidade ou para criar perfis comerciais.</p>
+  <h3>Consentimento e direitos</h3>
+  <p>O uso pela escola é autorizado pelos responsáveis no momento da matrícula ou adesão. Estudantes e responsáveis podem pedir, a qualquer momento, acesso, correção ou exclusão dos dados, falando com a escola ou com o encarregado de dados da secretaria de educação.</p>
+  <h3>Por quanto tempo</h3>
+  <p>Os dados ficam guardados enquanto o estudante estiver matriculado e são apagados ou anonimizados ao final do vínculo com a escola.</p>
+  <div class="panel" style="margin-top:14px"><b>Neste protótipo</b><p class="small" style="margin-top:4px">Os estudantes e turmas são fictícios. Tudo fica salvo apenas no armazenamento local deste navegador, sem servidor, e pode ser apagado em “Restaurar dados de demonstração”. O texto acima é a política proposta para a versão oficial, a ser validada pela secretaria de educação.</p></div>
+  </div>` });
+}
+
 function openAbout(){
   openModal({ title:'Sobre o protótipo', body:`<p><b>Entrelinhas</b> · literatura, conhecimento e desenvolvimento da leitura. Protótipo funcional que roda inteiramente no navegador.</p>
   <ul class="small stack" style="margin:0;padding-left:18px;gap:6px">
@@ -2059,7 +2143,7 @@ function openAbout(){
     <li><b>Login:</b> simulado no navegador para demonstrar o fluxo de acesso e a separação entre estudantes e professores. Não é um sistema de segurança real; a sessão fica guardada apenas nesta aba e termina ao clicar em “Sair” ou ao fechar a aba.</li>
     <li><b>Turmas:</b> a área do professor reúne 15 turmas fictícias (1º, 2º e 3º anos, A a E), cada uma com estudantes próprios. Os dados ficam numa estrutura única no código, pronta para ser trocada por um banco de dados.</li>
     <li><b>Integração estudante → professor:</b> a área do professor combina dados demonstrativos da turma com o que é feito na área do estudante neste navegador.</li>
-    <li><b>Vestibulares:</b> as listas da FUVEST 2027 e da Unicamp 2027 a 2029 foram conferidas em outubro de 2026 em fontes que as reproduzem; as obras literárias do PAS 1 (subprograma 2026-2028) foram conferidas em dezembro de 2026 no documento do Cebraspe. As perguntas de vestibular são elaboradas pela equipe, no estilo de cada prova. Confirme sempre no edital oficial.</li>
+    <li><b>Vestibulares:</b> as listas da FUVEST 2027 e da Unicamp 2027 a 2029 foram conferidas em outubro de 2026 em fontes que as reproduzem; as obras literárias do PAS 1 (subprograma 2026-2028) foram conferidas em dezembro de 2026 no documento do Cebraspe. O banco de perguntas reúne questões oficiais do ENEM 2023 (com gabarito do INEP) e questões elaboradas pela equipe no estilo de cada prova, sempre identificadas. Confirme sempre no edital oficial.</li>
     <li><b>Capas:</b> buscadas no acervo aberto da Open Library quando há internet; sem capa disponível, aparece uma composição tipográfica própria. Os direitos das capas pertencem às editoras; numa versão oficial, o ideal é usar capas autorizadas pelas editoras ou pelo MEC Livros.</li>
     <li><b>Lembretes:</b> aparecem apenas dentro da plataforma; não há integração com sistemas escolares.</li></ul>
   <div class="panel" style="background:var(--alert-soft);border-color:#e6bfb3"><b>Recomeçar a demonstração</b><p class="small" style="margin:4px 0 10px">Apaga livros, sessões, pontos e respostas salvos neste navegador e restaura os exemplos iniciais.</p><button type="button" class="btn btn-danger btn-sm" data-act="reset">Restaurar dados de demonstração</button></div>` });
@@ -2760,7 +2844,7 @@ const actions = {
   'read-now': el => openReadNow(el.dataset.id), 'quiz': () => openQuickQuiz(), 'challenge': () => openChallenge(), 'streak': () => openStreak(),
   'go-metas': () => { go('desafios'); setTimeout(()=>{ const e=document.getElementById('metas'); e&&e.scrollIntoView({behavior:'smooth',block:'start'}); },80); },
   'go-conquistas': () => { const e=document.getElementById('conquistas'); e&&e.scrollIntoView({behavior:'smooth',block:'start'}); },
-  'notifs': () => openNotifs(), 'rules': () => openRules(), 'about': () => { closePopovers(); openAbout(); },
+  'notifs': () => openNotifs(), 'rules': () => openRules(), 'about': () => { closePopovers(); openAbout(); }, 'privacy': () => { closePopovers(); openPrivacy(); }, 'a11y-info': () => openModal({ title:'Acessibilidade', body:`<p>O Entrelinhas segue as recomendações do eMAG (Modelo de Acessibilidade em Governo Eletrônico).</p><ul class="small stack" style="margin:8px 0 0;padding-left:18px;gap:6px"><li><b>Tamanho da letra:</b> use A+ e A− no topo da página.</li><li><b>Alto contraste:</b> botão “Alto contraste” no topo da página. A escolha fica salva neste navegador.</li><li><b>Libras:</b> o tradutor VLibras, do Governo Federal, aparece no canto da tela e traduz textos selecionados para Libras.</li><li><b>Teclado e leitores de tela:</b> todas as funções podem ser usadas pelo teclado, com foco visível, rótulos e textos alternativos.</li></ul>` }),
   'reset': () => confirmBox({ title:'Restaurar demonstração?', text:'Livros, sessões, pontos, respostas e planejamento salvos neste navegador serão substituídos pelos dados de exemplo.', okLabel:'Restaurar', danger:true, onOk:()=>{ while(modalStack.length) closeModal(); state = buildDemo(); save(); render(); toast('Dados de demonstração restaurados.'); } }),
   'student': el => openStudent(el.dataset.id), 'reco': el => openReco(el.dataset.id),
   'reco-st': el => { const cid = currentClass(); if(!cid) return; const key = recoKey(cid, el.dataset.id), st = el.dataset.st; if(state.recos[key]===st && !el.dataset.close) delete state.recos[key]; else state.recos[key] = st; save(); render(); toast(state.recos[key]? `${st==='planejada'?'Atividade marcada como planejada':'Atividade marcada como realizada'} para a turma ${CLASS_BY_ID[cid].name}.` : 'Marcação removida.'); },
@@ -2783,7 +2867,7 @@ const actions = {
   'plan': el => { const id = el.dataset.id; if(state.planning[id]) delete state.planning[id]; else state.planning[id] = today(); save(); render(); toast(state.planning[id]?'Recurso adicionado ao planejamento.':'Recurso removido do planejamento.'); }
 };
 /* Permissão por ação: além das rotas, cada ação da interface só executa para o perfil autorizado */
-const PUBLIC_ACTS = new Set(['go','go-home','menu','close-modal','about','pw-toggle','fill-demo']);
+const PUBLIC_ACTS = new Set(['go','go-home','menu','close-modal','about','privacy','a11y-info','pw-toggle','fill-demo']);
 const SHARED_ACTS = new Set(['profile','work','reset','logout']);
 const PROF_ACTS = new Set(['student','reco','reco-st','res-filter','res-go','plan','ct-year','filter-inc','gtab','tr-bim','tr-create','tr-st-add','tr-st-del','tr-q-add','tr-q-edit','tr-q-del']);
 function actionAllowed(act){
