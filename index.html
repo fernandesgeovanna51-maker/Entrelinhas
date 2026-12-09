@@ -519,6 +519,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 /* ---------- Atualização: trilhas do bimestre, vestibulares e redes públicas ---------- */
+.tcover{position:relative;overflow:hidden}
+.tcover .tc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .diff-box{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .diff-box>div{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--white);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
 .diff-box>div.on{border-color:var(--forest);background:var(--sage-soft)}
@@ -782,6 +784,15 @@ const VEST_Q = [
   { id:'v9', exam:'fuvest', skill:'contexto', work:'w_ba', text:'Primeiro romance publicado por uma mulher moçambicana, Balada de Amor ao Vento, de Paulina Chiziane, narra o amor de Sarnau e Mwando em meio às tradições do sul de Moçambique.', q:'Um tema central da obra é:', opts:['a conquista espacial.','a tensão entre tradição, colonialismo e autonomia feminina.','a vida nas grandes cidades europeias.','a guerra de Troia.'], a:1, exp:'O romance discute casamento imposto, poligamia e o lugar da mulher, num Moçambique marcado pela tradição e pelo colonialismo.' },
   { id:'v10', exam:'unicamp', skill:'inferencia', work:'w_mp', text:'“Não tive filhos, não transmiti a nenhuma criatura o legado da nossa miséria.” (Machado de Assis, Memórias Póstumas de Brás Cubas, capítulo “Das negativas”).', q:'No fecho do romance, a frase de Brás Cubas expressa:', opts:['otimismo diante da vida.','uma visão pessimista e irônica da condição humana.','arrependimento por não ter estudado.','alegria por ter muitos herdeiros.'], a:1, exp:'O narrador transforma uma ausência em “saldo positivo”, porque vê a vida humana como miséria. É a ironia pessimista que marca o livro.' },
   { id:'v11', exam:'unicamp', skill:'inferencia', work:'w_od', text:'Nos contos de Olhos d’Água, Conceição Evaristo dá voz a personagens negras das periferias, num projeto literário que a autora chama de “escrevivência”.', q:'O termo “escrevivência” sugere uma escrita:', opts:['afastada da experiência de vida.','que nasce da vivência, sobretudo de mulheres negras, e a transforma em literatura.','feita apenas para concursos.','que imita os romances do século XIX.'], a:1, exp:'A palavra junta “escrever” e “vivência”: a experiência coletiva e pessoal é matéria da literatura.' },
+  /* Questões oficiais do ENEM 2023 (1º dia, caderno azul). Enunciado e alternativas como na prova;
+     o texto de apoio aparece resumido, com o trecho inicial quando possível. Texto completo: caderno oficial do INEP. */
+  { id:'e23q8', exam:'enem', official:'ENEM 2023 · 1º dia · caderno azul · questão 8', skill:'inferencia', text:'Texto de apoio (resumo): numa coluna, o escritor angolano J. E. Agualusa comenta uma antologia de poetas estrangeiros em Portugal e cita a poeta Maria Giulia Pinheiro, para quem a língua lusitana “é uma das mais violentas”. Fonte: AGUALUSA, J. E., O Globo, 2021 (adaptado).', q:'O texto de Agualusa tematiza o preconceito em relação ao português brasileiro. Com base no trecho citado pelo autor, infere-se que esse preconceito se deve', opts:['à dificuldade de consolidação da literatura brasileira em outros países.','aos diferentes graus de instrução formal entre os falantes de língua portuguesa.','à existência de uma língua ideal que alguns falantes lusitanos creem ser a falada em Portugal.','ao intercâmbio cultural que ocorre entre os povos dos diferentes países de língua portuguesa.','à distância territorial entre os falantes do português que vivem em Portugal e no Brasil.'], a:2, exp:'Gabarito oficial: C. O preconceito linguístico nasce da crença de que existe um português “correto”, o de Portugal, e de que as outras variedades seriam desvios. É um tema frequente no ENEM.' },
+  { id:'e23q14', exam:'enem', official:'ENEM 2023 · 1º dia · caderno azul · questão 14', skill:'inferencia', text:'Texto de apoio (resumo): no conto “Dão-Lalalão”, de Guimarães Rosa, os moradores do povoado do Ão se reúnem para ouvir Soropita recontar a novela do rádio. O trecho começa: “Do povoado do Ão, ou dos sítios perto, alguém precisava urgente de querer vir por escutar a novela do rádio.” Fonte: ROSA, J. G. Noites do sertão (Corpo de baile).', q:'Nesse trecho do conto, o gosto dos moradores do povoado por ouvir a novela de rádio recontada por Soropita deve-se ao(à)', opts:['qualidade do som do rádio.','estabilidade do enredo contado.','ineditismo do capítulo da novela.','jeito singular de falar aos ouvintes.','dificuldade de compreensão da história.'], a:3, exp:'Gabarito oficial: D. O encanto está no modo como Soropita reconta a história: a arte do contador, e não o rádio, prende os ouvintes.' },
+  { id:'e23q22', exam:'enem', official:'ENEM 2023 · 1º dia · caderno azul · questão 22', skill:'contexto', text:'Texto de apoio (resumo): em trecho de Ponciá Vicêncio, de Conceição Evaristo, Luandi canta a “cantiga de voltar”, que aprendeu com o pai. Os mais velhos diziam que os africanos a cantavam ao voltar da pesca, da caça ou de outras viagens. Luandi não entende as palavras, mas sabe que alguns negros mais velhos ainda falam aquela língua. A cantiga é alegre e fala de voltar para casa. Fonte: EVARISTO, C. Ponciá Vicêncio. Pallas, 2018.', q:'A leitura do texto permite reconhecer a “cantiga de voltar” como patrimônio linguístico que', opts:['representa a memória de uma língua africana extinta.','exalta a rotina executada por jovens afrodescendentes.','preserva a ancestralidade africana por meio da tradição oral.','resgata a musicalidade africana por meio de palavras inteligíveis.','remonta à tristeza dos negros mais velhos com saudade da África.'], a:2, exp:'Gabarito oficial: C. A cantiga passa de pai para filho, pela oralidade, e mantém viva a memória africana. A língua não está extinta: ainda há quem a fale.' },
+  { id:'e23q23', exam:'enem', official:'ENEM 2023 · 1º dia · caderno azul · questão 23', skill:'contexto', text:'Texto I (resumo): numa crônica, a narradora assiste a um episódio de Os Jetsons em que Jane Jetson dirige um carro voador entre piadas machistas sobre mulheres ao volante, e estranha que o futuro imaginado tenha avançado na tecnologia, mas não nas relações entre as pessoas (RIBEIRO, A. E., Rascunho, 2021). Texto II (resumo): num ensaio, M. R. Kehl explica que masculino e feminino foram definidos por oposição e que, até a segunda metade do século XIX, os homens ocupavam o espaço público e as mulheres ficavam restritas à vida privada (O Estado de S. Paulo, 2021).', q:'A representação da mulher apresentada no Texto I pode ser explicada pelo Texto II no que diz respeito à(às)', opts:['censura a formas de expressão femininas.','ausência da figura feminina na vida pública.','construções imaginárias cristalizadas na sociedade.','limitações inerentes às figuras femininas e masculinas.','dificuldade na atribuição de papéis masculinos e femininos.'], a:2, exp:'Gabarito oficial: C. O Texto II trata as diferenças de gênero como construções do imaginário social; o desenho animado reproduz esse estereótipo, mesmo num futuro tecnológico.' },
+  { id:'e23q29', exam:'enem', official:'ENEM 2023 · 1º dia · caderno azul · questão 29', skill:'figuras', text:'Texto de apoio (resumo): num conto de João Alphonsus, o narrador descreve um gato preto, gordo e preguiçoso (“Era um gato preto, como convinha a um cultor das boas letras”) e liga os ratos de Ouro Preto à Inconfidência, imaginando-os nas salas onde Tomás Antônio Gonzaga e os conjurados se reuniam e até perto da cabeça exposta de Tiradentes. Fonte: ALPHONSUS, J. Contos e novelas, 1976.', q:'Descrevendo seu gato, o narrador remete ao contexto e a protagonistas da Inconfidência para criar um efeito desconcertante centrado no', opts:['desenho imaginativo do casario colonial de Ouro Preto.','efeito de apagamento de limites entre ficção e realidade.','vínculo estabelecido entre animais urbanos e literatura.','questionamento sutil quanto à sanidade dos inconfidentes.','contraste entre austeridade pomposa e imagem repugnante.'], a:4, exp:'Gabarito oficial: E. O texto junta o tom solene da história nacional a imagens de ratos e de uma cabeça exposta: o choque entre o pomposo e o repugnante produz o efeito desconcertante.' },
+  { id:'e23q31', exam:'enem', official:'ENEM 2023 · 1º dia · caderno azul · questão 31', skill:'metaforas', text:'Texto de apoio (resumo): num poema de A vida submarina, de Ana Martins Marques, o eu lírico imagina cenários solenes e idealizados para o fim de um amor e os contrapõe a uma cena comum de café da manhã, em que o outro recolhe em silêncio as migalhas de pão da mesa posta para dois. Fonte: MARQUES, A. M. A vida submarina. Cia. das Letras, 2021.', q:'Nesse poema, a representação do sentimento amoroso recupera a tradição lírica, mas se ajusta à visão contemporânea ao', opts:['invocar o interlocutor para uma tomada de posição.','questionar a validade do envolvimento romântico.','diluir em banalidade a comoção de um amor frustrado.','transformar em paz as emoções conflituosas do casal.','condicionar a existência da paixão a espaços idealizados.'], a:2, exp:'Gabarito oficial: C. Detalhes do cotidiano (a toalha, as migalhas) tomam o lugar da grande cena dramática: o fim do amor aparece diluído na banalidade.' },
+  { id:'e23q43', exam:'enem', official:'ENEM 2023 · 1º dia · caderno azul · questão 43', skill:'metaforas', work:'w_dc', text:'Texto de apoio (resumo): trecho do discurso de Rui Barbosa na Academia Brasileira de Letras, em homenagem a Machado de Assis após sua morte. Começa assim: “A morte não extingue: transforma; não aniquila; renova; não divorcia: aproxima.” Ao longo do discurso aparecem imagens como “aliança de ouro” e “segundo noivado”. Fonte: BARBOSA, R. O adeus da Academia a Machado de Assis, 1962.', q:'Uma das características desse discurso de homenagem é a presença de', opts:['metáforas relacionadas à trajetória pessoal e criadora do homenageado.','recursos fonológicos empregados para a valorização do ritmo do texto.','frases curtas e diretas no relato de vida e da morte do homenageado.','contraposição de ideias presentes na obra do homenageado.','seleção vocabular representativa do sentimento de nostalgia.'], a:0, exp:'Gabarito oficial: A. As imagens de casamento (“aliança de ouro”, “segundo noivado”) são metáforas da vida e da obra de Machado.' },
   { id:'v12', exam:'unicamp', skill:'contexto', work:'w_kr', text:'Em A Vida Não É Útil, Ailton Krenak questiona a ideia de que a vida precisa ser útil e produtiva o tempo todo.', q:'A crítica do autor se volta principalmente contra:', opts:['a valorização do descanso.','a lógica do consumo e da produtividade que separa os humanos da natureza.','a existência das florestas.','a leitura de livros.'], a:1, exp:'Krenak propõe outra relação com a Terra e com o tempo, contra a ideia de progresso baseada em produzir e consumir sem limite.' }
 ];
 const ALLQ = {}; STAGES.forEach(s=>s.qs.forEach(q=>ALLQ[q.id]=q)); BANK.forEach(q=>ALLQ[q.id]=q); VEST_Q.forEach(q=>ALLQ[q.id]=q);
@@ -971,8 +982,8 @@ function grant(xp, marks){
 function pushEvent(icon, text, tag){ if(tag) state.events = state.events.filter(e=>e.tag!==tag); state.events.unshift({ id:uid('e'), icon, text, date:today(), read:false, tag:tag||null }); state.events = state.events.slice(0,30); }
 function checkAchievements(){
   const newly = [];
-  ACH.forEach(a=>{ if(!state.achievements[a.id] && a.prog()>=a.goal){ state.achievements[a.id]=today(); state.marks += XP_RULES.achievementMarks; pushEvent(a.icon, `Conquista: ${a.title}`); newly.push(a); } });
-  newly.forEach((a,i)=>setTimeout(()=>toast(`${ic('award')}<span>Conquista desbloqueada: <b>${a.title}</b> · +${XP_RULES.achievementMarks} marcadores</span>`, 'gold'), 700+i*900));
+  ACH.forEach(a=>{ if(!state.achievements[a.id] && a.prog()>=a.goal){ state.achievements[a.id]=today(); state.marks += XP_RULES.achievementMarks; pushEvent(a.icon, `Meta alcançada: ${a.title}`); newly.push(a); } });
+  newly.forEach((a,i)=>setTimeout(()=>toast(`${ic('award')}<span>Meta alcançada: <b>${a.title}</b> · +${XP_RULES.achievementMarks} marcadores</span>`, 'gold'), 700+i*900));
 }
 function commit(){ checkAchievements(); save(); render(); }
 function toast(msg, type){
@@ -1015,7 +1026,8 @@ document.addEventListener('keydown', e=>{
 const shortAuthor = a => { const p = a.split(' '); return p.length>2 ? p[0]+' '+p[p.length-1] : a; };
 function cover(item, size='', color){
   const c = color || (item.cats ? workColor(item) : coverColorOf(item));
-  return `<div class="tcover ${size}" style="--c:${c}" aria-hidden="true"><span class="tc-a">${esc(shortAuthor(item.author))}</span><span class="tc-t">${esc(item.title)}</span><span class="tc-m"></span></div>`;
+  const wk = item.cats ? item : (item.catId && WORK(item.catId));
+  return `<div class="tcover ${size}" style="--c:${c}" aria-hidden="true"${wk?` data-ck="${wk.id}"`:''}><span class="tc-a">${esc(shortAuthor(item.author))}</span><span class="tc-t">${esc(item.title)}</span><span class="tc-m"></span></div>`;
 }
 const progressBar = (p, cls='', label='') => `<div class="progress ${cls}" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100" ${label?`aria-label="${esc(label)}"`:''}><i style="width:${p}%"></i></div>`;
 function progressLine(b){
@@ -1193,7 +1205,7 @@ function toggleProfile(){
        <div class="row xs muted" style="gap:14px"><span>${ic('bookOpen')} ${studyStreak()} ${plural(studyStreak(),'dia')} de estudo</span><span>${ic('mark')} ${state.marks} marcadores</span></div></div><div class="rule"></div>
        <button type="button" class="row-link" data-act="notifs">${ic('bell')} Notificações</button>
        <button type="button" class="row-link" data-act="go" data-to="desafios">${ic('award')} Desafios e metas</button>
-       <button type="button" class="row-link" data-act="go-metas">${ic('mark')} Metas e recompensas</button>
+       <button type="button" class="row-link" data-act="go-metas">${ic('mark')} Metas de hoje e da semana</button>
        <button type="button" class="row-link" data-act="go" data-to="leitura" data-rt="progresso">${ic('chart')} Meu progresso</button>
        <button type="button" class="row-link" data-act="about">${ic('info')} Sobre o protótipo</button>
        <button type="button" class="row-link" data-act="logout">${ic('logout')} Encerrar sessão</button>`;
@@ -1342,8 +1354,8 @@ function pageHome(){
     <div class="activity-cards">
       <div class="activity"><h3>Catálogo de livros</h3><p>Pesquise obras, filtre por categoria, série ou vestibular e abra a ficha com os detalhes de cada livro.</p><button type="button" class="btn btn-secondary" data-act="go" data-to="catalogo">Abrir catálogo</button></div>
       <div class="activity"><h3>Minhas Leituras</h3><p>Veja sua estante, registre páginas lidas e acompanhe os empréstimos.</p><button type="button" class="btn btn-secondary" data-act="go" data-to="leitura">Abrir Minhas Leituras</button></div>
-      <div class="activity"><h3>Desafios e metas</h3><p>Desafio do dia com questões de vestibular, metas de leitura e conquistas.</p><button type="button" class="btn btn-secondary" data-act="go" data-to="desafios">Ver desafios</button></div>
-      <div class="activity"><h3>Metas e recompensas</h3><p>${claimableMissions().length?`Você tem ${claimableMissions().length} ${plural(claimableMissions().length,'meta cumprida','metas cumpridas')} para resgatar.`:'Acompanhe suas metas e resgate seus pontos quando elas forem cumpridas.'}</p><button type="button" class="btn ${claimableMissions().length?'btn-primary':'btn-secondary'}" data-act="go-metas">${claimableMissions().length?'Resgatar pontos':'Ver metas'}</button></div>
+      <div class="activity"><h3>Desafios e metas</h3><p>Desafio do dia com questões de vestibular e metas de leitura.</p><button type="button" class="btn btn-secondary" data-act="go" data-to="desafios">Ver desafios</button></div>
+      <div class="activity"><h3>Metas de leitura</h3><p>${claimableMissions().length?`Você tem ${claimableMissions().length} ${plural(claimableMissions().length,'meta cumprida','metas cumpridas')} para resgatar.`:'Acompanhe suas metas e resgate seus pontos quando elas forem cumpridas.'}</p><button type="button" class="btn ${claimableMissions().length?'btn-primary':'btn-secondary'}" data-act="go-metas">${claimableMissions().length?'Resgatar pontos':'Ver metas'}</button></div>
       <div class="activity"><h3>Notificações</h3><p>Lembretes de devolução, metas cumpridas e atividade recente. Também ficam no sino, no topo da página.</p><button type="button" class="btn btn-secondary" data-act="notifs">Abrir notificações</button></div>
     </div></section>
   ${commonReadStudentHTML()}
@@ -1402,7 +1414,7 @@ function pageCatalogo(){
       <div class="results-bar"><span class="small muted" aria-live="polite"><b class="num" style="color:var(--ink)">${list.length}</b> ${plural(list.length,'obra encontrada','obras encontradas')}${anyFilter?` · <button type="button" class="link-btn" data-act="cat-clear">Limpar filtros</button>`:''}</span>
         <label class="small muted row" style="gap:6px">Ordenar <select id="catSort" class="select" style="width:auto"><option value="titulo">Título</option><option value="autor">Autor</option><option value="ano">Mais antigas</option><option value="recente">Mais recentes</option></select></label></div>
       ${list.length?`<div class="works">${list.map(workItem).join('')}</div>`:`<div class="panel" style="text-align:center;padding:40px"><h3>Nenhuma obra encontrada</h3><p class="muted small" style="margin:6px 0 14px">Tente outro termo ou remova algum filtro. Se o livro não estiver no catálogo, você pode cadastrá-lo.</p><div class="row" style="justify-content:center"><button type="button" class="btn btn-secondary btn-sm" data-act="cat-clear">Limpar filtros</button><button type="button" class="btn btn-primary btn-sm" data-act="add-book">Cadastrar livro</button></div></div>`}
-      <p class="xs muted" style="margin-top:18px">As capas são composições tipográficas da plataforma e não reproduzem capas de editoras. O número de páginas é aproximado e varia conforme a edição.</p>
+      <p class="xs muted" style="margin-top:18px">Capas: quando há internet, as capas das edições são buscadas no acervo aberto da <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a> (Internet Archive) e podem não corresponder à edição da sua escola. Os direitos das capas pertencem às editoras; sem capa disponível, aparece uma composição tipográfica da plataforma. O número de páginas é aproximado e varia conforme a edição.</p>
     </div></div></div>`;
 }
 function bindCatalogo(){
@@ -1428,18 +1440,43 @@ function openWork(id){
 /* =========================================================
    Página: Vestibulares
    ========================================================= */
+const ENEM23_PDF = 'https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_impresso_D1_CD1.pdf';
+/* O que mais cai: levantamento de incidência de questões de cursinhos preparatórios (Acesso Educação e Positivo),
+   recortado para Língua Portuguesa e Literatura */
+const INCID = {
+  pas:{ title:'Vestibular da UnB (mesma universidade do PAS)', lit:['Períodos literários e autores mais significativos, com destaque para Modernismo e Realismo','Padrões de linguagem e recursos estilísticos e poéticos de cada período','Intertextualidade entre literatura e gramática'], gram:['Regência e concordância','Coordenação e subordinação','Muita interpretação de texto'] },
+  outros:[
+    ['UFSC','Realismo, Romantismo e obras literárias (questões bem elaboradas)','Regência verbal e nominal, sintaxe, figuras de linguagem e interpretação'],
+    ['UFPR','—','Pronomes e coesão, sentido das conjunções e conectivos, regência, pontuação, norma culta x coloquial, polissemia'],
+    ['UDESC','Realismo e Modernismo, autores de cada período; leitura dos livros é fundamental','Pronomes, conjunções e orações, sintaxe, semântica, interpretação com regência'],
+    ['ACAFE','Períodos literários e autores, Realismo e Modernismo','Pronomes, regência, análise sintática, crase, figuras de linguagem, vírgula e interpretação'],
+    ['PUCPR','Realismo, Modernismo e obras literárias','Figuras de linguagem e regência verbal'],
+    ['UCS','Períodos literários, autores e figuras de linguagem','Regência, pronomes, análise sintática; questões a partir de um único texto'],
+    ['UPF','Romantismo, Barroco, Simbolismo e Modernismo','Verbos, construção sintática, presente do subjuntivo'],
+    ['UNISC','Romantismo, Realismo e Semana de Arte Moderna','Tempo verbal; a maioria das questões é de interpretação'],
+    ['IMED','Romantismo e Modernismo','Regência, pronomes e figuras de linguagem'],
+    ['FEPAR','Períodos literários, Realismo e Modernismo','Regência, análise de períodos e pronomes'] ]
+};
+const INCID_SRC = 'Levantamento de incidência de questões de cursinhos preparatórios (Acesso Educação e Positivo), com recorte de Língua Portuguesa e Literatura.';
+function incidHTML(k){
+  if(k==='pas'){ const d = INCID.pas; return `<section class="section"><div class="section-head"><div><h2>O que mais cai · ${d.title}</h2><p>${INCID_SRC}</p></div></div><div class="grid-2"><div class="panel stack"><b>Literatura</b><ul class="small" style="margin:0;padding-left:18px">${d.lit.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="panel stack"><b>Gramática e interpretação</b><ul class="small" style="margin:0;padding-left:18px">${d.gram.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></section>`; }
+  if(k==='outros') return `<section class="section"><div class="section-head"><div><h2>O que mais cai em outros vestibulares</h2><p>${INCID_SRC}</p></div></div><div class="table-wrap"><table style="min-width:720px"><thead><tr><th scope="col">Vestibular</th><th scope="col">Literatura</th><th scope="col">Gramática e interpretação</th></tr></thead><tbody>${INCID.outros.map(([n,l,g])=>`<tr><th scope="row">${n}</th><td class="small">${l}</td><td class="small">${g}</td></tr>`).join('')}</tbody></table></div></section>`;
+  if(k==='enem') return `<section class="section"><div class="section-head"><div><h2>O que mais cai no ENEM em Linguagens</h2><p>Padrão observado nas questões oficiais de 2023 deste banco.</p></div></div><div class="panel small"><ul style="margin:0;padding-left:18px"><li>Interpretação de textos literários contemporâneos e clássicos (Guimarães Rosa, Conceição Evaristo, Machado de Assis)</li><li>Variação e preconceito linguístico</li><li>Comparação entre dois textos (crônica e ensaio, por exemplo)</li><li>Efeitos de sentido: metáfora, ironia, contraste</li><li>Cultura afro-brasileira, gênero e tradição oral</li></ul></div></section>`;
+  return '';
+}
 const vestPool = k => k==='outros' ? VEST_Q.slice() : VEST_Q.filter(q=>q.exam===k);
 function vestBankHTML(k){
   const list = vestPool(k), done = state.vestDone || {};
   const solved = list.filter(q=>done[q.id]).length;
-  return `<section class="section" id="banco-vest"><div class="section-head"><div><h2>Perguntas de vestibular · ${k==='outros'?'todos os processos':EXAMS[k].name}</h2><p>${list.length} ${plural(list.length,'questão comentada','questões comentadas')} no estilo ${k==='outros'?'dos vestibulares':`do ${EXAMS[k].name}`} · ${solved} ${plural(solved,'acertada','acertadas')} por você. As mesmas questões aparecem no desafio do dia.</p></div>
+  return `<section class="section" id="banco-vest"><div class="section-head"><div><h2>Perguntas de vestibular · ${k==='outros'?'todos os processos':EXAMS[k].name}</h2><p>${list.length} ${plural(list.length,'questão comentada','questões comentadas')}${(()=>{const o=list.filter(q=>q.official).length;return o?` (${o} ${plural(o,'oficial','oficiais')} de provas anteriores)`:` no estilo ${k==='outros'?'dos vestibulares':`do ${EXAMS[k].name}`}`;})()} · ${solved} ${plural(solved,'acertada','acertadas')} por você. As mesmas questões aparecem no desafio do dia.</p></div>
     <button type="button" class="btn btn-primary" data-act="vest-quiz" data-exam="${k}">${ic('question')} Responder agora</button></div>
-    <div class="vq-list">${list.map(q=>`<div class="vq"><span class="tag official">${EXAMS[q.exam].name}</span><span class="tag line">${SKILL_SHORT[q.skill]}</span>${q.work&&WORK(q.work)?`<button type="button" class="link-btn small" data-act="work" data-id="${q.work}">${esc(WORK(q.work).title)}</button>`:''}${done[q.id]?`<span class="tag green">${ic('check')} acertada</span>`:''}<p class="small">${esc(q.q)}</p></div>`).join('')}</div>
-    <p class="xs muted">Questões elaboradas pela equipe do Entrelinhas no estilo de cada processo seletivo, com base nas obras e habilidades cobradas. Para as provas oficiais, use os links de fonte acima.</p></section>`;
+    <div class="vq-list">${list.map(q=>`<div class="vq"><span class="tag official">${EXAMS[q.exam].name}</span>${q.official?`<span class="tag gold">Questão oficial · ENEM 2023, q. ${q.official.split('questão ')[1]}</span>`:'<span class="tag line">Elaborada pela equipe</span>'}<span class="tag line">${SKILL_SHORT[q.skill]}</span>${q.work&&WORK(q.work)?`<button type="button" class="link-btn small" data-act="work" data-id="${q.work}">${esc(WORK(q.work).title)}</button>`:''}${done[q.id]?`<span class="tag green">${ic('check')} acertada</span>`:''}<p class="small">${esc(q.q)}</p></div>`).join('')}</div>
+    <p class="xs muted">As questões marcadas como oficiais são do ENEM 2023 (1º dia, caderno azul, INEP), com enunciado, alternativas e gabarito oficiais; o texto de apoio aparece resumido e pode ser lido na íntegra no <a href="${ENEM23_PDF}" target="_blank" rel="noopener">caderno oficial</a>. As demais foram elaboradas pela equipe do Entrelinhas no estilo de cada processo seletivo.</p></section>`;
 }
 function openVestQuiz(k){
   const list = vestPool(k||'outros'); const done = state.vestDone = state.vestDone || {};
-  const qs = list.filter(q=>!done[q.id]).concat(list.filter(q=>done[q.id])).slice(0,5);
+  const rnd = mulberry32(Date.now()%100000); const mix = a => a.map(x=>[rnd(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+  const qs = mix(list.filter(q=>!done[q.id])).concat(mix(list.filter(q=>done[q.id]))).slice(0,5);
   runQuiz({ title:`Perguntas de vestibular · ${k&&k!=='outros'?EXAMS[k].name:'todos'}`, intro:`Cada acerto inédito vale +${XP_RULES.bankCorrect} pontos. Questões já acertadas servem como revisão.`, questions:qs,
     onAnswer:(q, correct)=>{ logQuiz(q, correct, 'vestibular'); if(correct && !done[q.id]){ done[q.id]=true; grant(XP_RULES.bankCorrect,0); return `+${XP_RULES.bankCorrect} pontos`; } return correct ? 'Revisão: esta questão já tinha sido pontuada.' : ''; },
     onFinish:(res)=>{ const ok=res.filter(Boolean).length; return `<div class="result"><span class="big num">${ok}/${res.length}</span><p class="muted">${ok>=4?'Ótimo desempenho.':'Revise as explicações: elas mostram o raciocínio que a banca espera.'}</p><button type="button" class="btn btn-primary" data-act="close-modal">Fechar</button></div>`; } });
@@ -1470,6 +1507,7 @@ function pageVestibulares(){
       <div class="rule"></div><p class="small">Treine com questões no estilo deste vestibular, logo abaixo, ou com o desafio do dia.</p><button type="button" class="btn btn-secondary btn-sm" data-act="vest-quiz" data-exam="${k}">Responder questões</button></aside>
   </section>
   ${vestBankHTML(k)}
+  ${incidHTML(k)}
   <div class="grid-2">
     <section class="section"><div class="section-head"><div><h2>Estudadas no Ensino Médio</h2><p>Recomendação geral, sem relação com uma lista oficial específica.</p></div></div><ul class="olist">${emWorks.map(compact).join('')}</ul></section>
     <section class="section"><div class="section-head"><div><h2>Leituras complementares</h2><p>Para ampliar repertório e argumentação.</p></div></div><ul class="olist">${comp.map(compact).join('')}</ul></section>
@@ -1557,7 +1595,7 @@ function readProgresso(){
   <div class="stats"><div><span class="v">${pagesLast7()}</span><span class="k">páginas nos últimos 7 dias</span></div><div><span class="v">${concludedBooks().length}</span><span class="k">livros concluídos</span></div><div><span class="v">${state.sessions.filter(s=>s.kind==='sessao').length}</span><span class="k">sessões registradas</span></div><div><span class="v">${qs.pct}%</span><span class="k">acertos (${qs.c} de ${qs.n})</span></div></div>
   <div class="grid-2"><div class="chart-card"><h3>Evolução semanal</h3><p class="cap">Páginas lidas por semana</p><div class="bars">${ws.map((x,i)=>`<div class="b ${i===ws.length-1?'hl':''}"><span class="bv">${x.v}</span><i style="height:${Math.round(x.v/wmax*100)}%"></i><span class="bl">${x.label}</span></div>`).join('')}</div></div>
     <div class="chart-card"><h3>Acertos por habilidade</h3><p class="cap">Da habilidade com menos acertos para a com mais</p><div class="hbars" style="margin-top:10px">${skillRows.map(r=>`<div class="hbar"><span>${SKILLS[r.k]} <span class="muted xs">(${r.c}/${r.n})</span></span><span class="hv">${r.pct}%</span>${progressBar(r.pct, r.pct<50?'red':'')}</div>`).join('')}</div></div></div>
-  <div class="panel stack"><h3 style="font-size:1.05rem">Hábito e metas</h3><dl class="info-list"><dt>Nível</dt><dd>${levelOf(state.xp)} · ${levelName(levelOf(state.xp))} (${state.xp} pontos)</dd><dt>Sequência de leitura</dt><dd>${readingStreak()} ${plural(readingStreak(),'dia seguido','dias seguidos')}</dd><dt>Missões cumpridas</dt><dd>${Object.keys(state.claimed).length}</dd><dt>Conquistas</dt><dd>${ACH.filter(a=>state.achievements[a.id]).length} de ${ACH.length}</dd></dl><p class="xs muted">Use esses números como orientação, não como nota.</p></div></div>`;
+  <div class="panel stack"><h3 style="font-size:1.05rem">Hábito e metas</h3><dl class="info-list"><dt>Nível</dt><dd>${levelOf(state.xp)} · ${levelName(levelOf(state.xp))} (${state.xp} pontos)</dd><dt>Sequência de leitura</dt><dd>${readingStreak()} ${plural(readingStreak(),'dia seguido','dias seguidos')}</dd><dt>Metas cumpridas</dt><dd>${Object.keys(state.claimed).length}</dd><dt>Metas de longo prazo</dt><dd>${ACH.filter(a=>state.achievements[a.id]).length} de ${ACH.length}</dd></dl><p class="xs muted">Use esses números como orientação, não como nota.</p></div></div>`;
 }
 function bindLeitura(){
   if(ui.readTab!=='estante') return;
@@ -1571,7 +1609,7 @@ function bindLeitura(){
 /* Diferença entre Trilhas e Desafios e metas, mostrada nas duas páginas */
 function diffBox(here){
   return `<div class="diff-box" role="note"><div class="${here==='trilhas'?'on':''}"><span class="dk">${ic('path')} Trilhas</span><b>Estudo em etapas, com começo, meio e fim.</b><p class="small">Perguntas sobre a obra do bimestre, liberadas pelo professor ao longo do bimestre, e módulos de interpretação que você conclui em ordem.</p>${here==='trilhas'?'':`<button type="button" class="link-btn small" data-act="go" data-to="trilhas">Ir para Trilhas ${ic('arrow')}</button>`}</div>
-    <div class="${here==='desafios'?'on':''}"><span class="dk">${ic('target')} Desafios e metas</span><b>Treino rápido do dia a dia.</b><p class="small">Três questões de vestibular por dia, metas de leitura diárias e semanais e conquistas pelo hábito de ler.</p>${here==='desafios'?'':`<button type="button" class="link-btn small" data-act="go" data-to="desafios">Ir para Desafios e metas ${ic('arrow')}</button>`}</div></div>`;
+    <div class="${here==='desafios'?'on':''}"><span class="dk">${ic('target')} Desafios e metas</span><b>Treino rápido do dia a dia.</b><p class="small">Três questões de vestibular por dia, metas de leitura diárias, semanais e de longo prazo.</p>${here==='desafios'?'':`<button type="button" class="link-btn small" data-act="go" data-to="desafios">Ir para Desafios e metas ${ic('arrow')}</button>`}</div></div>`;
 }
 /* Trilha da obra do bimestre: área do estudante */
 const trailOf = (cid, bim) => ((state.trails||{})[cid]||{})[bim] || null;
@@ -1646,13 +1684,13 @@ function pageDesafios(){
     <div class="activity"><span class="kicker" style="margin:0">Treino livre</span><h3>Quiz de interpretação</h3><p>Cinco questões comentadas do banco geral. Questões inéditas valem pontos; as repetidas servem para revisar.</p><button type="button" class="btn btn-secondary" data-act="quiz">Fazer o quiz</button></div>
     <div class="activity"><span class="kicker" style="margin:0">Sessão cronometrada</span><h3>Ler agora</h3><p>Escolha um livro, inicie o cronômetro e registre a sessão quando terminar, com o tempo preenchido.</p><button type="button" class="btn btn-secondary" data-act="read-now">Iniciar leitura</button></div>
   </section>
-  <div class="row" role="group" aria-label="Ir para"><button type="button" class="btn btn-quiet btn-sm" data-act="go-metas">${ic('mark')} Metas e recompensas</button><button type="button" class="btn btn-quiet btn-sm" data-act="go-conquistas">${ic('award')} Conquistas</button></div>
+  <div class="row" role="group" aria-label="Ir para"><button type="button" class="btn btn-quiet btn-sm" data-act="go-metas">${ic('mark')} Metas de hoje e da semana</button><button type="button" class="btn btn-quiet btn-sm" data-act="go-conquistas">${ic('award')} Metas de longo prazo</button></div>
   <div class="notice" id="metas"><b>Como resgatar seus pontos:</b> quando a barra de uma meta chegar ao total, aparece o botão “Resgatar pontos” ao lado dela. Toque nele para receber os pontos e os marcadores. ${claimableMissions().length?`Você tem <b>${claimableMissions().length}</b> ${plural(claimableMissions().length,'meta cumprida','metas cumpridas')} esperando resgate.`:'Nenhuma meta cumprida aguardando resgate agora.'} Você pode fazer as atividades em casa, no seu ritmo, e registrar a leitura depois, informando o dia em que leu.</div>
   <div class="grid-2">
     <section class="section" style="gap:0"><div class="section-head" style="margin-bottom:10px"><h2>Metas de hoje</h2><span class="xs muted">renovam à meia-noite</span></div>${MISSIONS.filter(m=>m.period==='dia').map(mission).join('')}</section>
     <section class="section" style="gap:0"><div class="section-head" style="margin-bottom:10px"><h2>Metas da semana</h2><span class="xs muted">${fmtShort(weekStart(today()))} a ${fmtShort(addDays(weekStart(today()),6))}</span></div>${MISSIONS.filter(m=>m.period==='semana').map(mission).join('')}</section>
   </div>
-  <section class="section" id="conquistas"><div class="section-head"><div><h2>Conquistas</h2><p>${unlocked} de ${ACH.length} desbloqueadas.</p></div><div class="row"><button type="button" class="btn btn-quiet btn-sm" data-act="streak">${ic('calendar')} Sequência de estudo</button><button type="button" class="btn btn-quiet btn-sm" data-act="rules">${ic('info')} Como funciona a pontuação</button></div></div>
+  <section class="section" id="conquistas"><div class="section-head"><div><h2>Metas de longo prazo</h2><p>${unlocked} de ${ACH.length} alcançadas.</p></div><div class="row"><button type="button" class="btn btn-quiet btn-sm" data-act="streak">${ic('calendar')} Sequência de estudo</button><button type="button" class="btn btn-quiet btn-sm" data-act="rules">${ic('info')} Como funciona a pontuação</button></div></div>
     <div class="ach-grid">${ACH.map(achHTML).join('')}</div></section></div>`;
 }
 function achHTML(a){ const got = state.achievements[a.id]; const p = Math.min(a.prog(), a.goal);
@@ -1873,7 +1911,7 @@ function deleteBook(id){
 }
 function openReturn(id){
   const b = getBook(id); const late = today()>b.loan.dueDate;
-  confirmBox({ title:'Registrar devolução', text:`Confirmar a devolução de <b>${esc(b.title)}</b> à ${esc(b.loan.library)} hoje (${fmtDate(today())})?<br><br>${late?'O prazo já tinha passado, mas devolver com atraso não tira pontos.':'Você está devolvendo dentro do prazo. Isso conta para a conquista “Leitor pontual”.'}${b.status==='lendo'?'<br><br>A leitura ficará como <b>pausada</b> e pode ser retomada quando quiser.':''}`, okLabel:'Registrar devolução',
+  confirmBox({ title:'Registrar devolução', text:`Confirmar a devolução de <b>${esc(b.title)}</b> à ${esc(b.loan.library)} hoje (${fmtDate(today())})?<br><br>${late?'O prazo já tinha passado, mas devolver com atraso não tira pontos.':'Você está devolvendo dentro do prazo. Isso conta para a meta “Leitor pontual”.'}${b.status==='lendo'?'<br><br>A leitura ficará como <b>pausada</b> e pode ser retomada quando quiser.':''}`, okLabel:'Registrar devolução',
     onOk:()=>{ b.loan.returned = true; b.loan.returnedDate = today(); if(b.status==='lendo') b.status='pausado'; pushEvent('ret', `Devolução registrada: ${b.title}`); commit(); toast(late?'Devolução registrada.':'Devolução registrada dentro do prazo.'); } });
 }
 function openDue(id){
@@ -1901,8 +1939,9 @@ function runQuiz({ title, intro, questions, onAnswer, onFinish }){
     const q = questions[i];
     box.innerHTML = `<div class="form">${i===0&&intro?`<p class="small muted">${intro}</p>`:''}
       <div class="q-head"><span>Questão ${i+1} de ${questions.length} · ${SKILLS[q.skill]}</span><span class="qprog" aria-hidden="true">${questions.map((_,k)=>`<i class="${k<i?(results[k]?'on':'bad'):''}"></i>`).join('')}</span></div>
+      ${q.official?`<div class="xs" style="color:var(--forest);font-weight:600">${ic('check')} Questão oficial · ${esc(q.official)} · <a href="${ENEM23_PDF}" target="_blank" rel="noopener">ver no caderno do INEP</a></div>`:q.exam?`<div class="xs muted">Questão elaborada pela equipe no estilo ${q.exam==='enem'?'do ENEM':q.exam==='pas'?'do PAS/UnB':'do vestibular'}</div>`:''}
       <blockquote class="passage">${esc(q.text)}</blockquote><b style="font-size:1rem;font-weight:600">${esc(q.q)}</b>
-      <div class="options" role="group" aria-label="Alternativas">${q.opts.map((o,k)=>`<button type="button" class="opt" data-k="${k}"><span class="l">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`).join('')}</div><div class="row" style="margin-top:4px"><button type="button" class="btn btn-quiet btn-sm" id="qhelp">${ic('info')} Ajuda para dúvidas</button></div><div id="qhelpbox"></div><div id="qfb" aria-live="assertive"></div></div>`;
+      <div class="options" role="group" aria-label="Alternativas">${q.opts.map((o,k)=>`<button type="button" class="opt" data-k="${k}"><span class="l">${'ABCDE'[k]}</span><span>${esc(o)}</span></button>`).join('')}</div><div class="row" style="margin-top:4px"><button type="button" class="btn btn-quiet btn-sm" id="qhelp">${ic('info')} Ajuda para dúvidas</button></div><div id="qhelpbox"></div><div id="qfb" aria-live="assertive"></div></div>`;
     box.querySelectorAll('.opt').forEach(btn=>btn.addEventListener('click', ()=>answer(+btn.dataset.k)));
     const first = box.querySelector('.opt'); first && first.focus(); const hb = box.querySelector('#qhelp'); hb && hb.addEventListener('click', ()=>helpPanel(q, box));
   }
@@ -1911,7 +1950,7 @@ function runQuiz({ title, intro, questions, onAnswer, onFinish }){
     box.querySelectorAll('.opt').forEach(b=>{ b.disabled = true; const kk=+b.dataset.k; if(kk===q.a) b.classList.add('right'); else if(kk===k) b.classList.add('wrong'); });
     const extra = onAnswer(q, correct) || '';
     const last = i===questions.length-1;
-    box.querySelector('#qfb').innerHTML = `<div class="feedback ${correct?'ok':'no'}"><b>${correct?'Resposta correta.':'Resposta incorreta.'}</b> ${correct?'':`A alternativa correta é <b>${'ABCD'[q.a]}) ${esc(q.opts[q.a])}</b>.`}<p style="margin-top:6px">${esc(q.exp)}</p>${extra?`<p style="margin-top:6px;font-weight:600">${extra}</p>`:''}</div>
+    box.querySelector('#qfb').innerHTML = `<div class="feedback ${correct?'ok':'no'}"><b>${correct?'Resposta correta.':'Resposta incorreta.'}</b> ${correct?'':`A alternativa correta é <b>${'ABCDE'[q.a]}) ${esc(q.opts[q.a])}</b>.`}<p style="margin-top:6px">${esc(q.exp)}</p>${extra?`<p style="margin-top:6px;font-weight:600">${extra}</p>`:''}</div>
       <button type="button" class="btn btn-primary btn-block" id="qnext" style="margin-top:12px">${last?'Ver resultado':'Próxima questão'}</button>`;
     save(); renderHeader();
     const nb = box.querySelector('#qnext'); nb.focus();
@@ -1926,7 +1965,7 @@ function openStage(sid){
   const st = state.trail[sid] = state.trail[sid] || { answers:{}, completedOn:null };
   if(stageDone(sid)){
     openModal({ title:`Revisão · ${S.title}`, wide:true, body:`<div class="notice">Módulo concluído em ${fmtDate(st.completedOn)}. A pontuação já foi registrada; a revisão serve para estudar.</div>
-      ${S.qs.map((q,k)=>`<div class="stack" style="gap:8px;border-top:1px solid var(--line);padding-top:14px"><span class="xs muted">Questão ${k+1} · ${SKILLS[q.skill]} · ${st.answers[q.id].first?'acerto na primeira tentativa':'acerto na revisão'}</span><blockquote class="passage">${esc(q.text)}</blockquote><b style="font-weight:600">${esc(q.q)}</b><p class="small"><b>${'ABCD'[q.a]}) ${esc(q.opts[q.a])}</b> · ${esc(q.exp)}</p></div>`).join('')}` });
+      ${S.qs.map((q,k)=>`<div class="stack" style="gap:8px;border-top:1px solid var(--line);padding-top:14px"><span class="xs muted">Questão ${k+1} · ${SKILLS[q.skill]} · ${st.answers[q.id].first?'acerto na primeira tentativa':'acerto na revisão'}</span><blockquote class="passage">${esc(q.text)}</blockquote><b style="font-weight:600">${esc(q.q)}</b><p class="small"><b>${'ABCDE'[q.a]}) ${esc(q.opts[q.a])}</b> · ${esc(q.exp)}</p></div>`).join('')}` });
     return;
   }
   const pending = S.qs.filter(q=>!(st.answers[q.id]&&st.answers[q.id].solved));
@@ -1989,7 +2028,7 @@ function openReadNow(preId){
 }
 function openStreak(){
   const set = studyDaySet(), rset = readingDaySet(); const days = []; for(let i=13;i>=0;i--) days.push(addDays(today(),-i));
-  openModal({ title:'Sequência de estudo', body:`<p><b>${studyStreak()} ${plural(studyStreak(),'dia seguido','dias seguidos')}</b> com leitura ou questões respondidas. Sequência só de leitura: ${readingStreak()} ${plural(readingStreak(),'dia')}; sete dias seguidos liberam uma conquista.</p>
+  openModal({ title:'Sequência de estudo', body:`<p><b>${studyStreak()} ${plural(studyStreak(),'dia seguido','dias seguidos')}</b> com leitura ou questões respondidas. Sequência só de leitura: ${readingStreak()} ${plural(readingStreak(),'dia')}; sete dias seguidos cumprem uma meta de longo prazo.</p>
     <div class="cal" role="img" aria-label="Últimos 14 dias">${days.map(d=>`<div class="${rset.has(d)?'read':set.has(d)?'on':''} ${d===today()?'today':''}">${weekday(d)}<span class="num">${d.slice(8)}</span></div>`).join('')}</div>
     <p class="xs muted">Verde-escuro: leitura registrada · verde-claro: apenas questões · contorno tracejado: hoje.</p>
     ${set.has(today())?`<div class="feedback ok"><b>Estudo de hoje registrado.</b></div>`:`<div class="row"><button type="button" class="btn btn-primary" data-act="session" data-close="1">Registrar leitura</button><button type="button" class="btn btn-secondary" data-act="challenge" data-close="1">Desafio do dia</button></div>`}` });
@@ -1999,17 +2038,17 @@ function openNotifs(){
   openModal({ title:'Notificações', onClose:()=>{ state.events.forEach(e=>e.read=true); save(); render(); }, body:`<div class="notice">Os lembretes aparecem apenas dentro da plataforma. Nada é enviado por e-mail, SMS ou push.</div>
   ${loans.length?`<h3 style="font-size:1rem">Devoluções</h3><div class="stack">${loans.map(a=>alertHTML(a,true)).join('')}</div>`:''}
   ${cm.length?`<h3 style="font-size:1rem">Metas cumpridas para resgatar</h3><div class="stack">${cm.map(m=>`<div class="row" style="justify-content:space-between"><span class="small">${m.title} · +${m.xp} pontos</span><button type="button" class="btn btn-primary btn-sm" data-act="claim" data-id="${m.id}" data-close="1">Resgatar pontos</button></div>`).join('')}</div>`:''}
-  <h3 style="font-size:1rem">Atividade recente</h3>${state.events.length? state.events.slice(0,12).map(e=>`<div class="hist"><span class="row" style="flex-wrap:nowrap;gap:10px">${ic(ICONS[e.icon]?e.icon:'info')}<span><b style="font-weight:${e.read?500:600}">${esc(e.text)}</b><span class="d" style="display:block">${fmtDate(e.date)}</span></span></span><span>${e.read?'':'<span class="tag gold">nova</span>'}</span></div>`).join('') : `<p class="small muted">Conquistas, módulos e livros concluídos aparecem aqui.</p>`}` });
+  <h3 style="font-size:1rem">Atividade recente</h3>${state.events.length? state.events.slice(0,12).map(e=>`<div class="hist"><span class="row" style="flex-wrap:nowrap;gap:10px">${ic(ICONS[e.icon]?e.icon:'info')}<span><b style="font-weight:${e.read?500:600}">${esc(e.text)}</b><span class="d" style="display:block">${fmtDate(e.date)}</span></span></span><span>${e.read?'':'<span class="tag gold">nova</span>'}</span></div>`).join('') : `<p class="small muted">Metas alcançadas, etapas e livros concluídos aparecem aqui.</p>`}` });
 }
 function openRules(){
-  openModal({ title:'Como funciona a pontuação', body:`<p class="small muted">A pontuação apoia o hábito de leitura. Nenhuma recompensa é dada duas vezes pela mesma ação, e devolver um livro com atraso nunca tira pontos.</p>
+  openModal({ title:'Como funciona a pontuação', body:`<p class="small muted">A pontuação apoia o hábito de leitura. Nenhuma pontuação é dada duas vezes pela mesma ação, e devolver um livro com atraso nunca tira pontos.</p>
   <dl class="info-list" style="grid-template-columns:1fr auto">
     <dt>Sessão de leitura com páginas novas</dt><dd>+${XP_RULES.session} pontos</dd><dt>Sessões pontuadas por dia</dt><dd>até ${XP_RULES.sessionDailyCap}</dd>
     <dt>Meta diária de páginas de um livro</dt><dd>+${XP_RULES.dailyGoal} pontos</dd><dt>Concluir um livro acompanhado</dt><dd>+${XP_RULES.finishBook} pontos · +${XP_RULES.finishMarks} marcadores</dd>
     <dt>Acerto na primeira tentativa (trilhas)</dt><dd>+${XP_RULES.trailCorrect} pontos</dd><dt>Concluir um módulo</dt><dd>+${XP_RULES.stageMarks} marcadores</dd>
     <dt>Acerto inédito no quiz</dt><dd>+${XP_RULES.bankCorrect} pontos</dd><dt>Acerto no desafio do dia</dt><dd>+${XP_RULES.challengeCorrect} pontos</dd><dt>Desafio do dia completo</dt><dd>+${XP_RULES.challengePerfectMarks} marcadores</dd>
-    <dt>Metas diárias e semanais</dt><dd>conforme a meta</dd><dt>Conquista desbloqueada</dt><dd>+${XP_RULES.achievementMarks} marcadores</dd></dl>
-  <p class="xs muted">A cada 100 pontos você avança um nível. Marcadores registram recompensas por metas e conquistas.</p>` });
+    <dt>Metas diárias e semanais</dt><dd>conforme a meta</dd><dt>Meta de longo prazo alcançada</dt><dd>+${XP_RULES.achievementMarks} marcadores</dd></dl>
+  <p class="xs muted">A cada 100 pontos você avança um nível. Marcadores registram as metas cumpridas.</p>` });
 }
 function openAbout(){
   openModal({ title:'Sobre o protótipo', body:`<p><b>Entrelinhas</b> · literatura, conhecimento e desenvolvimento da leitura. Protótipo funcional que roda inteiramente no navegador.</p>
@@ -2020,7 +2059,7 @@ function openAbout(){
     <li><b>Turmas:</b> a área do professor reúne 15 turmas fictícias (1º, 2º e 3º anos, A a E), cada uma com estudantes próprios. Os dados ficam numa estrutura única no código, pronta para ser trocada por um banco de dados.</li>
     <li><b>Integração estudante → professor:</b> a área do professor combina dados demonstrativos da turma com o que é feito na área do estudante neste navegador.</li>
     <li><b>Vestibulares:</b> as listas da FUVEST 2027 e da Unicamp 2027 a 2029 foram conferidas em outubro de 2026 em fontes que as reproduzem; as obras literárias do PAS 1 (subprograma 2026-2028) foram conferidas em dezembro de 2026 no documento do Cebraspe. As perguntas de vestibular são elaboradas pela equipe, no estilo de cada prova. Confirme sempre no edital oficial.</li>
-    <li><b>Capas:</b> são composições tipográficas próprias, porque o protótipo não carrega imagens externas.</li>
+    <li><b>Capas:</b> buscadas no acervo aberto da Open Library quando há internet; sem capa disponível, aparece uma composição tipográfica própria. Os direitos das capas pertencem às editoras; numa versão oficial, o ideal é usar capas autorizadas pelas editoras ou pelo MEC Livros.</li>
     <li><b>Lembretes:</b> aparecem apenas dentro da plataforma; não há integração com sistemas escolares.</li></ul>
   <div class="panel" style="background:var(--alert-soft);border-color:#e6bfb3"><b>Recomeçar a demonstração</b><p class="small" style="margin:4px 0 10px">Apaga livros, sessões, pontos e respostas salvos neste navegador e restaura os exemplos iniciais.</p><button type="button" class="btn btn-danger btn-sm" data-act="reset">Restaurar dados de demonstração</button></div>` });
 }
@@ -2270,6 +2309,31 @@ document.addEventListener('change', e=>{
 function labelTables(){ document.querySelectorAll('#main .table-wrap table').forEach(t=>{ const h = [...t.querySelectorAll('thead th')].map(x=>x.textContent.trim()); t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>{ if(c.tagName==='TD' && h[i] && !c.dataset.label) c.dataset.label = h[i]; })); }); }
 new MutationObserver(labelTables).observe(document.getElementById('main'), { childList:true });
 
+/* Capas reais: buscadas na Open Library (openlibrary.org), acervo aberto da Internet Archive.
+   Só substituem a capa tipográfica quando a imagem carrega; sem internet, a capa tipográfica continua. */
+const COVER_KEY = 'entrelinhas.capas.v1';
+const coverCache = readKey(COVER_KEY) || {};
+const coverPending = {};
+function saveCovers(){ if(!storageOK) return; try { localStorage.setItem(COVER_KEY, JSON.stringify(coverCache)); } catch(e){} }
+function coverUrl(w){
+  if(w.id in coverCache) return Promise.resolve(coverCache[w.id]);
+  if(coverPending[w.id]) return coverPending[w.id];
+  const u = `https://openlibrary.org/search.json?title=${encodeURIComponent(w.title)}&author=${encodeURIComponent(w.author.split(' e ')[0])}&fields=cover_i,language&limit=8`;
+  coverPending[w.id] = fetch(u).then(r=>{ if(!r.ok) throw new Error('http'); return r.json(); }).then(d=>{
+    const docs = (d.docs||[]).filter(x=>x.cover_i); const pt = docs.find(x=>(x.language||[]).includes('por')) || docs[0];
+    coverCache[w.id] = pt ? `https://covers.openlibrary.org/b/id/${pt.cover_i}-M.jpg` : ''; saveCovers(); return coverCache[w.id];
+  }).catch(()=>'');
+  return coverPending[w.id];
+}
+function applyCovers(root){
+  $$('.tcover[data-ck]:not([data-cdone])', root).forEach(el=>{
+    el.setAttribute('data-cdone','1'); const w = WORK(el.dataset.ck); if(!w) return;
+    coverUrl(w).then(url=>{ if(!url) return; const img = new Image(); img.alt = ''; img.className = 'tc-img'; img.referrerPolicy = 'no-referrer';
+      img.addEventListener('load', ()=>{ if(img.naturalWidth > 20){ el.classList.add('has-img'); el.appendChild(img); } }); img.src = url; });
+  });
+}
+new MutationObserver(()=>applyCovers(document)).observe(document.body, { childList:true, subtree:true });
+
 /* Ajuda para dúvidas nas questões (dicas guiadas + assistente de IA opcional) */
 const AI_ENDPOINT = 'https://entrelinhasfgv.fernandesgeovanna51.workers.dev'; // endereço do seu serviço de IA (ex.: 'https://seu-servidor.com/duvida'). Vazio = só dicas guiadas e envio da dúvida ao professor.
 const SKILL_TIPS = {
@@ -2382,23 +2446,57 @@ function trailTeacherHTML(cid){
       <div class="field" style="flex:1;min-width:200px"><label for="tt_${st.id}">Nome da etapa</label><input id="tt_${st.id}" class="input" maxlength="60" value="${esc(st.title)}" data-tr="${st.id}|title"></div>
       <div class="field"><label for="td_${st.id}">Liberar em</label><input id="td_${st.id}" type="date" class="input" value="${st.release}" data-tr="${st.id}|release"></div>
       <span class="tag ${rel?'green':''}" style="margin-bottom:8px">${rel?`Liberada · ${dn} de ${students.length} concluíram`:`${ic('lock')} Bloqueada até ${fmtShort(st.release)}`}</span></div>
-      ${st.qs.length?`<ol class="tq-list">${st.qs.map(q=>`<li><div style="min-width:0;flex:1"><b class="small">${esc(q.q)}</b><span class="xs muted" style="display:block">${SKILL_SHORT[q.skill]} · resposta: ${'ABCD'[q.a]}) ${esc(q.opts[q.a])}</span></div><span class="row" style="gap:4px;flex-wrap:nowrap"><button type="button" class="btn btn-quiet btn-sm" data-act="tr-q-edit" data-st="${st.id}" data-q="${q.id}">${ic('edit')} Editar</button><button type="button" class="icon-btn" style="width:32px;height:32px" data-act="tr-q-del" data-st="${st.id}" data-q="${q.id}" aria-label="Apagar pergunta">${ic('trash')}</button></span></li>`).join('')}</ol>`:`<p class="small muted">Nenhuma pergunta nesta etapa ainda.</p>`}
+      ${st.qs.length?`<ol class="tq-list">${st.qs.map(q=>`<li><div style="min-width:0;flex:1"><b class="small">${esc(q.q)}</b><span class="xs muted" style="display:block">${SKILL_SHORT[q.skill]} · resposta: ${'ABCDE'[q.a]}) ${esc(q.opts[q.a])}</span></div><span class="row" style="gap:4px;flex-wrap:nowrap"><button type="button" class="btn btn-quiet btn-sm" data-act="tr-q-edit" data-st="${st.id}" data-q="${q.id}">${ic('edit')} Editar</button><button type="button" class="icon-btn" style="width:32px;height:32px" data-act="tr-q-del" data-st="${st.id}" data-q="${q.id}" aria-label="Apagar pergunta">${ic('trash')}</button></span></li>`).join('')}</ol>`:`<p class="small muted">Nenhuma pergunta nesta etapa ainda.</p>`}
       <div class="row"><button type="button" class="btn btn-secondary btn-sm" data-act="tr-q-add" data-st="${st.id}">${ic('plus')} Adicionar pergunta</button>${tr.stages.length>1?`<button type="button" class="btn btn-quiet btn-sm" data-act="tr-st-del" data-st="${st.id}">${ic('trash')} Remover etapa</button>`:''}</div></article>`; }).join('')}</div>
   <p class="xs muted">${cid===LIVE_CLASS?'A conclusão de Marina Costa vem da área do estudante neste navegador; a dos demais estudantes é simulada.':'A conclusão dos estudantes é simulada nesta demonstração.'}</p>`;
 }
 const trCtx = () => { const cid = currentClass(), bim = ui.trBim || currentBim(); return { cid, bim, tr: trailOf(cid, bim) }; };
+/* Leitura da resposta da IA no formato combinado (Trecho, Pergunta, A-D, Correta, Explicação) */
+function parseAi(t){
+  const g = re => { const m = t.match(re); return m ? m[1].trim() : ''; };
+  const q = g(/Pergunta\s*:\s*([^\n]+)/i), opts = ['A','B','C','D'].map(L=>g(new RegExp('^\\s*'+L+'\\)\\s*([^\\n]+)','im')));
+  const a = 'ABCD'.indexOf((g(/Correta\s*:\s*([A-D])/i)||'').toUpperCase());
+  if(!q || opts.some(o=>!o) || a<0) return null;
+  return { text:g(/Trecho\s*:\s*([^\n]+)/i).replace(/^\(?opcional\)?$/i,''), q, opts, a, exp:g(/Explica[çc][ãa]o\s*:\s*([\s\S]+)$/i) };
+}
+const aiText = s => `${s.text?`Trecho: ${s.text}\n`:''}Pergunta: ${s.q}\n${s.opts.map((o,k)=>`${'ABCD'[k]}) ${o}`).join('\n')}\nCorreta: ${'ABCD'[s.a]}\nExplicação: ${s.exp}`;
+/* Modelo sem IA: estrutura a pergunta a partir do pedido e da habilidade, para o professor completar */
+function aiTemplate(w, st, req, skill){
+  const stems = { metaforas:'Que sentido a imagem destacada constrói neste ponto da obra?', inferencia:'O que se pode concluir a partir das pistas do texto?', ideia:'Qual é a ideia central deste momento da obra?', figuras:'Que efeito a figura de linguagem produz no trecho?', gramatica:'Que relação de sentido o conectivo destacado estabelece?', contexto:'Como o contexto histórico ajuda a entender este momento da obra?' };
+  return { text:'', q:`${w.title}, ${st.title.toLowerCase()}: ${req.replace(/[.?!]+$/,'')}. ${stems[skill]||stems.inferencia}`, opts:['(resposta correta: escreva aqui)','(distrator plausível)','(distrator que contradiz o texto)','(distrator que extrapola o texto)'], a:0, exp:'(explique por que a resposta correta é a melhor leitura do texto)' };
+}
 function openTrailQForm(stId, qId){
-  const { tr } = trCtx(); if(!tr) return; const st = tr.stages.find(x=>x.id===stId); if(!st) return;
+  const { tr } = trCtx(); if(!tr || !WORK(tr.work)) return; const st = tr.stages.find(x=>x.id===stId); if(!st) return;
   const q = qId ? st.qs.find(x=>x.id===qId) : { text:'', q:'', opts:['','','',''], a:0, exp:'', skill:'inferencia' };
   const el = openModal({ title: qId?'Editar pergunta':`Nova pergunta · ${esc(st.title)}`, wide:true, body:`<form class="form" id="tqForm" novalidate>
+    <div class="panel tint stack" style="gap:8px"><b class="small">${ic('bulb')} Pergunte à IA</b><p class="xs muted">Descreva a pergunta que você quer e a IA sugere enunciado, alternativas e explicação. Revise antes de salvar: a decisão final é sua.</p>
+      <label class="sr-only" for="f_aiReq">Pedido para a IA</label><textarea id="f_aiReq" class="input" rows="2" maxlength="300" placeholder="Ex.: uma pergunta sobre o narrador não confiável no capítulo dos olhos de ressaca"></textarea>
+      <div class="row"><button type="button" class="btn btn-secondary btn-sm" id="aiAsk">Pedir sugestão</button><button type="button" class="btn btn-quiet btn-sm" id="aiFill" hidden>Usar a sugestão no formulário</button></div>
+      <div id="aiOut" class="small" aria-live="polite" style="white-space:pre-wrap"></div></div>
     <div class="field"><label for="f_tqtext">Trecho da obra ou contexto <span class="muted">(opcional)</span></label><textarea id="f_tqtext" class="input" rows="3" maxlength="600">${esc(q.text)}</textarea></div>
     <div class="field"><label for="f_tqq">Pergunta</label><input id="f_tqq" class="input" maxlength="220" value="${esc(q.q)}"><span class="err" id="e_tqq"></span></div>
     <fieldset class="field" style="border:0;padding:0;margin:0"><legend class="lbl" style="margin-bottom:6px">Alternativas (marque a correta)</legend>
-    ${[0,1,2,3].map(k=>`<div class="row" style="gap:8px;flex-wrap:nowrap;margin-bottom:6px"><input type="radio" name="f_tqa" value="${k}" ${q.a===k?'checked':''} aria-label="Alternativa ${'ABCD'[k]} é a correta"><b>${'ABCD'[k]})</b><input id="f_tqo${k}" class="input" maxlength="160" value="${esc(q.opts[k]||'')}" aria-label="Alternativa ${'ABCD'[k]}"></div>`).join('')}<span class="err" id="e_tqo"></span></fieldset>
+    ${[0,1,2,3].map(k=>`<div class="row" style="gap:8px;flex-wrap:nowrap;margin-bottom:6px"><input type="radio" name="f_tqa" value="${k}" ${q.a===k?'checked':''} aria-label="Alternativa ${'ABCDE'[k]} é a correta"><b>${'ABCDE'[k]})</b><input id="f_tqo${k}" class="input" maxlength="160" value="${esc(q.opts[k]||'')}" aria-label="Alternativa ${'ABCDE'[k]}"></div>`).join('')}<span class="err" id="e_tqo"></span></fieldset>
     <div class="grid2"><div class="field"><label for="f_tqs">Habilidade</label><select id="f_tqs" class="select">${Object.entries(SKILLS).map(([k,l])=>`<option value="${k}" ${q.skill===k?'selected':''}>${l}</option>`).join('')}</select></div></div>
     <div class="field"><label for="f_tqe">Explicação da resposta</label><textarea id="f_tqe" class="input" rows="2" maxlength="400">${esc(q.exp)}</textarea><span class="hint">Aparece para o estudante depois que ele responde.</span><span class="err" id="e_tqe"></span></div>
     <button type="submit" class="btn btn-primary btn-block">${qId?'Salvar pergunta':'Adicionar pergunta'}</button></form>` });
   const f = id => el.querySelector('#'+id);
+  let aiSug = null;
+  f('aiAsk').addEventListener('click', async ()=>{
+    const req = f('f_aiReq').value.trim(), out = f('aiOut'), w = WORK(tr.work);
+    if(!req){ out.textContent = 'Escreva o que você quer perguntar.'; return; }
+    f('aiFill').hidden = true; aiSug = null;
+    const fallback = () => { aiSug = aiTemplate(w, st, req, f('f_tqs').value); out.textContent = 'O assistente de IA não respondeu agora. Montei um modelo de pergunta a partir do seu pedido para você completar:\n\n' + aiText(aiSug); f('aiFill').hidden = false; };
+    if(!AI_ENDPOINT){ fallback(); return; }
+    out.textContent = 'Consultando o assistente...';
+    const rule = `Você ajuda um professor de Língua Portuguesa do Ensino Médio a criar UMA pergunta de múltipla escolha sobre a obra “${w.title}”, de ${w.author}, para a etapa “${st.title}” de uma trilha de leitura. Habilidade: ${SKILLS[f('f_tqs').value]}. Responda exatamente neste formato, sem nada antes ou depois:\nTrecho: (opcional)\nPergunta: ...\nA) ...\nB) ...\nC) ...\nD) ...\nCorreta: (letra)\nExplicação: ...`;
+    try {
+      const r = await fetch(AI_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ mode:'professor', passage:`${w.title} (${w.author}) · ${st.title}`, question:req, options:[], skill:SKILLS[f('f_tqs').value], doubt:`${rule}\n\nPedido do professor: ${req}`, rule }) });
+      const d = await r.json(); const txt = String(d.answer||'').trim(); if(!txt){ fallback(); return; }
+      out.textContent = txt; aiSug = parseAi(txt); f('aiFill').hidden = !aiSug;
+    } catch(e){ fallback(); }
+  });
+  f('aiFill').addEventListener('click', ()=>{ if(!aiSug) return; if(aiSug.text) f('f_tqtext').value = aiSug.text; f('f_tqq').value = aiSug.q; aiSug.opts.forEach((o,k)=>{ if(f('f_tqo'+k)) f('f_tqo'+k).value = o; }); const rr = el.querySelector(`input[name="f_tqa"][value="${aiSug.a}"]`); if(rr) rr.checked = true; f('f_tqe').value = aiSug.exp; toast('Sugestão copiada para o formulário. Revise antes de salvar.'); });
   f('tqForm').addEventListener('submit', ev=>{ ev.preventDefault(); clearErrors(el);
     const d = { text:f('f_tqtext').value.trim(), q:f('f_tqq').value.trim(), opts:[0,1,2,3].map(k=>f('f_tqo'+k).value.trim()), a:+((el.querySelector('input[name="f_tqa"]:checked')||{}).value||0), skill:f('f_tqs').value, exp:f('f_tqe').value.trim() };
     let ok = true; if(!d.q){ setErr(el,'tqq','Escreva a pergunta.'); ok=false; } if(d.opts.some(o=>!o)){ setErr(el,'tqo','Preencha as quatro alternativas.'); ok=false; } if(!d.exp){ setErr(el,'tqe','Explique a resposta correta.'); ok=false; }
