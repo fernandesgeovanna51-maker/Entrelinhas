@@ -518,6 +518,38 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background
   .chips{gap:6px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+/* ---------- Atualização: trilhas do bimestre, vestibulares e redes públicas ---------- */
+.diff-box{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.diff-box>div{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--white);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.diff-box>div.on{border-color:var(--forest);background:var(--sage-soft)}
+.diff-box .dk{display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--forest)}
+.diff-box .link-btn{align-self:flex-start;margin-top:4px}
+@media (max-width:700px){.diff-box{grid-template-columns:1fr}}
+.trail-obra{border:1px solid var(--sage-2);border-radius:var(--r-lg);padding:20px;background:var(--white)}
+.trail-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.trail-steps li{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.trail-steps li.locked{color:var(--muted)}
+.trail-steps li.done .sn{background:var(--forest);color:#fff;border-color:var(--forest)}
+.sn{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--sage);display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:.9rem;color:var(--forest)}
+.tstage-ed{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--white);padding:16px;display:flex;flex-direction:column;gap:12px}
+.tstage-ed.locked{background:var(--paper)}
+.tq-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.tq-list li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border-top:1px dashed var(--line);padding-top:8px}
+.src-list{border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;background:var(--white)}
+.src-list ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.src-list a{display:inline-flex;align-items:center;gap:6px;font-size:.88rem}
+.vq-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.vq{border:1px solid var(--line);border-radius:var(--r);padding:12px;background:var(--white);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.vq p{flex-basis:100%;margin-top:2px}
+.gov-band{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--white);padding:26px;display:flex;flex-direction:column;gap:18px}
+.gov-band .gov-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.gov-band .gov-grid>div{display:flex;flex-direction:column;gap:6px;border-top:2px solid var(--forest);padding-top:12px}
+.gov-band h3{font-size:1.05rem}
+.compare{width:100%;border-collapse:collapse;font-size:.88rem}
+.compare th,.compare td{border-top:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+.compare thead th{font-family:var(--sans);font-weight:600;color:var(--forest-ink);background:var(--sage-soft)}
+@media (max-width:900px){.gov-band .gov-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.gov-band .gov-grid{grid-template-columns:1fr}}
 </style>
 <div class="utility"><div class="wrap">
   <span class="demo-note">Protótipo demonstrativo · os estudantes, a turma e os resultados exibidos são fictícios</span>
@@ -585,7 +617,12 @@ const ICONS = {
   library:'<path d="M3 21h18M5 21V10M10 21V10M14 21V10M19 21V10M2.5 10 12 4l9.5 6z"/>',
   calendar:'<rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>',
   award:'<circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.5-1.5 7.5 5-2.5 5 2.5-1.5-7.5"/>',
-  flame:'<path d="M12 21c-3.9 0-6.5-2.6-6.5-6 0-3.2 2.4-5 3.6-7.6.4 1.8 1.5 2.9 2.6 3.4C12 7.6 13 5 15 3c.2 3 3.5 5.6 3.5 10.5 0 4.2-2.8 7.5-6.5 7.5z"/>',
+  bookOpen:'<path d="M2.5 5.5c3-1 6.5-.8 9.5 1.5 3-2.3 6.5-2.5 9.5-1.5v13c-3-1-6.5-.8-9.5 1.5-3-2.3-6.5-2.5-9.5-1.5z"/><path d="M12 7v13"/>',
+  flame:'<path d="M2.5 5.5c3-1 6.5-.8 9.5 1.5 3-2.3 6.5-2.5 9.5-1.5v13c-3-1-6.5-.8-9.5 1.5-3-2.3-6.5-2.5-9.5-1.5z"/><path d="M12 7v13"/>', // símbolo antigo (foguinho) agora mostra o livrinho
+  teacher:'<rect x="3" y="3.5" width="18" height="11" rx="1"/><path d="M7 7.5h7M7 10.5h4M9 20.5l2-6M15 20.5l-2-6"/>',
+  student:'<path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c1.5 1.5 3.5 2.3 5.5 2.3s4-.8 5.5-2.3v-5M21.5 9v5"/>',
+  globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.3-3.5-8.5s1.1-6.1 3.5-8.5z"/>',
+  question:'<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.01"/>',
   arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
   users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.5 3.5 5.2"/>',
   bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
@@ -610,7 +647,7 @@ const ic = (n, cls='') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidde
    Os vínculos com vestibulares marcados como "oficial" foram conferidos em out/2026
    em fontes que reproduzem as listas divulgadas pelas instituições (ver EXAMS).
    ========================================================= */
-const CATS = { br:'Literatura brasileira', pt:'Literatura portuguesa', escolas:'Escolas literárias', curtos:'Contos, crônicas e poesia', contemp:'Literatura contemporânea', em:'Obras do Ensino Médio', vest:'Literatura para vestibulares', comp:'Leituras complementares' };
+const CATS = { br:'Literatura brasileira', pt:'Literatura portuguesa', escolas:'Escolas literárias', curtos:'Contos, crônicas e poesia', contemp:'Literatura contemporânea', em:'Obras do Ensino Médio', vest:'Literatura para vestibulares', comp:'Leituras complementares', conhec:'Conhecimento e não ficção', online:'Grátis na internet' };
 const CAT_COLOR = { br:'#1f4a36', pt:'#27405a', escolas:'#5a4a2a', curtos:'#5b3f57', contemp:'#6b2f2a', em:'#3c5b4a', comp:'#4a5560' };
 const W = (id,title,author,year,genre,school,themes,serie,cats,pages,syn,exams=[]) => ({ id,title,author,year,genre,school,themes,serie,cats,pages,syn,exams });
 const WORKS = [
@@ -646,8 +683,18 @@ const WORKS = [
   W('w_np','No Seu Pescoço','Chimamanda Ngozi Adichie',2009,'Contos','Literatura contemporânea (Nigéria)',['Imigração','Identidade','Racismo'],['3º'],['contemp','curtos','comp'],240,'Contos sobre nigerianos na Nigéria e nos Estados Unidos que enfrentam deslocamento, racismo, desigualdade e choques culturais.',[{x:'unicamp',ed:'2027 e 2028'}]),
   W('w_fm','Os Funerais da Mamãe Grande','Gabriel García Márquez',1962,'Contos','Literatura latino-americana',['Poder','Solidão','América Latina'],['3º'],['contemp','curtos','comp'],150,'Contos ambientados em pequenas cidades colombianas que tratam de poder, solidão e violência política, antecipando o universo de Cem Anos de Solidão.',[{x:'unicamp',ed:'2027, 2028 e 2029'}]),
   W('w_ta','Torto Arado','Itamar Vieira Junior',2019,'Romance','Literatura contemporânea',['Terra e trabalho','Herança da escravidão','Irmandade'],['3º'],['br','contemp','comp'],264,'Na Chapada Diamantina, as irmãs Bibiana e Belonísia têm a vida transformada por um acidente na infância. O romance discute o trabalho no campo, a posse da terra e a herança da escravidão.'),
-  W('w_pp','O Pequeno Príncipe','Antoine de Saint-Exupéry',1943,'Novela','—',['Amizade','Infância e vida adulta','Filosofia'],['1º'],['comp'],96,'Um aviador perdido no deserto conhece um pequeno príncipe vindo de outro planeta. Uma fábula filosófica sobre amizade, responsabilidade e o olhar dos adultos.')
+  W('w_pp','O Pequeno Príncipe','Antoine de Saint-Exupéry',1943,'Novela','—',['Amizade','Infância e vida adulta','Filosofia'],['1º'],['comp'],96,'Um aviador perdido no deserto conhece um pequeno príncipe vindo de outro planeta. Uma fábula filosófica sobre amizade, responsabilidade e o olhar dos adultos.'),
+  /* Para além da literatura: não ficção, ciência, biografia, ensaio e quadrinhos */
+  W('w_ma2','Pequeno Manual Antirracista','Djamila Ribeiro',2019,'Ensaio','Ciências humanas',['Racismo estrutural','Cidadania','Direitos'],['1º','2º','3º'],['conhec','comp'],136,'Em capítulos curtos, a filósofa Djamila Ribeiro apresenta conceitos e atitudes para reconhecer e combater o racismo no cotidiano. Bom repertório para debates e para a redação.'),
+  W('w_mal','Eu Sou Malala','Malala Yousafzai e Christina Lamb',2013,'Autobiografia','Biografia e memórias',['Direito à educação','Meninas e mulheres','Paquistão'],['1º','2º','3º'],['conhec','comp'],360,'A jovem paquistanesa que foi atacada por defender o direito das meninas de estudar conta sua história, até se tornar a pessoa mais jovem a receber o Prêmio Nobel da Paz.'),
+  W('w_haw','Breves Respostas para as Grandes Questões','Stephen Hawking',2018,'Divulgação científica','Ciências da natureza',['Universo','Ciência e sociedade','Futuro'],['2º','3º'],['conhec'],256,'O físico Stephen Hawking responde, em linguagem acessível, a perguntas como a origem do universo, a existência de vida fora da Terra e o futuro da humanidade.'),
+  W('w_kr2','Ideias para Adiar o Fim do Mundo','Ailton Krenak',2019,'Ensaio','Pensamento indígena contemporâneo',['Meio ambiente','Povos indígenas','Humanidade'],['1º','2º','3º'],['conhec','contemp'],88,'Textos curtos, nascidos de palestras, em que Ailton Krenak questiona a ideia de uma humanidade separada da natureza e propõe outras formas de viver na Terra.'),
+  W('w_per','Persépolis','Marjane Satrapi',2000,'Romance gráfico (HQ)','Quadrinhos e memórias',['Revolução Iraniana','Liberdade','Adolescência'],['2º','3º'],['conhec','comp'],352,'Em quadrinhos em preto e branco, a autora conta sua infância e adolescência no Irã durante a Revolução Islâmica e a guerra, e a vida como imigrante na Europa.')
 ];
+/* Obras em domínio público no Brasil: podem ser lidas gratuitamente e de forma legal na internet */
+const FREE_WORKS = ['w_dc','w_mp','w_co','w_ir','w_vs','w_pq','w_lu','w_pb','w_ma','w_ne','w_op','w_gs'];
+const FREE_LINKS = [['MEC Livros (biblioteca digital gratuita do MEC)','https://www.gov.br/mec/pt-br/mec-livros'],['Portal Domínio Público (MEC)','https://www.dominiopublico.gov.br/']];
+WORKS.forEach(w=>{ if(FREE_WORKS.includes(w.id)){ w.free = true; w.cats.push('online'); } });
 WORKS.forEach(w=>{ if(w.exams.length) w.cats.push('vest'); });
 const WORK = id => WORKS.find(w=>w.id===id);
 const workByTitle = t => WORKS.find(w=>norm(w.title)===norm(t));
@@ -657,10 +704,13 @@ const workColor = w => COVER_COLORS[hashStr(w.title)%COVER_COLORS.length];
 const EXAMS = {
   enem:{ name:'ENEM', full:'Exame Nacional do Ensino Médio', status:'none',
     text:'O ENEM não divulga lista de leituras obrigatórias. A prova de Linguagens cobra interpretação de textos literários e não literários, conhecimento das escolas literárias e relação entre texto e contexto. Ler obras completas amplia o repertório para a prova e para a redação.',
+    sources:[{ label:'INEP · provas e gabaritos oficiais do ENEM', url:'https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos' },{ label:'MEC Livros · biblioteca digital gratuita do MEC', url:'https://www.gov.br/mec/pt-br/mec-livros' }],
     tips:['Priorize interpretação: quem fala, para quem, com que intenção.','Relacione obras ao contexto histórico e social em que foram escritas.','Treine com trechos curtos de poesia, crônica e romance.','Use as obras como repertório na redação, com referência precisa.'] },
-  pas:{ name:'PAS/UnB', full:'Programa de Avaliação Seriada da Universidade de Brasília', status:'pending',
-    text:'O PAS avalia o estudante ao fim de cada ano do Ensino Médio (PAS 1, 2 e 3). A UnB publica, para cada etapa e subprograma, uma matriz com as obras a serem estudadas, que inclui literatura, música, artes visuais e filmes. Em 2026 a lista do PAS 1 do subprograma 2026-2028 foi revisada, com preferência por obras de acesso livre.',
-    source:{ label:'Cebraspe · publicações do PAS/UnB', url:'https://www.cebraspe.org.br/pas-unb/publicacoes/' },
+  pas:{ name:'PAS/UnB', full:'Programa de Avaliação Seriada da Universidade de Brasília', status:'official', edition:'PAS 1 · subprograma 2026-2028', listLabel:'Obras literárias da etapa 1',
+    list:[['A Epopeia de Gilgamesh','Anônimo',null],['Senhora minha, desde que vos vi','Afonso Fernandes',null],['Estas noites longas que Deus fez num grave dia','Juião Bolseiro',null],['Dom Fulano, que eu sei que tem fama de covarde','Dom Afonso Mendes de Besteiros',null],['Maria Peres se confessou dia desses','Fernão Velho',null],['Bendito seja o dia, o mês, o ano','Petrarca',null],['Mudam-se os tempos, mudam-se as vontades','Luís de Camões',null],['Ao desconcerto do mundo','Luís de Camões',null],['Soneto XVIII','William Shakespeare',null],['Carta a el-Rei Dom Manoel sobre o achamento do Brasil','Pero Vaz de Caminha',null],['O poeta na sua última hora de vida','Gregório de Matos',null],['Aos vícios','Gregório de Matos',null],['Aos caramurus da Bahia','Gregório de Matos',null],['O poeta muda o soneto pela terceira vez','Gregório de Matos',null],['Sermão do Bom Ladrão','Padre Antônio Vieira',null],['Soneto VII','Cláudio Manuel da Costa',null],['Leia a posteridade, ó pátrio Rio','Cláudio Manuel da Costa',null],['Canção Peregrina','Graça Graúna',null],['Ogum à Beira-Mar','Jeferson Tenório',null]],
+    text:'O PAS avalia o estudante ao fim de cada ano do Ensino Médio (PAS 1, 2 e 3). A UnB publica, para cada etapa e subprograma, a relação de obras a serem estudadas, que inclui literatura, teatro, música, artes visuais e filmes. Em janeiro de 2026 a UnB concluiu a revisão da lista do PAS 1 do subprograma 2026-2028, com preferência por obras de acesso livre. Abaixo estão as obras literárias dessa etapa; teatro, filmes, músicas e textos multimodais estão no documento oficial.',
+    source:{ label:'Cebraspe · relação de obras do PAS 1 (subprograma 2026-2028)', url:'https://cdn.cebraspe.org.br/Files_WP/Uploads/2026/Obras%20pas%201%20novo-1.pdf' },
+    sources:[{ label:'Cebraspe · publicações do PAS/UnB (guia, obras e provas anteriores)', url:'https://www.cebraspe.org.br/pas-unb/publicacoes/' },{ label:'Guia do PAS (Cebraspe, 2026)', url:'https://cdn.cebraspe.org.br/files_wp/Uploads/2026/Guia%20do%20PAS_v2.pdf' },{ label:'MEC Livros · biblioteca digital gratuita do MEC', url:'https://www.gov.br/mec/pt-br/mec-livros' }],
     tips:['Confira a matriz da sua etapa e do seu subprograma: as listas mudam.','Estude cada obra em diálogo com as outras linguagens da matriz.','Organize a leitura ao longo do ano, não só antes da prova.'] },
   fuvest:{ name:'FUVEST', full:'Vestibular da Universidade de São Paulo', status:'official', edition:'2027',
     list:[['Opúsculo Humanitário','Nísia Floresta','w_op'],['Nebulosas','Narcisa Amália','w_ne'],['Memórias de Martha','Júlia Lopes de Almeida','w_ma'],['Caminho de Pedras','Rachel de Queiroz','w_cp'],['A Paixão segundo G.H.','Clarice Lispector','w_gh'],['Geografia','Sophia de Mello Breyner Andresen','w_ge'],['Balada de Amor ao Vento','Paulina Chiziane','w_ba'],['Canção para Ninar Menino Grande','Conceição Evaristo','w_cm'],['A Visão das Plantas','Djaimilia Pereira de Almeida','w_vp']],
@@ -718,13 +768,60 @@ const BANK = [
   { id:'b7', skill:'figuras', text:'Li Machado de Assis nas férias inteiras.', q:'Ao dizer “li Machado de Assis”, o falante usa:', opts:['Metonímia (o autor no lugar da obra)','Ironia','Hipérbole','Personificação'], a:0, exp:'Ninguém lê uma pessoa: lê seus livros. Trocar a obra pelo autor é metonímia.' },
   { id:'b8', skill:'gramatica', text:'Estudou bastante; portanto, sentiu-se seguro na prova.', q:'“Portanto” introduz uma ideia de:', opts:['Conclusão','Oposição','Condição','Comparação'], a:0, exp:'“Portanto” apresenta a consequência ou conclusão do que foi dito antes: estudou, logo sentiu-se seguro.' }
 ];
-const ALLQ = {}; STAGES.forEach(s=>s.qs.forEach(q=>ALLQ[q.id]=q)); BANK.forEach(q=>ALLQ[q.id]=q);
+/* Banco de questões de vestibular: questões elaboradas pela equipe no estilo de cada processo seletivo
+   (não são itens oficiais). As provas oficiais ficam nos links de fonte de cada vestibular. */
+const VEST_Q = [
+  { id:'v1', exam:'enem', skill:'inferencia', text:'Charge: um jovem segura o celular e diz “Preciso de silêncio para ler”. Na tela, dezenas de notificações piscam ao mesmo tempo.', q:'A crítica construída pela cena se dirige principalmente:', opts:['à falta de bibliotecas nas cidades.','à dificuldade de concentração causada pelo excesso de estímulos digitais.','ao preço elevado dos livros.','à proibição do celular nas escolas.'], a:1, exp:'O contraste entre o desejo de silêncio e as notificações constantes mostra que a distração vem do próprio aparelho. A crítica não aparece de forma explícita: é inferida pela cena.' },
+  { id:'v2', exam:'enem', skill:'gramatica', text:'— Nós vai na feira amanhã cedo, que a mãe pediu — disse o menino ao professor, que respondeu: — Combinado, então nos vemos na segunda.', q:'Considerando a variação linguística, a fala do menino:', opts:['é um erro que impede a comunicação.','é uma variedade da língua, comum em situações informais, e foi compreendida pelo interlocutor.','mostra que o professor não entendeu o recado.','comprova que só existe uma forma correta de falar.'], a:1, exp:'O ENEM cobra com frequência a variação linguística. A concordância difere da norma-padrão, mas a comunicação acontece: o professor entende e responde. Não se trata de “erro” que impede o sentido.' },
+  { id:'v3', exam:'enem', skill:'contexto', work:'w_vs', text:'Em Vidas Secas (1938), Graciliano Ramos narra a trajetória de uma família de retirantes com frases curtas e vocabulário enxuto. Fabiano tem dificuldade de se expressar e sente-se inferior diante do soldado amarelo e do patrão.', q:'A relação entre a linguagem econômica do romance e o tema da obra está em:', opts:['mostrar a fartura da vida no sertão.','reforçar, na forma, a escassez material e de palavras vivida pelas personagens.','imitar a linguagem dos romances românticos.','tornar a leitura mais rápida, sem relação com o tema.'], a:1, exp:'A secura da linguagem acompanha a secura da vida: a forma do texto expressa a falta de recursos e de palavras das personagens, tema central do romance de 30.' },
+  { id:'v4', exam:'enem', skill:'figuras', text:'“E agora, José? / A festa acabou, / a luz apagou, / o povo sumiu, / a noite esfriou” (Carlos Drummond de Andrade, “José”).', q:'A repetição da pergunta “E agora, José?” ao longo do poema produz o efeito de:', opts:['celebração de uma conquista.','insistência num impasse, na falta de saída do sujeito.','descrição objetiva de uma festa.','humor sem relação com o tema.'], a:1, exp:'A pergunta que volta sem resposta, somada à sequência de perdas (festa, luz, povo), constrói a sensação de impasse e desamparo.' },
+  { id:'v5', exam:'pas', skill:'contexto', text:'Na Carta a el-Rei Dom Manoel (1500), Pero Vaz de Caminha descreve a terra e os povos indígenas com o olhar de um europeu interessado em riquezas e na conversão religiosa.', q:'Lida hoje, a Carta deve ser compreendida como:', opts:['um relato neutro e completo sobre os povos indígenas.','um documento histórico e literário que revela o ponto de vista do colonizador.','um romance indianista do século XIX.','um texto escrito pelos próprios indígenas.'], a:1, exp:'A Carta está na lista do PAS 1. Ela é fonte histórica e texto de valor literário, mas mostra apenas o olhar europeu: quem descreve escolhe o que ver e como nomear.' },
+  { id:'v6', exam:'pas', skill:'figuras', text:'“Mudam-se os tempos, mudam-se as vontades, / muda-se o ser, muda-se a confiança” (Luís de Camões).', q:'Nos versos, a repetição do verbo “mudar” reforça a ideia de que:', opts:['nada se transforma com o tempo.','a mudança é constante e atinge tudo, inclusive as pessoas.','apenas o clima muda.','o poeta deseja que tudo permaneça igual.'], a:1, exp:'A anáfora (repetição no início dos versos) acumula exemplos de mudança, do tempo às vontades e ao próprio ser. Soneto da lista do PAS 1.' },
+  { id:'v7', exam:'pas', skill:'inferencia', text:'Gregório de Matos, poeta barroco baiano, ficou conhecido como “Boca do Inferno” por seus poemas satíricos contra autoridades e costumes da Bahia do século XVII.', q:'O apelido “Boca do Inferno” permite inferir que sua poesia satírica:', opts:['elogiava os governantes da época.','criticava com dureza e ironia a sociedade e o poder.','tratava apenas de temas religiosos devotos.','era escrita para crianças.'], a:1, exp:'O apelido sugere uma fala que incomoda e ataca. Poemas como “Aos vícios” e “Aos caramurus da Bahia”, da lista do PAS 1, mostram essa sátira.' },
+  { id:'v8', exam:'fuvest', skill:'ideia', work:'w_gh', text:'Em A Paixão segundo G.H., de Clarice Lispector, a narradora conta, em primeira pessoa, a experiência desencadeada pelo encontro com uma barata no quarto da antiga empregada.', q:'Nessa obra, o acontecimento banal funciona como:', opts:['ponto de partida para uma reflexão profunda sobre identidade e existência.','pretexto para uma história policial.','descrição técnica de uma limpeza doméstica.','crítica à vida no campo.'], a:0, exp:'Em Clarice, o cotidiano costuma abrir uma crise interior. O encontro com a barata leva G.H. a questionar quem é e o que a separa do mundo.' },
+  { id:'v9', exam:'fuvest', skill:'contexto', work:'w_ba', text:'Primeiro romance publicado por uma mulher moçambicana, Balada de Amor ao Vento, de Paulina Chiziane, narra o amor de Sarnau e Mwando em meio às tradições do sul de Moçambique.', q:'Um tema central da obra é:', opts:['a conquista espacial.','a tensão entre tradição, colonialismo e autonomia feminina.','a vida nas grandes cidades europeias.','a guerra de Troia.'], a:1, exp:'O romance discute casamento imposto, poligamia e o lugar da mulher, num Moçambique marcado pela tradição e pelo colonialismo.' },
+  { id:'v10', exam:'unicamp', skill:'inferencia', work:'w_mp', text:'“Não tive filhos, não transmiti a nenhuma criatura o legado da nossa miséria.” (Machado de Assis, Memórias Póstumas de Brás Cubas, capítulo “Das negativas”).', q:'No fecho do romance, a frase de Brás Cubas expressa:', opts:['otimismo diante da vida.','uma visão pessimista e irônica da condição humana.','arrependimento por não ter estudado.','alegria por ter muitos herdeiros.'], a:1, exp:'O narrador transforma uma ausência em “saldo positivo”, porque vê a vida humana como miséria. É a ironia pessimista que marca o livro.' },
+  { id:'v11', exam:'unicamp', skill:'inferencia', work:'w_od', text:'Nos contos de Olhos d’Água, Conceição Evaristo dá voz a personagens negras das periferias, num projeto literário que a autora chama de “escrevivência”.', q:'O termo “escrevivência” sugere uma escrita:', opts:['afastada da experiência de vida.','que nasce da vivência, sobretudo de mulheres negras, e a transforma em literatura.','feita apenas para concursos.','que imita os romances do século XIX.'], a:1, exp:'A palavra junta “escrever” e “vivência”: a experiência coletiva e pessoal é matéria da literatura.' },
+  { id:'v12', exam:'unicamp', skill:'contexto', work:'w_kr', text:'Em A Vida Não É Útil, Ailton Krenak questiona a ideia de que a vida precisa ser útil e produtiva o tempo todo.', q:'A crítica do autor se volta principalmente contra:', opts:['a valorização do descanso.','a lógica do consumo e da produtividade que separa os humanos da natureza.','a existência das florestas.','a leitura de livros.'], a:1, exp:'Krenak propõe outra relação com a Terra e com o tempo, contra a ideia de progresso baseada em produzir e consumir sem limite.' }
+];
+const ALLQ = {}; STAGES.forEach(s=>s.qs.forEach(q=>ALLQ[q.id]=q)); BANK.forEach(q=>ALLQ[q.id]=q); VEST_Q.forEach(q=>ALLQ[q.id]=q);
+
+/* Bimestres do ano letivo (datas de referência; numa versão real viriam do calendário da rede) */
+function bimRanges(y){ return [[1,'02-02','04-17'],[2,'04-20','07-10'],[3,'07-27','09-30'],[4,'10-01','12-18']].map(([n,s,e])=>({ n, start:`${y}-${s}`, end:`${y}-${e}` })); }
+const bimRange = n => bimRanges(+today().slice(0,4))[n-1];
+function currentBim(){ const t = today(), R = bimRanges(+t.slice(0,4)); const cur = R.find(r=>t>=r.start&&t<=r.end); if(cur) return cur.n; const next = R.find(r=>t<r.start); return next ? Math.max(1, next.n-1) : 4; }
+const STAGE_TITLES = ['Começo da leitura','Desenvolvimento','Conflito e virada','Desfecho e reflexão'];
+/* Perguntas sugeridas para a trilha de uma obra (o professor pode editar, apagar ou criar as suas) */
+const SUGGESTED_TRAILS = {
+  w_dc:[
+    [ { skill:'inferencia', text:'No primeiro capítulo, um jovem poeta do bairro chama o narrador de “Dom Casmurro”, e ele adota o apelido como título do livro.', q:'O que a escolha do título revela sobre o narrador?', opts:['Que ele tem um título de nobreza.','Que ele se vê, com certa ironia, como um homem fechado e solitário.','Que o livro é uma obra coletiva.','Que ele foi homenageado pela cidade.'], a:1, exp:'“Casmurro” é o homem calado e metido consigo. Adotar o apelido mostra um narrador amargurado, que olha a própria vida com ironia.' },
+      { skill:'ideia', text:'“O meu fim evidente era atar as duas pontas da vida, e restaurar na velhice a adolescência.”', q:'O que esse objetivo indica sobre a narração?', opts:['A história é narrada no momento em que acontece.','Um narrador idoso reconstrói o passado pela memória, de forma parcial.','O narrador é neutro e sabe tudo sobre todos.','O livro é um diário escrito na adolescência.'], a:1, exp:'Bento escreve na velhice e reconstrói a juventude pela memória. Isso torna a narração subjetiva: é a versão dele.' } ],
+    [ { skill:'figuras', text:'José Dias descreve Capitu com “olhos de cigana oblíqua e dissimulada”.', q:'A expressão contribui para:', opts:['apresentar Capitu como alguém sem mistério.','construir desde cedo uma imagem de Capitu ligada à desconfiança.','elogiar a família de Capitu.','descrever apenas a cor dos olhos.'], a:1, exp:'“Oblíqua” e “dissimulada” sugerem alguém que esconde intenções. A imagem planta a suspeita que vai crescer no romance.' },
+      { skill:'contexto', text:'Bentinho é destinado ao seminário por causa de uma promessa feita por sua mãe, D. Glória.', q:'Esse conflito mostra principalmente:', opts:['a vocação religiosa de Bentinho.','como a vontade da família e a religião interferem no destino do jovem.','o desinteresse de Bentinho por Capitu.','que Bentinho queria ser padre desde criança.'], a:1, exp:'A promessa materna e o peso da religião na elite do século XIX decidem o futuro de Bentinho, que tenta escapar do seminário.' } ],
+    [ { skill:'inferencia', text:'No velório de Escobar, Bento interpreta o olhar de Capitu para o morto como sinal de sentimento por ele.', q:'Para o leitor atento, essa “prova” é:', opts:['definitiva, pois é confirmada por outras personagens.','frágil, pois depende apenas da interpretação de um narrador ciumento.','irrelevante para a história.','contada pela própria Capitu.'], a:1, exp:'Só temos a leitura de Bento. Um narrador ciumento interpreta gestos a favor da própria suspeita.' },
+      { skill:'inferencia', text:'Com o passar dos anos, Bento passa a ver no filho, Ezequiel, uma semelhança cada vez maior com Escobar.', q:'Essa semelhança é apresentada:', opts:['por um exame científico.','pelo olhar de Bento, que já suspeitava da traição.','por uma confissão de Capitu.','por uma carta de Escobar.'], a:1, exp:'A semelhança é percebida por quem já desconfiava. O romance não oferece prova externa.' } ],
+    [ { skill:'ideia', text:'O romance termina sem confirmar se houve ou não traição.', q:'Esse final faz do leitor:', opts:['alguém que recebe a verdade pronta.','um juiz que precisa avaliar a versão de um narrador parcial.','testemunha ocular dos fatos.','personagem do livro.'], a:1, exp:'Sem a voz de Capitu, o leitor precisa pesar as evidências e desconfiar de quem conta.' },
+      { skill:'figuras', text:'No fim, Bento diz que a Capitu adulta já estava dentro da menina, “como a fruta dentro da casca”.', q:'A comparação revela que o narrador:', opts:['acredita que Capitu mudou completamente.','tenta convencer o leitor de que o caráter de Capitu sempre foi o mesmo, reforçando a acusação.','elogia a infância de Capitu.','fala sobre agricultura.'], a:1, exp:'A comparação sugere uma essência que só “amadureceu”. É um argumento retórico de Bento, não uma prova.' } ]
+  ]
+};
+function newTrail(work, bim, relative){
+  const r = bimRange(bim), len = Math.max(4, diffDays(r.start, r.end)), sug = SUGGESTED_TRAILS[work];
+  return { work, created:today(), stages: STAGE_TITLES.map((t,i)=>({ id:uid('et'), title:t,
+    release: relative ? addDays(today(), [-20,-6,8,22][i]) : addDays(r.start, Math.floor(i*len/4)),
+    qs: sug ? sug[i].map((q,k)=>({ ...q, id:uid('tq'), skill:q.skill })) : [] })) };
+}
+function seedTrails(s){
+  const b = currentBim(); const cr = s.commonReads['2b'] = s.commonReads['2b'] || {};
+  if(!cr[b] || !cr[b].work) cr[b] = { work:'w_dc', mode:'casa' };
+  const tr = { '2b':{} }; if(cr[b].work==='w_dc') tr['2b'][b] = newTrail('w_dc', b, true);
+  return tr;
+}
 
 const LEVEL_NAMES = ['Leitor iniciante','Leitor regular','Leitor atento','Leitor crítico','Leitor analítico','Leitor autônomo','Leitor de referência'];
 const levelOf = xp => Math.floor(xp/100)+1;
 const levelName = lv => LEVEL_NAMES[Math.min(lv-1, LEVEL_NAMES.length-1)];
 const STATUS = { quero:'Quero ler', lendo:'Lendo', concluido:'Concluído', pausado:'Pausado' };
-const TYPES = { fisico:'Livro físico', digital:'Livro digital', emprestado:'Emprestado' };
+const TYPES = { fisico:'Livro físico', digital:'Livro digital', emprestado:'Emprestado', online:'Publicado na internet' };
 const XP_RULES = { session:5, sessionDailyCap:3, dailyGoal:10, finishBook:50, finishMarks:20, trailCorrect:15, stageMarks:10, bankCorrect:5, challengeCorrect:10, challengePerfectMarks:10, achievementMarks:10 };
 const WEEK_PAGE_GOAL = 100;
 
@@ -783,15 +880,18 @@ function buildDemo(){
 function migrate(s){
   // Versão anterior (v1): moedas viram "marcadores", livros ganham vínculo com o catálogo.
   if(s.version===1){ s.marks = s.coins||0; delete s.coins; s.version = 2; }
+  s.trailAns = s.trailAns || {}; s.vestDone = s.vestDone || {}; s.notified = s.notified || {};
   s.commonReads = s.commonReads || {}; s.doubts = s.doubts || []; s.circles = s.circles || {}; s.planning = s.planning || {}; s.recos = s.recos || {}; s.events = s.events || [];
   Object.keys(s.recos).forEach(k=>{ if(!k.includes(':')){ s.recos['2b:'+k] = s.recos[k]; delete s.recos[k]; } }); // marcações antigas eram da turma 2º B
   s.books.forEach(b=>{ if(!b.catId){ const w = workByTitle(b.title); if(w) b.catId = w.id; } delete b.emoji; });
+  if(!s.trails) s.trails = seedTrails(s);
   return s;
 }
 let state = readKey(STORE_KEY) || readKey(OLD_KEY);
-if(!state || !state.books) state = buildDemo(); else state = migrate(state);
+if(!state || !state.books) state = buildDemo();
+state = migrate(state);
 save();
-const ui = { readTab:'andamento', shelfFilter:'todos', shelfSort:'titulo', shelfSearch:'', catQ:'', catCat:'todas', catExam:'todos', catSerie:'todas', catGenre:'todos', catSort:'titulo', exam:'fuvest', tSort:'nome', tSearch:'', tFilter:'todos', resType:'todos', ctYear:'todos', ctSort:'nome', classId:null };
+const ui = { geralTab:'resumo', trBim:null, readTab:'andamento', shelfFilter:'todos', shelfSort:'titulo', shelfSearch:'', catQ:'', catCat:'todas', catExam:'todos', catSerie:'todas', catGenre:'todos', catSort:'titulo', exam:'fuvest', tSort:'nome', tSearch:'', tFilter:'todos', resType:'todos', ctYear:'todos', ctSort:'nome', classId:null };
 const UI0 = { ...ui };
 
 /* =========================================================
@@ -851,7 +951,7 @@ const missionState = m => { const p = Math.min(m.prog(), m.goal); const claimed 
 const claimableMissions = () => MISSIONS.filter(m=>{ const s=missionState(m); return s.done && !s.claimed; });
 const ACH = [
   { id:'primeiro_capitulo', icon:'book', title:'Primeiro capítulo', desc:'Registrar a primeira sessão de leitura.', goal:1, prog:()=>state.sessions.filter(s=>s.pages>0).length },
-  { id:'semana', icon:'flame', title:'Sete dias seguidos', desc:'Ler em 7 dias consecutivos.', goal:7, prog:()=>readingStreak() },
+  { id:'semana', icon:'bookOpen', title:'Sete dias seguidos', desc:'Ler em 7 dias consecutivos.', goal:7, prog:()=>readingStreak() },
   { id:'dez_sessoes', icon:'clock', title:'Dez sessões', desc:'Registrar 10 sessões de leitura.', goal:10, prog:()=>state.sessions.filter(s=>s.kind==='sessao'&&s.pages>0).length },
   { id:'primeiro_livro', icon:'check', title:'Primeiro livro concluído', desc:'Terminar um livro acompanhado na plataforma.', goal:1, prog:()=>state.books.filter(b=>b.completionRewarded).length },
   { id:'guardiao', icon:'library', title:'Leitor pontual', desc:'Devolver 2 empréstimos dentro do prazo.', goal:2, prog:onTimeReturns },
@@ -868,7 +968,7 @@ function grant(xp, marks){
   const after = levelOf(state.xp);
   if(after>before){ pushEvent('award', `Você chegou ao nível ${after}: ${levelName(after)}.`); setTimeout(()=>toast(`Nível ${after} alcançado: ${levelName(after)}.`, 'gold'), 600); }
 }
-function pushEvent(icon, text){ state.events.unshift({ id:uid('e'), icon, text, date:today(), read:false }); state.events = state.events.slice(0,30); }
+function pushEvent(icon, text, tag){ if(tag) state.events = state.events.filter(e=>e.tag!==tag); state.events.unshift({ id:uid('e'), icon, text, date:today(), read:false, tag:tag||null }); state.events = state.events.slice(0,30); }
 function checkAchievements(){
   const newly = [];
   ACH.forEach(a=>{ if(!state.achievements[a.id] && a.prog()>=a.goal){ state.achievements[a.id]=today(); state.marks += XP_RULES.achievementMarks; pushEvent(a.icon, `Conquista: ${a.title}`); newly.push(a); } });
@@ -957,7 +1057,7 @@ function examTags(w){ return w.exams.map(e=>`<span class="tag official" title="L
 function workItem(w){
   const mine = bookForWork(w);
   return `<article class="work">${cover(w)}<div style="min-width:0"><h3>${esc(w.title)}</h3><div class="by">${esc(w.author)}${w.year?` · ${w.year}`:''}</div>
-    <div class="tags"><span class="tag">${esc(w.genre)}</span>${w.school&&w.school!=='—'?`<span class="tag line">${esc(w.school)}</span>`:''}${examTags(w)}</div>
+    <div class="tags"><span class="tag">${esc(w.genre)}</span>${w.school&&w.school!=='—'?`<span class="tag line">${esc(w.school)}</span>`:''}${w.free?`<span class="tag blue">${ic('globe')} Grátis na internet</span>`:''}${examTags(w)}</div>
     <p class="syn">${esc(w.syn)}</p>
     <div class="acts"><button type="button" class="btn btn-secondary btn-sm" data-act="work" data-id="${w.id}">Ver detalhes</button>
     ${mine?`<button type="button" class="btn btn-quiet btn-sm" data-act="book" data-id="${mine.id}">${ic('check')} Na sua estante · ${STATUS[mine.status]}</button>`:`<button type="button" class="btn btn-quiet btn-sm" data-act="add-work" data-id="${w.id}">${ic('plus')} Adicionar à estante</button>`}</div></div></article>`;
@@ -1076,7 +1176,7 @@ function renderHeader(){
   $('#bellBtn').setAttribute('aria-label', `Notificações: ${n} ${plural(n,'nova','novas')}`); $('#bellBtn').title = 'Notificações';
   $('#profileBtn').innerHTML = isProf()
     ? `<span class="avatar">RS</span><span class="pmeta"><b>${esc(session.name)}</b><small>${esc(session.detail)}</small></span>`
-    : `<span class="avatar">MC</span><span class="pmeta"><b>${esc(state.profile.name)}</b><small class="num">Nível ${levelOf(state.xp)} · ${state.xp} XP</small></span>`;
+    : `<span class="avatar">MC</span><span class="pmeta"><b>${esc(state.profile.name)}</b><small class="num">Nível ${levelOf(state.xp)} · ${state.xp} pontos</small></span>`;
 }
 function closePopovers(){ const p = $('#profilePop'); if(p && !p.hidden){ p.hidden = true; $('#profileBtn').setAttribute('aria-expanded','false'); } }
 function toggleProfile(){
@@ -1089,10 +1189,10 @@ function toggleProfile(){
        <button type="button" class="row-link" data-act="about">${ic('info')} Sobre o protótipo</button>
        <button type="button" class="row-link" data-act="logout">${ic('logout')} Encerrar sessão</button>`
     : `<div><b>${esc(state.profile.name)}</b><div class="xs muted">${esc(state.profile.turma)} · perfil demonstrativo</div></div>
-       <div class="stack" style="gap:6px"><div class="row" style="justify-content:space-between"><span class="small">Nível ${lv} · ${levelName(lv)}</span><span class="xs muted num">${state.xp%100}/100 XP</span></div>${progressBar(state.xp%100,'gold')}
-       <div class="row xs muted" style="gap:14px"><span>${ic('flame')} ${studyStreak()} ${plural(studyStreak(),'dia')} de estudo</span><span>${ic('mark')} ${state.marks} marcadores</span></div></div><div class="rule"></div>
+       <div class="stack" style="gap:6px"><div class="row" style="justify-content:space-between"><span class="small">Nível ${lv} · ${levelName(lv)}</span><span class="xs muted num">${state.xp%100}/100 pontos</span></div>${progressBar(state.xp%100,'gold')}
+       <div class="row xs muted" style="gap:14px"><span>${ic('bookOpen')} ${studyStreak()} ${plural(studyStreak(),'dia')} de estudo</span><span>${ic('mark')} ${state.marks} marcadores</span></div></div><div class="rule"></div>
        <button type="button" class="row-link" data-act="notifs">${ic('bell')} Notificações</button>
-       <button type="button" class="row-link" data-act="go" data-to="desafios">${ic('award')} Desafios, metas e conquistas</button>
+       <button type="button" class="row-link" data-act="go" data-to="desafios">${ic('award')} Desafios e metas</button>
        <button type="button" class="row-link" data-act="go-metas">${ic('mark')} Metas e recompensas</button>
        <button type="button" class="row-link" data-act="go" data-to="leitura" data-rt="progresso">${ic('chart')} Meu progresso</button>
        <button type="button" class="row-link" data-act="about">${ic('info')} Sobre o protótipo</button>
@@ -1110,9 +1210,9 @@ function pageEntrada(){
     <h1>Leia além da linha. <em>Entenda o que está entre elas.</em></h1>
     <p class="lead">A Entrelinhas acompanha o hábito de leitura, desenvolve a interpretação de textos e prepara para o ENEM, o PAS e os vestibulares, com apoio pedagógico para professores. Escolha seu perfil para entrar.</p></section>
   <section class="access" aria-label="Escolha seu perfil de acesso">
-    <a class="access-card" href="#login-aluno"><span class="ai">${ic('book')}</span><h2>Área do Estudante</h2><p>Para estudantes do Ensino Médio acompanharem suas leituras e treinarem interpretação.</p>
-      <ul><li>Leitura, estante e empréstimos da biblioteca</li><li>Catálogo de obras e listas de vestibulares</li><li>Trilhas de interpretação e questionários</li><li>Desafios, metas e conquistas</li></ul><span class="go">Entrar como estudante ${ic('arrow')}</span></a>
-    <a class="access-card prof" href="#login-prof"><span class="ai">${ic('users')}</span><h2>Área do Professor</h2><p>Para professores acompanharem a turma e planejarem intervenções de leitura.</p>
+    <a class="access-card" href="#login-aluno"><span class="ai">${ic('student')}</span><h2>Área do Estudante</h2><p>Para estudantes do Ensino Médio acompanharem suas leituras e treinarem interpretação.</p>
+      <ul><li>Leitura, estante e empréstimos da biblioteca</li><li>Catálogo de obras e listas de vestibulares</li><li>Trilhas de interpretação e questionários</li><li>Desafios e metas com questões de vestibular</li></ul><span class="go">Entrar como estudante ${ic('arrow')}</span></a>
+    <a class="access-card prof" href="#login-prof"><span class="ai">${ic('teacher')}</span><h2>Área do Professor</h2><p>Para professores acompanharem a turma e planejarem intervenções de leitura.</p>
       <ul><li>Indicadores de leitura e desempenho da turma</li><li>Dificuldades por habilidade de interpretação</li><li>Recomendações pedagógicas justificadas</li><li>Recursos e planejamento de aulas</li></ul><span class="go">Entrar como professor ${ic('arrow')}</span></a>
   </section>
   <section class="objectives" aria-label="Objetivos da plataforma">
@@ -1120,6 +1220,17 @@ function pageEntrada(){
     <div><span class="n">ii.</span><h3>Interpretação de textos</h3><p>Trilhas por habilidade com questões comentadas, do trecho curto à questão de vestibular.</p></div>
     <div><span class="n">iii.</span><h3>Apoio ao professor</h3><p>Dados da turma transformados em prioridades, atividades e sugestões de leitura.</p></div>
   </section>
+  <section class="gov-band" aria-labelledby="govT"><div><span class="kicker" style="margin:0">Para redes públicas de ensino</span><h2 id="govT" style="font-size:1.6rem;margin-top:4px">Mais leitura na escola pública, com acompanhamento de verdade</h2><p class="muted" style="margin-top:6px;max-width:70ch">O Entrelinhas foi pensado para elevar os índices de leitura dos estudantes do Ensino Médio da rede pública, apoiando o professor em sala e dando à gestão dados claros sobre o hábito de leitura de cada turma.</p></div>
+    <div class="gov-grid">
+      <div>${ic('chart')}<h3>Dados para a gestão</h3><p class="small muted">Leitura, participação e dificuldades por turma e por habilidade, prontos para orientar decisões pedagógicas.</p></div>
+      <div>${ic('teacher')}<h3>Apoio ao professor</h3><p class="small muted">Leitura comum do bimestre, trilhas com perguntas do próprio professor, roda de conversa e recomendações a partir dos erros da turma.</p></div>
+      <div>${ic('grad')}<h3>Foco no ENEM e no PAS</h3><p class="small muted">Desafios diários com questões de vestibular e listas de obras com fontes oficiais, como INEP e Cebraspe.</p></div>
+      <div>${ic('globe')}<h3>Acesso simples</h3><p class="small muted">Funciona no navegador do celular ou do computador, sem instalação, e indica obras gratuitas e de domínio público.</p></div></div>
+    <div class="table-wrap"><table class="compare"><caption class="sr-only">Como o Entrelinhas complementa uma biblioteca digital</caption><thead><tr><th scope="col"></th><th scope="col">Biblioteca digital (ex.: MEC Livros)</th><th scope="col">Entrelinhas</th></tr></thead><tbody>
+      <tr><th scope="row">Papel principal</th><td>Dá acesso gratuito aos livros, por empréstimo digital.</td><td>Acompanha e incentiva a leitura e a aprendizagem do estudante.</td></tr>
+      <tr><th scope="row">Professor e turma</th><td>Uso individual de cada leitor.</td><td>Área do professor com turmas, leitura comum, trilhas e recomendações.</td></tr>
+      <tr><th scope="row">Vestibulares</th><td>Oferece obras para ler.</td><td>Liga as obras ao ENEM, ao PAS e aos vestibulares, com questões comentadas todos os dias.</td></tr>
+      <tr><th scope="row">Juntos</th><td colspan="2">O estudante pode ler a obra numa biblioteca digital gratuita e registrar a leitura, responder às trilhas e treinar no Entrelinhas.</td></tr></tbody></table></div></section>
   <div class="notice">Versão de demonstração: o login é simulado neste navegador para apresentar o conceito. As credenciais de teste aparecem na tela de login de cada perfil.</div></div>`;
 }
 function pageLogin(role){
@@ -1129,7 +1240,7 @@ function pageLogin(role){
     : ['Veja indicadores e gráficos da turma','Identifique dificuldades por habilidade','Planeje atividades com recursos prontos'];
   return `<div class="wrap page" style="gap:28px"><div><button type="button" class="btn btn-quiet btn-sm" data-act="go" data-to="entrada" style="padding-left:0">${ic('arrow').replace('<svg class="ic ','<svg style="transform:rotate(180deg)" class="ic ')} Voltar à página inicial</button></div>
   <div class="login-layout">
-    <section class="login-card" aria-labelledby="loginTitle"><span class="role-pill ${role==='prof'?'prof':''}">${ic(role==='aluno'?'book':'users')} ${R0.area}</span>
+    <section class="login-card" aria-labelledby="loginTitle"><span class="role-pill ${role==='prof'?'prof':''}">${ic(role==='aluno'?'student':'teacher')} ${R0.area}</span>
       <div><h1 id="loginTitle">Entrar como ${role==='aluno'?'estudante':'professor'}</h1><p class="small muted" style="margin-top:6px">Use seu usuário ou e-mail e a senha deste perfil.</p></div>
       <div id="loginError" class="form-error" role="alert" hidden></div>
       <form class="form" id="loginForm" novalidate>
@@ -1177,10 +1288,10 @@ function renderFooter(){
   const links = (title, list) => `<div><h4>${title}</h4><ul>${list.map(([r,l])=>`<li><button type="button" data-act="go" data-to="${r}">${l}</button></li>`).join('')}</ul></div>`;
   const cols = !session ? links('Acesso', [['entrada','Página inicial'],['login-aluno','Área do Estudante'],['login-prof','Área do Professor']])
     : isProf() ? links('Área do Professor', [['prof-turmas','Minhas Turmas'], ...(ui.classId ? PROF_CLASS_PAGES.map(([r,l])=>[`${r}/${ui.classId}`, `${l} · ${CLASS_BY_ID[ui.classId].name}`]) : []), ['prof-recursos','Recursos pedagógicos']])
-    : links('Área do Estudante', [['catalogo','Catálogo de obras'],['vestibulares','ENEM, PAS e vestibulares'],['leitura','Minha leitura'],['trilhas','Trilhas de interpretação'],['desafios','Desafios e conquistas']]);
+    : links('Área do Estudante', [['catalogo','Catálogo de obras'],['vestibulares','ENEM, PAS e vestibulares'],['leitura','Minha leitura'],['trilhas','Trilhas de interpretação'],['desafios','Desafios e metas']]);
   $('#footerInner').innerHTML = `<div class="brand"><b>Entrelinhas</b><p style="margin-top:8px;max-width:38ch">Plataforma de incentivo à leitura para o Ensino Médio: hábito de leitura, interpretação de textos e preparação para ENEM, PAS e vestibulares, com apoio pedagógico para professores.</p></div>
     ${cols}${about}<div></div>
-    <div class="bottom"><span>Entrelinhas · protótipo funcional, sem servidor: os dados ficam salvos apenas neste navegador.</span><span>Listas de vestibulares consultadas em outubro de 2026. Confira sempre o edital oficial.</span></div>`;
+    <div class="bottom"><span>Entrelinhas · protótipo funcional, sem servidor: os dados ficam salvos apenas neste navegador.</span><span>Listas de vestibulares consultadas entre outubro e dezembro de 2026. Confira sempre o edital oficial.</span></div>`;
 }
 
 /* =========================================================
@@ -1231,7 +1342,7 @@ function pageHome(){
     <div class="activity-cards">
       <div class="activity"><h3>Catálogo de livros</h3><p>Pesquise obras, filtre por categoria, série ou vestibular e abra a ficha com os detalhes de cada livro.</p><button type="button" class="btn btn-secondary" data-act="go" data-to="catalogo">Abrir catálogo</button></div>
       <div class="activity"><h3>Minhas Leituras</h3><p>Veja sua estante, registre páginas lidas e acompanhe os empréstimos.</p><button type="button" class="btn btn-secondary" data-act="go" data-to="leitura">Abrir Minhas Leituras</button></div>
-      <div class="activity"><h3>Desafios e conquistas</h3><p>Desafio do dia, quiz de interpretação e conquistas desbloqueadas.</p><button type="button" class="btn btn-secondary" data-act="go" data-to="desafios">Ver desafios</button></div>
+      <div class="activity"><h3>Desafios e metas</h3><p>Desafio do dia com questões de vestibular, metas de leitura e conquistas.</p><button type="button" class="btn btn-secondary" data-act="go" data-to="desafios">Ver desafios</button></div>
       <div class="activity"><h3>Metas e recompensas</h3><p>${claimableMissions().length?`Você tem ${claimableMissions().length} ${plural(claimableMissions().length,'meta cumprida','metas cumpridas')} para resgatar.`:'Acompanhe suas metas e resgate seus pontos quando elas forem cumpridas.'}</p><button type="button" class="btn ${claimableMissions().length?'btn-primary':'btn-secondary'}" data-act="go-metas">${claimableMissions().length?'Resgatar pontos':'Ver metas'}</button></div>
       <div class="activity"><h3>Notificações</h3><p>Lembretes de devolução, metas cumpridas e atividade recente. Também ficam no sino, no topo da página.</p><button type="button" class="btn btn-secondary" data-act="notifs">Abrir notificações</button></div>
     </div></section>
@@ -1275,7 +1386,7 @@ function pageCatalogo(){
   const list = filteredWorks();
   const genres = [...new Set(WORKS.map(w=>w.genre))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
   const anyFilter = ui.catQ || ui.catCat!=='todas' || ui.catExam!=='todos' || ui.catSerie!=='todas' || ui.catGenre!=='todos';
-  return `<div class="wrap page"><div class="page-head"><div><span class="kicker">Catálogo literário</span><h1>Obras para ler, estudar e discutir</h1><p>Literatura brasileira e de língua portuguesa organizada por categoria, série e vestibular. Toque em “Ver detalhes” para abrir a ficha de cada obra e em “Adicionar à estante” para guardá-la em Minhas Leituras.</p></div>
+  return `<div class="wrap page"><div class="page-head"><div><span class="kicker">Catálogo literário</span><h1>Obras para ler, estudar e discutir</h1><p>Literatura brasileira e de língua portuguesa, obras de outras áreas do conhecimento e leituras gratuitas na internet, organizadas por categoria, série e vestibular. Toque em “Ver detalhes” para abrir a ficha de cada obra e em “Adicionar à estante” para guardá-la em Minhas Leituras.</p></div>
     <button type="button" class="btn btn-secondary" data-act="add-book">${ic('plus')} Cadastrar outro livro</button></div>
   <div class="cat-layout">
     <aside class="filters" aria-label="Filtros do catálogo">
@@ -1308,6 +1419,7 @@ function openWork(id){
     <dl class="info-list"><dt>Gênero</dt><dd>${esc(w.genre)}</dd><dt>Escola ou contexto</dt><dd>${esc(w.school)}</dd><dt>Temas principais</dt><dd>${w.themes.map(esc).join(' · ')}</dd>
       <dt>Indicação</dt><dd>${w.serie.length===3?'Qualquer série do Ensino Médio':w.serie.map(s=>s+' ano').join(' e ')}</dd><dt>Páginas</dt><dd>cerca de ${w.pages} (varia por edição)</dd>
       <dt>Vestibulares</dt><dd>${w.exams.length? w.exams.map(e=>`Lista oficial ${EXAMS[e.x].name} ${esc(e.ed)}`).join('; ') : 'Sem vínculo com lista oficial confirmada neste catálogo. '+(w.cats.includes('em')?'Obra frequentemente estudada no Ensino Médio.':w.cats.includes('comp')?'Leitura complementar para ampliar o repertório.':'Relevante para a formação literária.')}</dd></dl>
+    ${w.free?`<div class="notice">${ic('globe')} <b>Leitura gratuita na internet.</b> Esta obra está em domínio público e pode ser lida de graça, de forma legal: ${FREE_LINKS.map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${l}</a>`).join(' · ')}.</div>`:''}
     ${tips[w.school]?`<div class="notice">Dica de leitura: ${tips[w.school]}</div>`:''}
     ${w.exams.length?`<div class="notice">Lista conferida em outubro de 2026. Antes da prova, confirme no edital oficial da instituição.</div>`:''}
     <div class="row">${isProf()?'':mine?`<button type="button" class="btn btn-primary" data-act="book" data-id="${mine.id}" data-close="1">${ic('check')} Na sua estante · ${STATUS[mine.status]}</button>`:`<span class="small muted" style="flex-basis:100%">Adicionar esta obra à minha estante:</span><button type="button" class="btn btn-primary" data-act="add-work" data-id="${w.id}" data-st="quero" data-close="1">${ic('mark')} Quero ler</button><button type="button" class="btn btn-secondary" data-act="add-work" data-id="${w.id}" data-st="lendo" data-close="1">${ic('book')} Comecei a ler</button>`}</div>` });
@@ -1316,6 +1428,22 @@ function openWork(id){
 /* =========================================================
    Página: Vestibulares
    ========================================================= */
+const vestPool = k => k==='outros' ? VEST_Q.slice() : VEST_Q.filter(q=>q.exam===k);
+function vestBankHTML(k){
+  const list = vestPool(k), done = state.vestDone || {};
+  const solved = list.filter(q=>done[q.id]).length;
+  return `<section class="section" id="banco-vest"><div class="section-head"><div><h2>Perguntas de vestibular · ${k==='outros'?'todos os processos':EXAMS[k].name}</h2><p>${list.length} ${plural(list.length,'questão comentada','questões comentadas')} no estilo ${k==='outros'?'dos vestibulares':`do ${EXAMS[k].name}`} · ${solved} ${plural(solved,'acertada','acertadas')} por você. As mesmas questões aparecem no desafio do dia.</p></div>
+    <button type="button" class="btn btn-primary" data-act="vest-quiz" data-exam="${k}">${ic('question')} Responder agora</button></div>
+    <div class="vq-list">${list.map(q=>`<div class="vq"><span class="tag official">${EXAMS[q.exam].name}</span><span class="tag line">${SKILL_SHORT[q.skill]}</span>${q.work&&WORK(q.work)?`<button type="button" class="link-btn small" data-act="work" data-id="${q.work}">${esc(WORK(q.work).title)}</button>`:''}${done[q.id]?`<span class="tag green">${ic('check')} acertada</span>`:''}<p class="small">${esc(q.q)}</p></div>`).join('')}</div>
+    <p class="xs muted">Questões elaboradas pela equipe do Entrelinhas no estilo de cada processo seletivo, com base nas obras e habilidades cobradas. Para as provas oficiais, use os links de fonte acima.</p></section>`;
+}
+function openVestQuiz(k){
+  const list = vestPool(k||'outros'); const done = state.vestDone = state.vestDone || {};
+  const qs = list.filter(q=>!done[q.id]).concat(list.filter(q=>done[q.id])).slice(0,5);
+  runQuiz({ title:`Perguntas de vestibular · ${k&&k!=='outros'?EXAMS[k].name:'todos'}`, intro:`Cada acerto inédito vale +${XP_RULES.bankCorrect} pontos. Questões já acertadas servem como revisão.`, questions:qs,
+    onAnswer:(q, correct)=>{ logQuiz(q, correct, 'vestibular'); if(correct && !done[q.id]){ done[q.id]=true; grant(XP_RULES.bankCorrect,0); return `+${XP_RULES.bankCorrect} pontos`; } return correct ? 'Revisão: esta questão já tinha sido pontuada.' : ''; },
+    onFinish:(res)=>{ const ok=res.filter(Boolean).length; return `<div class="result"><span class="big num">${ok}/${res.length}</span><p class="muted">${ok>=4?'Ótimo desempenho.':'Revise as explicações: elas mostram o raciocínio que a banca espera.'}</p><button type="button" class="btn btn-primary" data-act="close-modal">Fechar</button></div>`; } });
+}
 function pageVestibulares(){
   const k = ui.exam, e = EXAMS[k];
   const schools = {}; WORKS.filter(w=>w.cats.includes('escolas')).forEach(w=>{ (schools[w.school]=schools[w.school]||[]).push(w); });
@@ -1332,14 +1460,16 @@ function pageVestibulares(){
   <div class="tabs" role="tablist" aria-label="Processo seletivo">${Object.entries(EXAMS).map(([key,x])=>`<button type="button" role="tab" aria-selected="${key===k}" data-act="exam-tab" data-exam="${key}">${x.name}</button>`).join('')}</div>
   <section class="exam-intro" role="tabpanel" aria-label="${e.name}">
     <div class="stack"><h2 style="font-size:1.6rem;color:var(--forest-ink)">${e.full}</h2><p>${e.text}</p>
-      ${e.status==='official'?`<div class="verify">Lista oficial ${e.edition} conferida em outubro de 2026 em <a href="${e.source.url}" target="_blank" rel="noopener">${e.source.label}</a>. Confirme sempre no edital oficial antes da prova.</div>`
+      ${e.status==='official'?`<div class="verify">Lista oficial ${e.edition} conferida em ${k==='pas'?'dezembro':'outubro'} de 2026 em <a href="${e.source.url}" target="_blank" rel="noopener">${e.source.label}</a>. Confirme sempre no edital oficial antes da prova.</div>`
        : e.status==='pending'?`<div class="verify pending">Não reproduzimos a lista do PAS neste protótipo porque não conseguimos confirmar a versão vigente de cada etapa. Consulte a matriz oficial em <a href="${e.source.url}" target="_blank" rel="noopener">${e.source.label}</a>.</div>`
        : `<div class="verify pending">Não há lista oficial de leituras para este caso. As obras sugeridas abaixo são recomendações gerais.</div>`}
-      ${e.list?`<h3 style="font-size:1.15rem;margin-top:8px">Obras exigidas · ${e.name} ${e.edition}</h3><ol class="olist">${e.list.map(([t,a,id],i)=>`<li><span class="i num">${i+1}</span><span><b>${esc(t)}</b> <span class="small muted">${esc(a)}</span></span>${id?`<button type="button" class="btn btn-quiet btn-sm" data-act="work" data-id="${id}">Ver obra</button>`:`<span class="xs muted">fora do catálogo</span>`}</li>`).join('')}</ol>`:''}
+      ${e.sources?`<div class="src-list"><b class="small">Outras fontes oficiais e gratuitas</b><ul>${e.sources.map(s=>`<li><a href="${s.url}" target="_blank" rel="noopener">${ic('globe')} ${s.label}</a></li>`).join('')}</ul></div>`:''}
+      ${e.list?`<h3 style="font-size:1.15rem;margin-top:8px">${e.listLabel||'Obras exigidas'} · ${e.name} ${e.edition}</h3><ol class="olist">${e.list.map(([t,a,id],i)=>`<li><span class="i num">${i+1}</span><span><b>${esc(t)}</b> <span class="small muted">${esc(a)}</span></span>${id?`<button type="button" class="btn btn-quiet btn-sm" data-act="work" data-id="${id}">Ver obra</button>`:`<span class="xs muted">fora do catálogo</span>`}</li>`).join('')}</ol>`:''}
     </div>
     <aside class="panel beige stack"><h3 style="font-size:1.05rem">Como estudar</h3><ul style="margin:0;padding-left:18px" class="small stack">${e.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
-      <div class="rule"></div><p class="small">Treine interpretação com questões comentadas nas trilhas.</p><button type="button" class="btn btn-secondary btn-sm" data-act="go" data-to="trilhas">Ir para as trilhas</button></aside>
+      <div class="rule"></div><p class="small">Treine com questões no estilo deste vestibular, logo abaixo, ou com o desafio do dia.</p><button type="button" class="btn btn-secondary btn-sm" data-act="vest-quiz" data-exam="${k}">Responder questões</button></aside>
   </section>
+  ${vestBankHTML(k)}
   <div class="grid-2">
     <section class="section"><div class="section-head"><div><h2>Estudadas no Ensino Médio</h2><p>Recomendação geral, sem relação com uma lista oficial específica.</p></div></div><ul class="olist">${emWorks.map(compact).join('')}</ul></section>
     <section class="section"><div class="section-head"><div><h2>Leituras complementares</h2><p>Para ampliar repertório e argumentação.</p></div></div><ul class="olist">${comp.map(compact).join('')}</ul></section>
@@ -1410,7 +1540,7 @@ function readHistorico(){
   const groups = {}; sess.forEach(s=>{ (groups[s.date]=groups[s.date]||[]).push(s); });
   const mw = minutesLast7();
   return `<div class="cols-main"><div>${sess.length? Object.keys(groups).map(d=>`<div class="hist-day">${d===today()?'Hoje':d===addDays(today(),-1)?'Ontem':weekday(d)+', '+fmtDate(d)}</div>
-    ${groups[d].map(s=>{ const b=getBook(s.bookId); return `<div class="hist"><span><b>${esc(b?b.title:'Livro excluído')}</b><span class="d num" style="display:block">${s.kind==='sessao'?`Páginas ${s.start} a ${s.end}`:'Atualização direta'} · ${s.pages>0?`+${s.pages} ${plural(s.pages,'página')}`:'páginas já contabilizadas'}${s.minutes?` · ${s.minutes} min`:''}</span>${s.note?`<span class="d" style="display:block;font-style:italic">“${esc(s.note)}”</span>`:''}</span><span class="xp">${s.xp?`+${s.xp} XP`:''}</span></div>`; }).join('')}`).join('')
+    ${groups[d].map(s=>{ const b=getBook(s.bookId); return `<div class="hist"><span><b>${esc(b?b.title:'Livro excluído')}</b><span class="d num" style="display:block">${s.kind==='sessao'?`Páginas ${s.start} a ${s.end}`:'Atualização direta'} · ${s.pages>0?`+${s.pages} ${plural(s.pages,'página')}`:'páginas já contabilizadas'}${s.minutes?` · ${s.minutes} min`:''}</span>${s.note?`<span class="d" style="display:block;font-style:italic">“${esc(s.note)}”</span>`:''}</span><span class="xp">${s.xp?`+${s.xp} pontos`:''}</span></div>`; }).join('')}`).join('')
    : `<div class="panel"><b>Nenhuma sessão registrada</b><p class="small muted">Suas sessões aparecem aqui com data, páginas, tempo e pontuação.</p><button type="button" class="btn btn-primary btn-sm" style="margin-top:10px" data-act="session">Registrar a primeira</button></div>`}</div>
     <aside class="panel stack"><h3 style="font-size:1.05rem">Resumo dos últimos 7 dias</h3><dl class="info-list"><dt>Páginas</dt><dd class="num">${pagesLast7()}</dd><dt>Registros</dt><dd class="num">${state.sessions.filter(s=>inLastDays(s.date,7)).length}</dd><dt>Tempo informado</dt><dd class="num">${Math.floor(mw/60)}h${pad(mw%60)}</dd><dt>Sequência</dt><dd>${readingStreak()} ${plural(readingStreak(),'dia')} de leitura</dd></dl></aside></div>`;
 }
@@ -1427,7 +1557,7 @@ function readProgresso(){
   <div class="stats"><div><span class="v">${pagesLast7()}</span><span class="k">páginas nos últimos 7 dias</span></div><div><span class="v">${concludedBooks().length}</span><span class="k">livros concluídos</span></div><div><span class="v">${state.sessions.filter(s=>s.kind==='sessao').length}</span><span class="k">sessões registradas</span></div><div><span class="v">${qs.pct}%</span><span class="k">acertos (${qs.c} de ${qs.n})</span></div></div>
   <div class="grid-2"><div class="chart-card"><h3>Evolução semanal</h3><p class="cap">Páginas lidas por semana</p><div class="bars">${ws.map((x,i)=>`<div class="b ${i===ws.length-1?'hl':''}"><span class="bv">${x.v}</span><i style="height:${Math.round(x.v/wmax*100)}%"></i><span class="bl">${x.label}</span></div>`).join('')}</div></div>
     <div class="chart-card"><h3>Acertos por habilidade</h3><p class="cap">Da habilidade com menos acertos para a com mais</p><div class="hbars" style="margin-top:10px">${skillRows.map(r=>`<div class="hbar"><span>${SKILLS[r.k]} <span class="muted xs">(${r.c}/${r.n})</span></span><span class="hv">${r.pct}%</span>${progressBar(r.pct, r.pct<50?'red':'')}</div>`).join('')}</div></div></div>
-  <div class="panel stack"><h3 style="font-size:1.05rem">Hábito e metas</h3><dl class="info-list"><dt>Nível</dt><dd>${levelOf(state.xp)} · ${levelName(levelOf(state.xp))} (${state.xp} XP)</dd><dt>Sequência de leitura</dt><dd>${readingStreak()} ${plural(readingStreak(),'dia seguido','dias seguidos')}</dd><dt>Missões cumpridas</dt><dd>${Object.keys(state.claimed).length}</dd><dt>Conquistas</dt><dd>${ACH.filter(a=>state.achievements[a.id]).length} de ${ACH.length}</dd></dl><p class="xs muted">Use esses números como orientação, não como nota.</p></div></div>`;
+  <div class="panel stack"><h3 style="font-size:1.05rem">Hábito e metas</h3><dl class="info-list"><dt>Nível</dt><dd>${levelOf(state.xp)} · ${levelName(levelOf(state.xp))} (${state.xp} pontos)</dd><dt>Sequência de leitura</dt><dd>${readingStreak()} ${plural(readingStreak(),'dia seguido','dias seguidos')}</dd><dt>Missões cumpridas</dt><dd>${Object.keys(state.claimed).length}</dd><dt>Conquistas</dt><dd>${ACH.filter(a=>state.achievements[a.id]).length} de ${ACH.length}</dd></dl><p class="xs muted">Use esses números como orientação, não como nota.</p></div></div>`;
 }
 function bindLeitura(){
   if(ui.readTab!=='estante') return;
@@ -1438,10 +1568,58 @@ function bindLeitura(){
 /* =========================================================
    Página: Trilhas
    ========================================================= */
+/* Diferença entre Trilhas e Desafios e metas, mostrada nas duas páginas */
+function diffBox(here){
+  return `<div class="diff-box" role="note"><div class="${here==='trilhas'?'on':''}"><span class="dk">${ic('path')} Trilhas</span><b>Estudo em etapas, com começo, meio e fim.</b><p class="small">Perguntas sobre a obra do bimestre, liberadas pelo professor ao longo do bimestre, e módulos de interpretação que você conclui em ordem.</p>${here==='trilhas'?'':`<button type="button" class="link-btn small" data-act="go" data-to="trilhas">Ir para Trilhas ${ic('arrow')}</button>`}</div>
+    <div class="${here==='desafios'?'on':''}"><span class="dk">${ic('target')} Desafios e metas</span><b>Treino rápido do dia a dia.</b><p class="small">Três questões de vestibular por dia, metas de leitura diárias e semanais e conquistas pelo hábito de ler.</p>${here==='desafios'?'':`<button type="button" class="link-btn small" data-act="go" data-to="desafios">Ir para Desafios e metas ${ic('arrow')}</button>`}</div></div>`;
+}
+/* Trilha da obra do bimestre: área do estudante */
+const trailOf = (cid, bim) => ((state.trails||{})[cid]||{})[bim] || null;
+const trailKey = (cid, bim, st) => `${cid}:${bim}:${st.id}`;
+const stageReleased = st => st.release <= today();
+function trailStageState(cid, bim, st){
+  const ans = state.trailAns[trailKey(cid,bim,st)] || {};
+  const solved = st.qs.filter(q=>ans[q.id]&&ans[q.id].solved).length;
+  return { ans, solved, done: st.qs.length>0 && solved===st.qs.length };
+}
+function trailStudentHTML(){
+  const bim = currentBim(), tr = trailOf(LIVE_CLASS, bim), cr = (state.commonReads[LIVE_CLASS]||{})[bim];
+  const w = tr && WORK(tr.work);
+  if(!tr || !w) return `<section class="section"><div class="section-head"><div><h2>Trilha da obra do bimestre</h2><p>${cr&&cr.work&&WORK(cr.work)?`A leitura comum do ${bim}º bimestre é <b>${esc(WORK(cr.work).title)}</b>. `:''}Quando o professor publicar a trilha deste bimestre, as etapas aparecem aqui e você recebe um aviso.</p></div></div></section>`;
+  const R = bimRange(bim);
+  const doneN = tr.stages.filter(st=>trailStageState(LIVE_CLASS,bim,st).done).length;
+  return `<section class="section trail-obra"><div class="section-head"><div><span class="kicker" style="margin:0">${bim}º bimestre · leitura comum da turma</span><h2>Trilha de ${esc(w.title)}</h2><p>Perguntas do seu professor sobre a obra. Cada etapa é liberada numa data, acompanhando o ritmo do bimestre (${fmtShort(R.start)} a ${fmtShort(R.end)}). ${doneN} de ${tr.stages.length} etapas concluídas.</p></div><button type="button" class="btn btn-quiet btn-sm" data-act="work" data-id="${w.id}">Ficha da obra</button></div>
+  <ol class="trail-steps">${tr.stages.map((st,i)=>{ const rel = stageReleased(st), s = trailStageState(LIVE_CLASS,bim,st), n = st.qs.length;
+    const status = !rel ? `${ic('lock')} Libera em ${fmtDate(st.release)}` : s.done ? `${ic('check')} Concluída` : !n ? 'Em preparação pelo professor' : s.solved ? `Em andamento · ${s.solved}/${n}` : 'Liberada';
+    return `<li class="${!rel?'locked':s.done?'done':''}"><span class="sn num">${i+1}</span><div style="min-width:0;flex:1"><b>${esc(st.title)}</b><span class="xs muted" style="display:block">${n} ${plural(n,'pergunta')} · ${status}</span>${rel&&n?progressBar(Math.round(s.solved/n*100),'sage'):''}</div>
+      ${rel&&n?`<button type="button" class="btn btn-sm ${s.done?'btn-secondary':'btn-primary'}" data-act="tstage" data-id="${st.id}">${s.done?'Revisar':s.solved?'Continuar':'Começar'}</button>`:''}</li>`; }).join('')}</ol></section>`;
+}
+function openTrailStage(stId){
+  const bim = currentBim(), tr = trailOf(LIVE_CLASS, bim); if(!tr) return;
+  const st = tr.stages.find(x=>x.id===stId); if(!st || !stageReleased(st)) return;
+  const key = trailKey(LIVE_CLASS,bim,st), ans = state.trailAns[key] = state.trailAns[key] || {};
+  const w = WORK(tr.work), s = trailStageState(LIVE_CLASS,bim,st);
+  const qs = (s.done ? st.qs : st.qs.filter(q=>!(ans[q.id]&&ans[q.id].solved))).map(q=>({ ...q }));
+  runQuiz({ title:`${esc(w.title)} · ${esc(st.title)}`, intro: s.done ? 'Revisão da etapa. A pontuação já foi registrada.' : `Perguntas do seu professor. Acerto na primeira tentativa: +${XP_RULES.trailCorrect} pontos.`, questions:qs,
+    onAnswer:(q, correct)=>{ const a = ans[q.id];
+      if(!a){ ans[q.id] = { first:correct, solved:correct }; logQuiz(q, correct, 'trilha'); if(correct){ grant(XP_RULES.trailCorrect,0); return `+${XP_RULES.trailCorrect} pontos`; } return 'Você poderá refazer esta pergunta para concluir a etapa.'; }
+      if(correct){ a.solved = true; return 'Pergunta revisada.'; } return 'Releia a explicação e tente de novo depois.'; },
+    onFinish:(res)=>{ const now = trailStageState(LIVE_CLASS,bim,st); if(now.done && !state.notified['done:'+key]){ state.notified['done:'+key] = today(); state.marks += XP_RULES.stageMarks; pushEvent('path', `Etapa concluída: ${st.title} (${w.title})`); }
+      return `<div class="result"><span class="big num">${res.filter(Boolean).length}/${res.length}</span><p class="muted">${now.done?`Etapa concluída. +${XP_RULES.stageMarks} marcadores.`:`Faltam ${st.qs.length-now.solved} ${plural(st.qs.length-now.solved,'pergunta')} para concluir a etapa.`}</p><button type="button" class="btn btn-primary" data-act="close-modal">Fechar</button></div>`; } });
+}
+/* Avisos para o estudante: etapas liberadas da trilha do bimestre */
+function syncStudentNotices(){
+  const bim = currentBim(), tr = trailOf(LIVE_CLASS, bim); if(!tr || !WORK(tr.work)) return false; let changed = false;
+  tr.stages.forEach(st=>{ const k = 'rel:'+trailKey(LIVE_CLASS,bim,st); if(stageReleased(st) && st.qs.length && !state.notified[k]){ state.notified[k] = today(); changed = true; pushEvent('path', `Nova etapa liberada na trilha de ${WORK(tr.work).title}: ${st.title}`); } });
+  return changed;
+}
 function pageTrilhas(){
   const skillRows = Object.keys(SKILLS).map(k=>({ k, ...quizStats(q=>q.skill===k) }));
   const recent = state.quizLog.slice(-8).reverse();
-  return `<div class="wrap page"><div class="page-head"><div><span class="kicker">Interpretação textual</span><h1>Trilhas de interpretação</h1><p>Módulos progressivos com questões comentadas. Acerte as três questões de um módulo para liberar o próximo; a pontuação vale apenas para o primeiro acerto.</p></div></div>
+  return `<div class="wrap page"><div class="page-head"><div><span class="kicker">Estudo em etapas</span><h1>Trilhas</h1><p>Percursos de estudo que avançam por etapas: a trilha da obra do bimestre, criada pelo seu professor, e as trilhas de interpretação por habilidade.</p></div></div>
+  ${diffBox('trilhas')}
+  ${trailStudentHTML()}
+  <section class="section"><div class="section-head"><div><h2>Trilhas de interpretação por habilidade</h2><p>Módulos progressivos com questões comentadas. Acerte as três questões de um módulo para liberar o próximo; a pontuação vale apenas para o primeiro acerto.</p></div></div></section>
   <div class="cols-main"><section class="modules" aria-label="Módulos">${STAGES.map((s,i)=>{
       const done = stageDone(s.id), open = stageUnlocked(i), solved = stageSolved(s);
       const label = done?'Concluído':!open?'Bloqueado':solved?`Em andamento · ${solved}/3`:'Disponível';
@@ -1459,16 +1637,17 @@ function pageTrilhas(){
 function pageDesafios(){
   const d = state.daily[today()];
   const unlocked = ACH.filter(a=>state.achievements[a.id]).length;
-  const mission = m => { const s = missionState(m); return `<div class="mission"><b>${m.title}</b>${progressBar(Math.round(s.p/m.goal*100), s.done?'':'sage')}<span class="rw num">${s.p}/${m.goal} · +${m.xp} XP · +${m.marks} marcadores</span><span class="st">${s.claimed?`<span class="tag green">${ic('check')} Resgatada</span>`:s.done?`<button type="button" class="btn btn-primary btn-sm" data-act="claim" data-id="${m.id}">Resgatar pontos</button>`:`<span class="xs muted">${m.period==='dia'?'hoje':'nesta semana'}</span>`}</span></div>`; };
-  return `<div class="wrap page"><div class="page-head"><div><span class="kicker">Atividades</span><h1>Desafios e conquistas</h1><p>Pratique interpretação com atividades curtas e acompanhe metas que ajudam a manter o hábito de leitura.</p></div>
-    <div class="row small muted" style="gap:16px"><span>${ic('flame')} ${studyStreak()} ${plural(studyStreak(),'dia')} de estudo</span><span>${ic('award')} ${state.xp} XP</span><span>${ic('mark')} ${state.marks} marcadores</span></div></div>
+  const mission = m => { const s = missionState(m); return `<div class="mission"><b>${m.title}</b>${progressBar(Math.round(s.p/m.goal*100), s.done?'':'sage')}<span class="rw num">${s.p}/${m.goal} · +${m.xp} pontos · +${m.marks} marcadores</span><span class="st">${s.claimed?`<span class="tag green">${ic('check')} Resgatada</span>`:s.done?`<button type="button" class="btn btn-primary btn-sm" data-act="claim" data-id="${m.id}">Resgatar pontos</button>`:`<span class="xs muted">${m.period==='dia'?'hoje':'nesta semana'}</span>`}</span></div>`; };
+  return `<div class="wrap page"><div class="page-head"><div><span class="kicker">Atividades</span><h1>Desafios e metas</h1><p>Treine com questões de vestibular todos os dias e acompanhe metas que ajudam a manter o hábito de leitura.</p></div>
+    <div class="row small muted" style="gap:16px"><span>${ic('bookOpen')} ${studyStreak()} ${plural(studyStreak(),'dia')} de estudo</span><span>${ic('award')} ${state.xp} pontos</span><span>${ic('mark')} ${state.marks} marcadores</span></div></div>
+  ${diffBox('desafios')}
   <section class="activity-cards">
-    <div class="activity"><span class="kicker" style="margin:0">Uma vez por dia</span><h3>Desafio do dia</h3><p>${d?`Concluído hoje: ${d.score}/3 acertos e ${d.xp} XP. Um novo desafio aparece amanhã.`:'Três questões rápidas, sorteadas para hoje. +10 XP por acerto e marcadores extras se acertar todas.'}</p><button type="button" class="btn ${d?'btn-secondary':'btn-primary'}" data-act="challenge">${d?'Ver resultado':'Começar desafio'}</button></div>
+    <div class="activity"><span class="kicker" style="margin:0">Uma vez por dia</span><h3>Desafio do dia: vestibular</h3><p>${d?`Concluído hoje: ${d.score}/3 acertos e ${d.xp} pontos. Um novo desafio aparece amanhã.`:'Três questões de vestibular (ENEM, PAS, FUVEST e Unicamp), as mesmas para toda a turma hoje. +10 pontos por acerto e marcadores extras se acertar todas.'}</p><button type="button" class="btn ${d?'btn-secondary':'btn-primary'}" data-act="challenge">${d?'Ver resultado':'Começar desafio'}</button></div>
     <div class="activity"><span class="kicker" style="margin:0">Treino livre</span><h3>Quiz de interpretação</h3><p>Cinco questões comentadas do banco geral. Questões inéditas valem pontos; as repetidas servem para revisar.</p><button type="button" class="btn btn-secondary" data-act="quiz">Fazer o quiz</button></div>
     <div class="activity"><span class="kicker" style="margin:0">Sessão cronometrada</span><h3>Ler agora</h3><p>Escolha um livro, inicie o cronômetro e registre a sessão quando terminar, com o tempo preenchido.</p><button type="button" class="btn btn-secondary" data-act="read-now">Iniciar leitura</button></div>
   </section>
   <div class="row" role="group" aria-label="Ir para"><button type="button" class="btn btn-quiet btn-sm" data-act="go-metas">${ic('mark')} Metas e recompensas</button><button type="button" class="btn btn-quiet btn-sm" data-act="go-conquistas">${ic('award')} Conquistas</button></div>
-  <div class="notice" id="metas"><b>Como resgatar seus pontos:</b> quando a barra de uma meta chegar ao total, aparece o botão “Resgatar pontos” ao lado dela. Toque nele para receber os XP e os marcadores. ${claimableMissions().length?`Você tem <b>${claimableMissions().length}</b> ${plural(claimableMissions().length,'meta cumprida','metas cumpridas')} esperando resgate.`:'Nenhuma meta cumprida aguardando resgate agora.'} Você pode fazer as atividades em casa, no seu ritmo, e registrar a leitura depois, informando o dia em que leu.</div>
+  <div class="notice" id="metas"><b>Como resgatar seus pontos:</b> quando a barra de uma meta chegar ao total, aparece o botão “Resgatar pontos” ao lado dela. Toque nele para receber os pontos e os marcadores. ${claimableMissions().length?`Você tem <b>${claimableMissions().length}</b> ${plural(claimableMissions().length,'meta cumprida','metas cumpridas')} esperando resgate.`:'Nenhuma meta cumprida aguardando resgate agora.'} Você pode fazer as atividades em casa, no seu ritmo, e registrar a leitura depois, informando o dia em que leu.</div>
   <div class="grid-2">
     <section class="section" style="gap:0"><div class="section-head" style="margin-bottom:10px"><h2>Metas de hoje</h2><span class="xs muted">renovam à meia-noite</span></div>${MISSIONS.filter(m=>m.period==='dia').map(mission).join('')}</section>
     <section class="section" style="gap:0"><div class="section-head" style="margin-bottom:10px"><h2>Metas da semana</h2><span class="xs muted">${fmtShort(weekStart(today()))} a ${fmtShort(addDays(weekStart(today()),6))}</span></div>${MISSIONS.filter(m=>m.period==='semana').map(mission).join('')}</section>
@@ -1489,13 +1668,13 @@ function applyProgress(b, { date, start, end, minutes, note, kind }){
   b.current = Math.max(b.current, end);
   if(b.status==='quero' || b.status==='pausado'){ b.status='lendo'; if(!b.start) b.start = date; }
   let xp = 0; const notes = [];
-  if(credited>0 && rewardedSessionsOn(date) < XP_RULES.sessionDailyCap){ xp += XP_RULES.session; notes.push(`+${XP_RULES.session} XP pela sessão`); }
+  if(credited>0 && rewardedSessionsOn(date) < XP_RULES.sessionDailyCap){ xp += XP_RULES.session; notes.push(`+${XP_RULES.session} pontos pela sessão`); }
   else if(credited>0) notes.push(`limite de ${XP_RULES.sessionDailyCap} sessões pontuadas por dia atingido`);
   const sess = { id:uid('s'), bookId:b.id, date, start, end, pages:credited, minutes:minutes||null, note:note||'', xp:0, kind, origin:'user' };
   state.sessions.push(sess);
   if(b.goal && !state.goalBonus[b.id+'@'+date]){
     const dayPages = state.sessions.filter(s=>s.bookId===b.id&&s.date===date).reduce((a,s)=>a+s.pages,0);
-    if(dayPages >= b.goal){ state.goalBonus[b.id+'@'+date]=true; xp += XP_RULES.dailyGoal; notes.push(`+${XP_RULES.dailyGoal} XP pela meta diária`); }
+    if(dayPages >= b.goal){ state.goalBonus[b.id+'@'+date]=true; xp += XP_RULES.dailyGoal; notes.push(`+${XP_RULES.dailyGoal} pontos pela meta diária`); }
   }
   let finished = false;
   if(b.total && b.current>=b.total && b.status!=='concluido'){
@@ -1508,7 +1687,7 @@ function applyProgress(b, { date, start, end, minutes, note, kind }){
 }
 function afterProgress(b, r){
   commit();
-  if(r.finished===true) resultModal({ icon:'award', title:'Leitura concluída', msg:`<b>${esc(b.title)}</b>, de ${esc(b.author)}, agora faz parte da sua coleção de livros concluídos. Bom trabalho, ${esc(state.profile.name.split(' ')[0])}.`, rewards:[`+${r.xp} XP`, `+${XP_RULES.finishMarks} marcadores`] });
+  if(r.finished===true) resultModal({ icon:'award', title:'Leitura concluída', msg:`<b>${esc(b.title)}</b>, de ${esc(b.author)}, agora faz parte da sua coleção de livros concluídos. Bom trabalho, ${esc(state.profile.name.split(' ')[0])}.`, rewards:[`+${r.xp} pontos`, `+${XP_RULES.finishMarks} marcadores`] });
   else if(r.credited>0) toast(`${r.credited} ${plural(r.credited,'página registrada','páginas registradas')} em <i>${esc(b.title)}</i>${r.notes.length?' · '+r.notes.join(' · '):''}.`);
   else toast('Sessão salva no histórico. Essas páginas já tinham sido contabilizadas, então não geram pontos de novo.', 'warn');
 }
@@ -1537,7 +1716,7 @@ function openSessionForm(bookId, presetMinutes){
     <div class="field"><label for="f_snote">Observação</label><input id="f_snote" type="text" maxlength="160" class="input" placeholder="opcional"></div></div>
     <div class="preview" id="sessPrev" aria-live="polite"></div>
     <button type="submit" class="btn btn-primary btn-block">Salvar sessão</button>
-    <p class="xs muted">+${XP_RULES.session} XP por sessão com páginas novas (até ${XP_RULES.sessionDailyCap} por dia) · +${XP_RULES.dailyGoal} XP ao cumprir a meta diária · +${XP_RULES.finishBook} XP ao concluir o livro.</p></form>` });
+    <p class="xs muted">+${XP_RULES.session} pontos por sessão com páginas novas (até ${XP_RULES.sessionDailyCap} por dia) · +${XP_RULES.dailyGoal} pontos ao cumprir a meta diária · +${XP_RULES.finishBook} pontos ao concluir o livro.</p></form>` });
   const f = id => el.querySelector('#'+id);
   const setStart = () => { const b = getBook(f('f_sbook').value); f('f_sstart').value = b.current; f('f_send').value=''; f('f_send').max = b.total||''; prev(); };
   function prev(){
@@ -1602,6 +1781,8 @@ function openBookForm(editId, presetType, prefill){
     <div class="field"><label for="f_title">Título</label><input id="f_title" class="input" maxlength="90" value="${esc(v.title)}" autocomplete="off"><span class="err" id="e_title"></span></div>
     <div class="field"><label for="f_author">Autor ou autora</label><input id="f_author" class="input" maxlength="70" value="${esc(v.author)}" autocomplete="off"><span class="err" id="e_author"></span></div>
     <div class="field"><span class="lbl" id="lbl_type">Tipo de leitura</span><div class="radio-cards" role="radiogroup" aria-labelledby="lbl_type">${Object.entries(TYPES).map(([k,t])=>`<label><input type="radio" name="f_type" value="${k}" ${v.type===k?'checked':''}><span>${t}</span></label>`).join('')}</div></div>
+    <div class="loan-box" id="linkBox" ${v.type==='online'?'':'hidden'}><b class="small">Leitura publicada na internet</b><p class="xs muted">Livros e histórias publicados por autores em sites, blogs, plataformas de leitura ou bibliotecas digitais gratuitas.</p>
+      <div class="field"><label for="f_link">Endereço da leitura <span class="muted">(opcional)</span></label><input id="f_link" class="input" type="url" maxlength="300" placeholder="https://" value="${esc(v.link||'')}"><span class="err" id="e_link"></span></div></div>
     <div class="loan-box" id="loanBox" ${v.type==='emprestado'?'':'hidden'}><b class="small">Dados do empréstimo</b>
       <div class="field"><label for="f_lib">Biblioteca de origem</label><input id="f_lib" class="input" maxlength="80" value="${esc(L.library)}" placeholder="Ex.: Biblioteca da escola"><span class="err" id="e_lib"></span></div>
       <div class="grid2"><div class="field"><label for="f_loanDate">Data do empréstimo</label><input id="f_loanDate" type="date" class="input" value="${L.loanDate}"><span class="hint">Dia em que você retirou o livro na biblioteca.</span><span class="err" id="e_loanDate"></span></div>
@@ -1616,7 +1797,7 @@ function openBookForm(editId, presetType, prefill){
     <button type="submit" class="btn btn-primary btn-block">${b?'Salvar alterações':'Adicionar'}</button></form>` });
   const f = id => el.querySelector('#'+id);
   const typeVal = () => (el.querySelector('input[name="f_type"]:checked')||{}).value;
-  el.querySelectorAll('input[name="f_type"]').forEach(r=>r.addEventListener('change', ()=>{ const isL = typeVal()==='emprestado'; f('loanBox').hidden = !isL; f('totalOpt').textContent = isL?'(se souber)':''; }));
+  el.querySelectorAll('input[name="f_type"]').forEach(r=>r.addEventListener('change', ()=>{ const isL = typeVal()==='emprestado'; f('loanBox').hidden = !isL; f('linkBox').hidden = typeVal()!=='online'; f('totalOpt').textContent = isL||typeVal()==='online'?'(se souber)':''; }));
   f('f_status').addEventListener('change', ()=>{ const st=f('f_status').value; const tot=parseInt(f('f_total').value,10); if(st==='concluido'&&tot) f('f_current').value=tot; if(st==='quero') f('f_current').value=0; });
   f('bookForm').addEventListener('submit', ev=>{
     ev.preventDefault(); clearErrors(el);
@@ -1625,7 +1806,9 @@ function openBookForm(editId, presetType, prefill){
     let ok = true; const E = (k,m)=>{ setErr(el,k,m); ok=false; };
     if(!d.title) E('title','Informe o título do livro.');
     if(!d.author) E('author','Informe quem escreveu o livro.');
-    if(d.total===null && d.type!=='emprestado') E('total','Informe o total de páginas.');
+    if(d.total===null && d.type!=='emprestado' && d.type!=='online') E('total','Informe o total de páginas.');
+    d.link = d.type==='online' ? f('f_link').value.trim() : '';
+    if(d.link && !/^https?:\/\/[^\s]+\.[^\s]+$/i.test(d.link)) E('link','Use um endereço completo, começando com https://');
     if(d.total!==null && (isNaN(d.total)||d.total<1||d.total>5000)) E('total','Use um número entre 1 e 5000.');
     if(isNaN(d.current)||d.current<0) E('current','A página atual não pode ser negativa.');
     else if(d.total && d.current>d.total) E('current',`A página atual não pode passar de ${d.total}.`);
@@ -1647,7 +1830,7 @@ function openBookForm(editId, presetType, prefill){
 }
 function saveNew(d, loan, catId){
   const w = catId ? WORK(catId) : workByTitle(d.title);
-  const b = { id:uid('b'), origin:'user', catId: w? w.id : null, title:d.title, author:d.author, total:d.total, type:d.type, start:d.start || (d.status!=='quero'?today():null), current:d.current, credited:d.current, goal:d.goal, status:d.status, finish: d.status==='concluido'?today():null, completionRewarded:false };
+  const b = { id:uid('b'), origin:'user', catId: w? w.id : null, title:d.title, author:d.author, total:d.total, type:d.type, link:d.link||'', start:d.start || (d.status!=='quero'?today():null), current:d.current, credited:d.current, goal:d.goal, status:d.status, finish: d.status==='concluido'?today():null, completionRewarded:false };
   if(loan) b.loan = { ...loan, returnedDate: loan.returned?today():null, renewals:0 };
   if(b.total && b.current>=b.total && b.status!=='concluido'){ b.status='concluido'; b.finish=today(); }
   if(b.status==='quero' && b.current>0) b.status = 'lendo';
@@ -1656,7 +1839,7 @@ function saveNew(d, loan, catId){
 }
 function saveEdit(b, d, loan){
   const prevStatus = b.status;
-  Object.assign(b, { title:d.title, author:d.author, total:d.total, type:d.type, start:d.start, goal:d.goal });
+  Object.assign(b, { title:d.title, author:d.author, total:d.total, type:d.type, link:d.link||'', start:d.start, goal:d.goal });
   if(loan){ const old = b.loan||{}; b.loan = { ...old, ...loan, renewals: old.renewals||0, returnedDate: loan.returned ? (old.returnedDate||today()) : null }; } else delete b.loan;
   if(d.status==='concluido' && prevStatus!=='concluido'){ if(b.total && b.current<b.total){ setPage(b, b.total); return; } b.status='concluido'; b.finish=today(); commit(); toast('Livro marcado como concluído.'); return; }
   if(d.status!==prevStatus){ b.status = d.status; if(prevStatus==='concluido') b.finish = null; if(d.status!=='quero' && !b.start) b.start = today(); }
@@ -1670,7 +1853,7 @@ function openBookDetail(id){
   openModal({ title:'Ficha do livro', wide:true, body:`
   <div class="row" style="align-items:flex-start;flex-wrap:nowrap;gap:20px">${cover(b,'lg')}<div style="flex:1;min-width:0" class="stack" style="gap:8px">
     <h2 style="font-size:1.5rem">${esc(b.title)}</h2><div class="muted">${esc(b.author)}</div><div class="row" style="gap:4px">${bookTags(b)}</div>
-    ${b.status==='quero'?'':progressLine(b)}${w?`<button type="button" class="link-btn" data-act="work" data-id="${w.id}">Ver no catálogo: sinopse, temas e vestibulares ${ic('arrow')}</button>`:''}</div></div>
+    ${b.status==='quero'?'':progressLine(b)}${b.link&&/^https?:\/\//i.test(b.link)?`<a class="link-btn" href="${esc(b.link)}" target="_blank" rel="noopener">${ic('globe')} Abrir a leitura na internet</a>`:''}${w?`<button type="button" class="link-btn" data-act="work" data-id="${w.id}">Ver no catálogo: sinopse, temas e vestibulares ${ic('arrow')}</button>`:''}</div></div>
   ${ls && ls.level!=='devolvido' ? alertHTML({b,s:ls}, false) : ''}
   <dl class="info-list"><dt>Status</dt><dd>${STATUS[b.status]}</dd><dt>Tipo</dt><dd>${TYPES[b.type]}</dd><dt>Total</dt><dd>${b.total?b.total+' páginas':'não informado'}</dd><dt>Início</dt><dd>${fmtDate(b.start)}</dd><dt>Conclusão</dt><dd>${fmtDate(b.finish)}</dd><dt>Meta diária</dt><dd>${b.goal?b.goal+' páginas':'sem meta'}</dd>
     ${b.loan?`<dt>Biblioteca</dt><dd>${esc(b.loan.library)}</dd><dt>Empréstimo</dt><dd>${fmtDate(b.loan.loanDate)} · devolver até ${fmtDate(b.loan.dueDate)}${b.loan.returned?` · devolvido em ${fmtDate(b.loan.returnedDate)}`:''}</dd>`:''}
@@ -1680,7 +1863,7 @@ function openBookDetail(id){
     <button type="button" class="btn btn-quiet btn-sm" data-act="edit-book" data-id="${b.id}" data-close="1">${ic('edit')} Editar</button>
     <button type="button" class="btn btn-quiet btn-sm" style="color:var(--alert)" data-act="delete-book" data-id="${b.id}">${ic('trash')} Excluir</button></div>
   <div><h3 style="font-size:1.05rem;margin-bottom:4px">Histórico de leitura</h3>
-  ${ss.length? ss.map(s=>`<div class="hist"><span><b>${weekday(s.date)}, ${fmtDate(s.date)}</b><span class="d num" style="display:block">${s.kind==='sessao'?`Páginas ${s.start} a ${s.end}`:'Atualização direta'} · ${s.pages>0?`+${s.pages} pág.`:'já contabilizadas'}${s.minutes?` · ${s.minutes} min`:''}</span>${s.note?`<span class="d" style="display:block;font-style:italic">“${esc(s.note)}”</span>`:''}</span><span class="xp">${s.xp?`+${s.xp} XP`:''}</span></div>`).join('') : `<p class="small muted">Nenhuma sessão registrada ainda.</p>`}</div>
+  ${ss.length? ss.map(s=>`<div class="hist"><span><b>${weekday(s.date)}, ${fmtDate(s.date)}</b><span class="d num" style="display:block">${s.kind==='sessao'?`Páginas ${s.start} a ${s.end}`:'Atualização direta'} · ${s.pages>0?`+${s.pages} pág.`:'já contabilizadas'}${s.minutes?` · ${s.minutes} min`:''}</span>${s.note?`<span class="d" style="display:block;font-style:italic">“${esc(s.note)}”</span>`:''}</span><span class="xp">${s.xp?`+${s.xp} pontos`:''}</span></div>`).join('') : `<p class="small muted">Nenhuma sessão registrada ainda.</p>`}</div>
   ${b.origin==='demo'?`<p class="xs muted">Livro de exemplo da demonstração. Ele mostra como a plataforma funciona e não indica uma leitura real.</p>`:''}` });
 }
 function deleteBook(id){
@@ -1748,10 +1931,10 @@ function openStage(sid){
   }
   const pending = S.qs.filter(q=>!(st.answers[q.id]&&st.answers[q.id].solved));
   const retry = pending.some(q=>st.answers[q.id]);
-  runQuiz({ title:`Módulo ${idx+1}: ${S.title}`, intro: retry? 'Revisão das questões que faltam. Refazer não gera pontos, mas libera o próximo módulo.' : `Acerto na primeira tentativa: +${XP_RULES.trailCorrect} XP. Acerte as três questões para liberar o próximo módulo.`, questions:pending,
+  runQuiz({ title:`Módulo ${idx+1}: ${S.title}`, intro: retry? 'Revisão das questões que faltam. Refazer não gera pontos, mas libera o próximo módulo.' : `Acerto na primeira tentativa: +${XP_RULES.trailCorrect} pontos. Acerte as três questões para liberar o próximo módulo.`, questions:pending,
     onAnswer:(q, correct)=>{
       const a = st.answers[q.id];
-      if(!a){ st.answers[q.id] = { first:correct, solved:correct }; logQuiz(q, correct, 'trilha'); if(correct){ grant(XP_RULES.trailCorrect,0); return `+${XP_RULES.trailCorrect} XP`; } return 'Você poderá refazer esta questão, sem pontos, para concluir o módulo.'; }
+      if(!a){ st.answers[q.id] = { first:correct, solved:correct }; logQuiz(q, correct, 'trilha'); if(correct){ grant(XP_RULES.trailCorrect,0); return `+${XP_RULES.trailCorrect} pontos`; } return 'Você poderá refazer esta questão, sem pontos, para concluir o módulo.'; }
       if(correct){ a.solved = true; return 'Questão revisada. Ela já tinha sido contabilizada antes.'; }
       return 'Releia a explicação com calma e tente novamente depois.';
     },
@@ -1769,20 +1952,23 @@ function openStage(sid){
 function openQuickQuiz(){
   const rnd = mulberry32(Date.now()%100000); const shuffle = a => a.map(x=>[rnd(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
   const qs = shuffle(BANK.filter(q=>!state.bankDone[q.id])).concat(shuffle(BANK.filter(q=>state.bankDone[q.id]))).slice(0,5);
-  runQuiz({ title:'Quiz de interpretação', intro:`Cinco questões. Cada acerto inédito vale +${XP_RULES.bankCorrect} XP; questões já acertadas servem como revisão.`, questions:qs,
-    onAnswer:(q, correct)=>{ logQuiz(q, correct, 'quiz'); if(correct && !state.bankDone[q.id]){ state.bankDone[q.id]=true; grant(XP_RULES.bankCorrect,0); return `+${XP_RULES.bankCorrect} XP`; } return correct ? 'Revisão: esta questão já tinha sido pontuada.' : ''; },
+  runQuiz({ title:'Quiz de interpretação', intro:`Cinco questões. Cada acerto inédito vale +${XP_RULES.bankCorrect} pontos; questões já acertadas servem como revisão.`, questions:qs,
+    onAnswer:(q, correct)=>{ logQuiz(q, correct, 'quiz'); if(correct && !state.bankDone[q.id]){ state.bankDone[q.id]=true; grant(XP_RULES.bankCorrect,0); return `+${XP_RULES.bankCorrect} pontos`; } return correct ? 'Revisão: esta questão já tinha sido pontuada.' : ''; },
     onFinish:(res)=>{ const ok=res.filter(Boolean).length; return `<div class="result"><span class="big num">${ok}/${res.length}</span><p class="muted">${ok>=4?'Ótima leitura.':ok>=2?'Bom caminho. Revise as explicações das questões que errou.':'Errar faz parte. As explicações mostram o raciocínio esperado.'}</p><p class="xs muted">As respostas também alimentam a análise da área do professor (dados desta demonstração).</p><button type="button" class="btn btn-primary" data-act="close-modal">Fechar</button></div>`; } });
 }
+/* Desafio do dia: 3 questões de vestibular sorteadas pela data (iguais para toda a turma no mesmo dia) */
+function challengeOf(iso){ const pool = VEST_Q; const rnd = mulberry32(hashStr('desafio'+iso)); const picked = [];
+  while(picked.length<3){ const q = pool[Math.floor(rnd()*pool.length)]; if(!picked.includes(q)) picked.push(q); }
+  return picked; }
 function openChallenge(){
   const t = today(); const done = state.daily[t];
-  if(done){ openModal({ title:'Desafio do dia', body:`<div class="result"><span class="big num">${done.score}/3</span><p class="muted">Desafio de hoje concluído: ${done.xp} XP${done.marks?` e ${done.marks} marcadores`:''}. Um novo desafio aparece amanhã.</p><button type="button" class="btn btn-primary" data-act="close-modal">Fechar</button></div>` }); return; }
-  const pool = Object.values(ALLQ); const rnd = mulberry32(hashStr('desafio'+t)); const picked = [];
-  while(picked.length<3){ const q = pool[Math.floor(rnd()*pool.length)]; if(!picked.includes(q)) picked.push(q); }
+  if(done){ openModal({ title:'Desafio do dia', body:`<div class="result"><span class="big num">${done.score}/3</span><p class="muted">Desafio de hoje concluído: ${done.xp} pontos${done.marks?` e ${done.marks} marcadores`:''}. Um novo desafio aparece amanhã.</p><button type="button" class="btn btn-primary" data-act="close-modal">Fechar</button></div>` }); return; }
+  const picked = challengeOf(t);
   let xp = 0;
-  runQuiz({ title:'Desafio do dia', intro:`Três questões. +${XP_RULES.challengeCorrect} XP por acerto e +${XP_RULES.challengePerfectMarks} marcadores se acertar todas. Vale uma vez por dia.`, questions:picked,
-    onAnswer:(q, correct)=>{ logQuiz(q, correct, 'desafio'); if(correct){ xp += XP_RULES.challengeCorrect; grant(XP_RULES.challengeCorrect,0); return `+${XP_RULES.challengeCorrect} XP`; } return ''; },
+  runQuiz({ title:'Desafio do dia · questões de vestibular', intro:`Três questões no estilo do ENEM, do PAS e dos vestibulares. +${XP_RULES.challengeCorrect} pontos por acerto e +${XP_RULES.challengePerfectMarks} marcadores se acertar todas. Vale uma vez por dia.`, questions:picked,
+    onAnswer:(q, correct)=>{ logQuiz(q, correct, 'desafio'); if(correct){ xp += XP_RULES.challengeCorrect; grant(XP_RULES.challengeCorrect,0); return `+${XP_RULES.challengeCorrect} pontos`; } return ''; },
     onFinish:(res)=>{ const ok = res.filter(Boolean).length; const marks = ok===3?XP_RULES.challengePerfectMarks:0; state.marks += marks; state.daily[t] = { score:ok, xp, marks };
-      return `<div class="result"><span class="big num">${ok}/3</span><div class="row" style="justify-content:center"><span class="tag gold">+${xp} XP</span>${marks?`<span class="tag gold">+${marks} marcadores</span>`:''}</div><p class="muted">${ok===3?'Desafio completo.':'Amanhã há um novo desafio.'}</p><button type="button" class="btn btn-primary" data-act="close-modal">Fechar</button></div>`; } });
+      return `<div class="result"><span class="big num">${ok}/3</span><div class="row" style="justify-content:center"><span class="tag gold">+${xp} pontos</span>${marks?`<span class="tag gold">+${marks} marcadores</span>`:''}</div><p class="muted">${ok===3?'Desafio completo.':'Amanhã há um novo desafio.'}</p><button type="button" class="btn btn-primary" data-act="close-modal">Fechar</button></div>`; } });
 }
 let readTimer = null;
 function openReadNow(preId){
@@ -1812,18 +1998,18 @@ function openNotifs(){
   const loans = loanAlerts(); const cm = claimableMissions();
   openModal({ title:'Notificações', onClose:()=>{ state.events.forEach(e=>e.read=true); save(); render(); }, body:`<div class="notice">Os lembretes aparecem apenas dentro da plataforma. Nada é enviado por e-mail, SMS ou push.</div>
   ${loans.length?`<h3 style="font-size:1rem">Devoluções</h3><div class="stack">${loans.map(a=>alertHTML(a,true)).join('')}</div>`:''}
-  ${cm.length?`<h3 style="font-size:1rem">Metas cumpridas para resgatar</h3><div class="stack">${cm.map(m=>`<div class="row" style="justify-content:space-between"><span class="small">${m.title} · +${m.xp} XP</span><button type="button" class="btn btn-primary btn-sm" data-act="claim" data-id="${m.id}" data-close="1">Resgatar pontos</button></div>`).join('')}</div>`:''}
+  ${cm.length?`<h3 style="font-size:1rem">Metas cumpridas para resgatar</h3><div class="stack">${cm.map(m=>`<div class="row" style="justify-content:space-between"><span class="small">${m.title} · +${m.xp} pontos</span><button type="button" class="btn btn-primary btn-sm" data-act="claim" data-id="${m.id}" data-close="1">Resgatar pontos</button></div>`).join('')}</div>`:''}
   <h3 style="font-size:1rem">Atividade recente</h3>${state.events.length? state.events.slice(0,12).map(e=>`<div class="hist"><span class="row" style="flex-wrap:nowrap;gap:10px">${ic(ICONS[e.icon]?e.icon:'info')}<span><b style="font-weight:${e.read?500:600}">${esc(e.text)}</b><span class="d" style="display:block">${fmtDate(e.date)}</span></span></span><span>${e.read?'':'<span class="tag gold">nova</span>'}</span></div>`).join('') : `<p class="small muted">Conquistas, módulos e livros concluídos aparecem aqui.</p>`}` });
 }
 function openRules(){
   openModal({ title:'Como funciona a pontuação', body:`<p class="small muted">A pontuação apoia o hábito de leitura. Nenhuma recompensa é dada duas vezes pela mesma ação, e devolver um livro com atraso nunca tira pontos.</p>
   <dl class="info-list" style="grid-template-columns:1fr auto">
-    <dt>Sessão de leitura com páginas novas</dt><dd>+${XP_RULES.session} XP</dd><dt>Sessões pontuadas por dia</dt><dd>até ${XP_RULES.sessionDailyCap}</dd>
-    <dt>Meta diária de páginas de um livro</dt><dd>+${XP_RULES.dailyGoal} XP</dd><dt>Concluir um livro acompanhado</dt><dd>+${XP_RULES.finishBook} XP · +${XP_RULES.finishMarks} marcadores</dd>
-    <dt>Acerto na primeira tentativa (trilhas)</dt><dd>+${XP_RULES.trailCorrect} XP</dd><dt>Concluir um módulo</dt><dd>+${XP_RULES.stageMarks} marcadores</dd>
-    <dt>Acerto inédito no quiz</dt><dd>+${XP_RULES.bankCorrect} XP</dd><dt>Acerto no desafio do dia</dt><dd>+${XP_RULES.challengeCorrect} XP</dd><dt>Desafio do dia completo</dt><dd>+${XP_RULES.challengePerfectMarks} marcadores</dd>
+    <dt>Sessão de leitura com páginas novas</dt><dd>+${XP_RULES.session} pontos</dd><dt>Sessões pontuadas por dia</dt><dd>até ${XP_RULES.sessionDailyCap}</dd>
+    <dt>Meta diária de páginas de um livro</dt><dd>+${XP_RULES.dailyGoal} pontos</dd><dt>Concluir um livro acompanhado</dt><dd>+${XP_RULES.finishBook} pontos · +${XP_RULES.finishMarks} marcadores</dd>
+    <dt>Acerto na primeira tentativa (trilhas)</dt><dd>+${XP_RULES.trailCorrect} pontos</dd><dt>Concluir um módulo</dt><dd>+${XP_RULES.stageMarks} marcadores</dd>
+    <dt>Acerto inédito no quiz</dt><dd>+${XP_RULES.bankCorrect} pontos</dd><dt>Acerto no desafio do dia</dt><dd>+${XP_RULES.challengeCorrect} pontos</dd><dt>Desafio do dia completo</dt><dd>+${XP_RULES.challengePerfectMarks} marcadores</dd>
     <dt>Metas diárias e semanais</dt><dd>conforme a meta</dd><dt>Conquista desbloqueada</dt><dd>+${XP_RULES.achievementMarks} marcadores</dd></dl>
-  <p class="xs muted">A cada 100 XP você avança um nível. Marcadores registram recompensas por metas e conquistas.</p>` });
+  <p class="xs muted">A cada 100 pontos você avança um nível. Marcadores registram recompensas por metas e conquistas.</p>` });
 }
 function openAbout(){
   openModal({ title:'Sobre o protótipo', body:`<p><b>Entrelinhas</b> · literatura, conhecimento e desenvolvimento da leitura. Protótipo funcional que roda inteiramente no navegador.</p>
@@ -1833,7 +2019,7 @@ function openAbout(){
     <li><b>Login:</b> simulado no navegador para demonstrar o fluxo de acesso e a separação entre estudantes e professores. Não é um sistema de segurança real; a sessão fica guardada apenas nesta aba e termina ao clicar em “Sair” ou ao fechar a aba.</li>
     <li><b>Turmas:</b> a área do professor reúne 15 turmas fictícias (1º, 2º e 3º anos, A a E), cada uma com estudantes próprios. Os dados ficam numa estrutura única no código, pronta para ser trocada por um banco de dados.</li>
     <li><b>Integração estudante → professor:</b> a área do professor combina dados demonstrativos da turma com o que é feito na área do estudante neste navegador.</li>
-    <li><b>Vestibulares:</b> as listas da FUVEST 2027 e da Unicamp 2027 a 2029 foram conferidas em outubro de 2026 em fontes que as reproduzem; a lista do PAS/UnB não foi reproduzida. Confirme sempre no edital oficial.</li>
+    <li><b>Vestibulares:</b> as listas da FUVEST 2027 e da Unicamp 2027 a 2029 foram conferidas em outubro de 2026 em fontes que as reproduzem; as obras literárias do PAS 1 (subprograma 2026-2028) foram conferidas em dezembro de 2026 no documento do Cebraspe. As perguntas de vestibular são elaboradas pela equipe, no estilo de cada prova. Confirme sempre no edital oficial.</li>
     <li><b>Capas:</b> são composições tipográficas próprias, porque o protótipo não carrega imagens externas.</li>
     <li><b>Lembretes:</b> aparecem apenas dentro da plataforma; não há integração com sistemas escolares.</li></ul>
   <div class="panel" style="background:var(--alert-soft);border-color:#e6bfb3"><b>Recomeçar a demonstração</b><p class="small" style="margin:4px 0 10px">Apaga livros, sessões, pontos e respostas salvos neste navegador e restaura os exemplos iniciais.</p><button type="button" class="btn btn-danger btn-sm" data-act="reset">Restaurar dados de demonstração</button></div>` });
@@ -2076,7 +2262,9 @@ document.addEventListener('change', e=>{
   const [cid, b, k] = t.dataset.cr.split('|');
   const cr = state.commonReads[cid] = state.commonReads[cid] || {}; const c = cr[b] = cr[b] || {};
   if(k==='w') c.work = t.value || null; else c.mode = t.value;
-  save(); toast(`${ic('check')}<span>Leitura comum do ${b}º bimestre salva.</span>`);
+  const live = cid===LIVE_CLASS;
+  if(live && c.work && WORK(c.work)) pushEvent('book', `Leitura comum do ${b}º bimestre: ${WORK(c.work).title} (${c.mode==='casa'?'leitura em casa':'leitura em sala'})`, 'cr:'+b);
+  save(); render(); toast(`${ic('check')}<span>Leitura comum do ${b}º bimestre salva. ${c.work? (live?'Os estudantes da turma foram avisados.':'Em uso real, os estudantes da turma recebem um aviso.') : ''}</span>`);
 });
 /* Tabelas no celular: cada célula recebe o nome da coluna */
 function labelTables(){ document.querySelectorAll('#main .table-wrap table').forEach(t=>{ const h = [...t.querySelectorAll('thead th')].map(x=>x.textContent.trim()); t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>{ if(c.tagName==='TD' && h[i] && !c.dataset.label) c.dataset.label = h[i]; })); }); }
@@ -2141,7 +2329,9 @@ function doubtsHTML(cid){
 document.addEventListener('change', e=>{
   const t = e.target; if(!t || !t.dataset || !t.dataset.ci) return;
   const [cid,k] = t.dataset.ci.split('|'); const c = state.circles[cid] = state.circles[cid] || {};
-  c[k] = t.value; save(); render(); toast(`${ic('check')}<span>Roda de conversa salva.</span>`);
+  c[k] = t.value; const nx = nextCircle(c), live = cid===LIVE_CLASS;
+  if(live && nx) pushEvent('calendar', `Roda de conversa marcada: ${WEEKDAYS[+c.day].toLowerCase()}, ${fmtDate(nx)}${c.time?` às ${c.time}`:''}${c.place?`, ${c.place}`:''}${c.theme?`. Tema: ${c.theme}`:''}`, 'circle');
+  save(); render(); toast(`${ic('check')}<span>Roda de conversa salva.${nx? (live?' Os estudantes da turma foram avisados.':' Em uso real, os estudantes da turma recebem um aviso.') : ''}</span>`);
 });
 function liveNote(cd){ return cd.cls.id===LIVE_CLASS ? ` A linha de <b>${esc(state.profile.name)}</b> usa o que foi registrado na área do estudante neste navegador.` : ''; }
 
@@ -2165,16 +2355,73 @@ function pageProfTurmas(){
   ${[1,2,3].map(y=>{ const g = shown.filter(x=>x.c.year===y).sort(sorters[ui.ctSort]); return g.length?`<section class="section"><div class="section-head"><h2>${y}º ano do Ensino Médio</h2><span class="small muted">${g.length} ${plural(g.length,'turma')} · ${g.reduce((a,x)=>a+x.cd.kpi.N,0)} estudantes</span></div><div class="class-grid">${g.map(card).join('')}</div></section>`:''; }).join('')}
   <p class="xs muted">Novas turmas podem ser cadastradas na estrutura de dados (CLASS_CONFIG) e aparecem aqui automaticamente, no ano correspondente.</p></div>`;
 }
+const GERAL_TABS = [['resumo','Resumo da turma'],['leitura','Leitura comum e roda de conversa'],['trilha','Trilhas do bimestre']];
+function geralTabs(){ return `<div class="tabs" role="tablist" aria-label="Seções da visão geral">${GERAL_TABS.map(([k,l])=>`<button type="button" role="tab" aria-selected="${ui.geralTab===k}" data-act="gtab" data-k="${k}">${l}</button>`).join('')}</div>`; }
+
+/* Trilha da obra do bimestre: área do professor */
+function stageDoneCount(cid, bim, st, students){
+  return students.filter(s=>{ if(s.live) return trailStageState(cid,bim,st).done;
+    const p = clamp(.25 + diffDays(st.release, today())*.03, .2, .9) * (s.active?1:.4);
+    return mulberry32(hashStr(s.id+'|'+st.id))() < p; }).length;
+}
+function trailTeacherHTML(cid){
+  const bim = ui.trBim || currentBim(), cur = currentBim(), R = bimRange(bim);
+  const cr = (state.commonReads[cid]||{})[bim] || {}, tr = trailOf(cid, bim), w = cr.work && WORK(cr.work);
+  const chips = `<div class="chips" role="group" aria-label="Bimestre">${[1,2,3,4].map(b=>`<button type="button" class="chip" data-act="tr-bim" data-k="${b}" aria-pressed="${b===bim}">${b}º bimestre${b===cur?' · atual':''}</button>`).join('')}</div>`;
+  const intro = `<section class="section"><div class="section-head"><div><h2>Trilha da obra do bimestre</h2><p>Escreva perguntas sobre a obra comum do bimestre e divida-as em etapas. Cada etapa é liberada para os estudantes na data escolhida, acompanhando o ritmo da leitura (${bim}º bimestre: ${fmtDate(R.start)} a ${fmtDate(R.end)}).</p></div></div>${chips}</section>`;
+  const opts = `<option value="">Escolha a obra</option>` + WORKS.slice().sort((a,b)=>a.title.localeCompare(b.title,'pt-BR')).map(x=>`<option value="${x.id}">${esc(x.title)} · ${esc(shortAuthor(x.author))}</option>`).join('');
+  if(!w) return intro + `<div class="panel stack"><b>Nenhuma obra comum definida para o ${bim}º bimestre.</b><p class="small muted">A trilha é feita a partir da leitura comum da turma. Escolha a obra (ela também aparece na aba de leitura comum):</p><label class="sr-only" for="trw">Obra comum do ${bim}º bimestre</label><select id="trw" class="select" style="max-width:420px" data-cr="${cid}|${bim}|w">${opts}</select></div>`;
+  if(!tr) return intro + `<div class="panel tint stack"><span class="kicker" style="margin:0">Obra do ${bim}º bimestre</span><h3 style="font-size:1.3rem">${esc(w.title)} <span class="small muted" style="font-family:var(--sans)">${esc(w.author)}</span></h3><p class="small">${SUGGESTED_TRAILS[w.id]?'A trilha começa com 4 etapas e 8 perguntas sugeridas, que você pode editar, apagar ou completar.':'A trilha começa com 4 etapas, com datas distribuídas ao longo do bimestre. Depois, escreva as perguntas de cada etapa.'}</p><button type="button" class="btn btn-primary" data-act="tr-create" style="align-self:flex-start">${ic('plus')} Criar trilha de ${esc(w.title)}</button></div>`;
+  const tw = WORK(tr.work), students = studentsOf(cid);
+  const mismatch = tr.work!==cr.work ? `<div class="notice warn">Esta trilha foi criada para <b>${esc(tw.title)}</b>, mas a obra comum do bimestre agora é <b>${esc(w.title)}</b>. <button type="button" class="link-btn" data-act="tr-create">Criar uma nova trilha para ${esc(w.title)}</button></div>` : '';
+  const total = tr.stages.reduce((a,st)=>a+st.qs.length,0);
+  return intro + mismatch + `<div class="row" style="justify-content:space-between"><p class="small"><b>${esc(tw.title)}</b> · ${tr.stages.length} ${plural(tr.stages.length,'etapa')} · ${total} ${plural(total,'pergunta')}${cid===LIVE_CLASS?' · os estudantes da turma são avisados quando uma etapa é liberada':''}</p><button type="button" class="btn btn-secondary btn-sm" data-act="tr-st-add">${ic('plus')} Adicionar etapa</button></div>
+  <div class="stack" style="gap:14px">${tr.stages.map((st,i)=>{ const rel = stageReleased(st), dn = rel&&st.qs.length ? stageDoneCount(cid,bim,st,students) : 0;
+    return `<article class="tstage-ed ${rel?'':'locked'}"><div class="row" style="gap:10px;align-items:flex-end">
+      <span class="sn num">${i+1}</span>
+      <div class="field" style="flex:1;min-width:200px"><label for="tt_${st.id}">Nome da etapa</label><input id="tt_${st.id}" class="input" maxlength="60" value="${esc(st.title)}" data-tr="${st.id}|title"></div>
+      <div class="field"><label for="td_${st.id}">Liberar em</label><input id="td_${st.id}" type="date" class="input" value="${st.release}" data-tr="${st.id}|release"></div>
+      <span class="tag ${rel?'green':''}" style="margin-bottom:8px">${rel?`Liberada · ${dn} de ${students.length} concluíram`:`${ic('lock')} Bloqueada até ${fmtShort(st.release)}`}</span></div>
+      ${st.qs.length?`<ol class="tq-list">${st.qs.map(q=>`<li><div style="min-width:0;flex:1"><b class="small">${esc(q.q)}</b><span class="xs muted" style="display:block">${SKILL_SHORT[q.skill]} · resposta: ${'ABCD'[q.a]}) ${esc(q.opts[q.a])}</span></div><span class="row" style="gap:4px;flex-wrap:nowrap"><button type="button" class="btn btn-quiet btn-sm" data-act="tr-q-edit" data-st="${st.id}" data-q="${q.id}">${ic('edit')} Editar</button><button type="button" class="icon-btn" style="width:32px;height:32px" data-act="tr-q-del" data-st="${st.id}" data-q="${q.id}" aria-label="Apagar pergunta">${ic('trash')}</button></span></li>`).join('')}</ol>`:`<p class="small muted">Nenhuma pergunta nesta etapa ainda.</p>`}
+      <div class="row"><button type="button" class="btn btn-secondary btn-sm" data-act="tr-q-add" data-st="${st.id}">${ic('plus')} Adicionar pergunta</button>${tr.stages.length>1?`<button type="button" class="btn btn-quiet btn-sm" data-act="tr-st-del" data-st="${st.id}">${ic('trash')} Remover etapa</button>`:''}</div></article>`; }).join('')}</div>
+  <p class="xs muted">${cid===LIVE_CLASS?'A conclusão de Marina Costa vem da área do estudante neste navegador; a dos demais estudantes é simulada.':'A conclusão dos estudantes é simulada nesta demonstração.'}</p>`;
+}
+const trCtx = () => { const cid = currentClass(), bim = ui.trBim || currentBim(); return { cid, bim, tr: trailOf(cid, bim) }; };
+function openTrailQForm(stId, qId){
+  const { tr } = trCtx(); if(!tr) return; const st = tr.stages.find(x=>x.id===stId); if(!st) return;
+  const q = qId ? st.qs.find(x=>x.id===qId) : { text:'', q:'', opts:['','','',''], a:0, exp:'', skill:'inferencia' };
+  const el = openModal({ title: qId?'Editar pergunta':`Nova pergunta · ${esc(st.title)}`, wide:true, body:`<form class="form" id="tqForm" novalidate>
+    <div class="field"><label for="f_tqtext">Trecho da obra ou contexto <span class="muted">(opcional)</span></label><textarea id="f_tqtext" class="input" rows="3" maxlength="600">${esc(q.text)}</textarea></div>
+    <div class="field"><label for="f_tqq">Pergunta</label><input id="f_tqq" class="input" maxlength="220" value="${esc(q.q)}"><span class="err" id="e_tqq"></span></div>
+    <fieldset class="field" style="border:0;padding:0;margin:0"><legend class="lbl" style="margin-bottom:6px">Alternativas (marque a correta)</legend>
+    ${[0,1,2,3].map(k=>`<div class="row" style="gap:8px;flex-wrap:nowrap;margin-bottom:6px"><input type="radio" name="f_tqa" value="${k}" ${q.a===k?'checked':''} aria-label="Alternativa ${'ABCD'[k]} é a correta"><b>${'ABCD'[k]})</b><input id="f_tqo${k}" class="input" maxlength="160" value="${esc(q.opts[k]||'')}" aria-label="Alternativa ${'ABCD'[k]}"></div>`).join('')}<span class="err" id="e_tqo"></span></fieldset>
+    <div class="grid2"><div class="field"><label for="f_tqs">Habilidade</label><select id="f_tqs" class="select">${Object.entries(SKILLS).map(([k,l])=>`<option value="${k}" ${q.skill===k?'selected':''}>${l}</option>`).join('')}</select></div></div>
+    <div class="field"><label for="f_tqe">Explicação da resposta</label><textarea id="f_tqe" class="input" rows="2" maxlength="400">${esc(q.exp)}</textarea><span class="hint">Aparece para o estudante depois que ele responde.</span><span class="err" id="e_tqe"></span></div>
+    <button type="submit" class="btn btn-primary btn-block">${qId?'Salvar pergunta':'Adicionar pergunta'}</button></form>` });
+  const f = id => el.querySelector('#'+id);
+  f('tqForm').addEventListener('submit', ev=>{ ev.preventDefault(); clearErrors(el);
+    const d = { text:f('f_tqtext').value.trim(), q:f('f_tqq').value.trim(), opts:[0,1,2,3].map(k=>f('f_tqo'+k).value.trim()), a:+((el.querySelector('input[name="f_tqa"]:checked')||{}).value||0), skill:f('f_tqs').value, exp:f('f_tqe').value.trim() };
+    let ok = true; if(!d.q){ setErr(el,'tqq','Escreva a pergunta.'); ok=false; } if(d.opts.some(o=>!o)){ setErr(el,'tqo','Preencha as quatro alternativas.'); ok=false; } if(!d.exp){ setErr(el,'tqe','Explique a resposta correta.'); ok=false; }
+    if(!ok) return;
+    if(qId) Object.assign(q, d); else st.qs.push({ id:uid('tq'), ...d });
+    closeModal(); save(); render(); toast(qId?'Pergunta atualizada.':'Pergunta adicionada à etapa.'); });
+}
+document.addEventListener('change', e=>{
+  const t = e.target; if(!t || !t.dataset || !t.dataset.tr) return;
+  const { tr } = trCtx(); if(!tr) return; const [sid, k] = t.dataset.tr.split('|'); const st = tr.stages.find(x=>x.id===sid); if(!st) return;
+  if(k==='release'){ if(!isValidISO(t.value)) return; st.release = t.value; } else { if(!t.value.trim()) return; st.title = t.value.trim(); }
+  save(); render(); toast(`${ic('check')}<span>Etapa atualizada.</span>`);
+});
 function pageProfGeral(cd){
   const k = cd.kpi, w = cd.weeks, prev = w[PRIOR_WEEKS-1], cid = cd.cls.id;
   const delta = (cur, p, suf='') => { const d = cur-p; return d===0? 'estável na semana' : `<span class="${d>0?'up':'down'}">${d>0?'+':'−'}${Math.abs(d)}${suf}</span> vs. semana anterior`; };
   const top = cd.skills[0], rr = rankedRecos(cd)[0];
   const inactive = cd.students.filter(s=>!s.active);
-  return `<div class="wrap page">${classBar(cd)}${tHead(`Turma ${cd.cls.name} · ${cd.cls.yearLabel}`,'Visão geral da turma','Principais indicadores de leitura e participação desta turma, com caminhos para planejar as próximas aulas.', classTag(cd))}
+  const head = `${classBar(cd)}${tHead(`Turma ${cd.cls.name} · ${cd.cls.yearLabel}`,'Visão geral da turma','Indicadores da turma, leitura comum, roda de conversa e a trilha da obra do bimestre.', classTag(cd))}${geralTabs()}`;
+  if(ui.geralTab==='leitura') return `<div class="wrap page">${head}${commonReadHTML(cid)}${circleHTML(cid)}${doubtsHTML(cid)}</div>`;
+  if(ui.geralTab==='trilha') return `<div class="wrap page">${head}${trailTeacherHTML(cid)}</div>`;
+  return `<div class="wrap page">${head}
   <div class="disclaimer">${ic('info')}<span>Dados demonstrativos e fictícios, exclusivos da turma ${cd.cls.name}.${liveNote(cd)} Sem servidor, nada é sincronizado entre aparelhos.</span></div>
-  ${commonReadHTML(cid)}
-  ${circleHTML(cid)}
-  ${doubtsHTML(cid)}
   <section class="section"><div class="section-head"><h2>Informações da turma</h2></div>
     <div class="kpis four">
       <div><span class="k">Turma</span><span class="v">${cd.cls.name}</span><span class="d">código ${cd.cls.id.toUpperCase()} · ${cd.cls.shift}</span></div>
@@ -2266,16 +2513,44 @@ function pageProfDesempenho(cd){
   ${secImpacto(cd)}</div>`;
 }
 const recoKey = (cid, rid) => `${cid}:${rid}`;
-function rankedRecos(cd){ const by = {}; cd.skills.forEach(s=>by[s.k]=s); return RECOS.map(r=>{ const main = r.skills.map(k=>by[k]).sort((a,b)=>b.rate-a.rate)[0]; return { r, main, all:r.skills.map(k=>by[k]) }; }).sort((a,b)=>b.main.rate-a.main.rate); }
+/* Desafios do dia da turma (questões de vestibular): base das recomendações pedagógicas */
+const CH_DAYS = 5;
+function challengeStats(cd){
+  const days = []; for(let i=0;i<CH_DAYS;i++) days.push(addDays(today(),-i));
+  const perQ = [], bySkill = {};
+  days.forEach(d=>challengeOf(d).forEach(q=>{
+    let att = 0, err = 0; const wrong = [];
+    cd.students.forEach(s=>{
+      if(s.live){ const r = state.quizLog.find(x=>x.src==='desafio'&&x.date===d&&x.qid===q.id); if(!r) return; att++; if(!r.correct){ err++; wrong.push(s.id); } return; }
+      const rnd = mulberry32(hashStr(s.id+'|'+q.id+'|'+d)); if(rnd() > (s.active?.8:.3)) return; att++;
+      const pErr = clamp(1 - s.acc/100 + ((SKILL_BASE[q.skill]||[.3])[0]-.3), .05, .9);
+      if(rnd() < pErr){ err++; wrong.push(s.id); }
+    });
+    perQ.push({ d, q, att, err, rate: att? err/att : 0 });
+    const b = bySkill[q.skill] = bySkill[q.skill] || { k:q.skill, name:SKILLS[q.skill], att:0, err:0, ids:new Set(), qs:[], src:'desafio', delta:null };
+    b.att += att; b.err += err; wrong.forEach(id=>b.ids.add(id)); if(!b.qs.includes(q)) b.qs.push(q);
+  }));
+  Object.values(bySkill).forEach(b=>{ b.rate = b.att? b.err/b.att : 0; b.strug = b.ids.size; });
+  return { days, perQ, bySkill };
+}
+function rankedRecos(cd){ const by = {}; cd.skills.forEach(s=>by[s.k]={ ...s, src:'quiz' }); const ch = challengeStats(cd).bySkill; Object.values(ch).forEach(c=>{ if(c.att>0) by[c.k]=c; });
+  const score = s => (s.src==='desafio'?1:0) + s.rate;
+  return RECOS.map(r=>{ const main = r.skills.map(k=>by[k]).sort((a,b)=>score(b)-score(a))[0]; return { r, main, all:r.skills.map(k=>by[k]) }; }).sort((a,b)=>score(b.main)-score(a.main)); }
 function recoJustify(x, cd){ const s = x.main; const pr = PRIORITY(s.rate);
+  if(s.src==='desafio'){ const ex = s.qs[0]; return `Nos desafios do dia dos últimos ${CH_DAYS} dias (questões de vestibular), a turma ${cd.cls.name} errou <b>${Math.round(s.rate*100)}%</b> das ${s.att} respostas de <b>${s.name}</b>, e ${s.strug} ${plural(s.strug,'estudante errou','estudantes erraram')} pelo menos uma vez. Exemplo: “${esc(ex.q)}” (${EXAMS[ex.exam].name}). Prioridade ${pr.l.toLowerCase()}. ${cd.cls.id===LIVE_CLASS?'Inclui as respostas da estudante neste navegador; os demais dados são demonstrativos.':'Dados demonstrativos.'}`; }
   return `Na turma ${cd.cls.name}, a habilidade <b>${s.name}</b> teve <b>${Math.round(s.rate*100)}% de erros</b> em ${s.att} respostas registradas nesta semana, com ${s.strug} ${plural(s.strug,'estudante')} acima de 40% de erro${s.delta!==null?` (${s.delta>0?'+':''}${s.delta} p.p. em relação à semana anterior)`:''}. Prioridade ${pr.l.toLowerCase()}.${x.all.length>1?` A proposta também cobre ${x.all.filter(a=>a!==s).map(a=>`${a.name} (${Math.round(a.rate*100)}% de erros)`).join(', ')}.`:''} Os números vêm dos dados demonstrativos desta turma${cd.cls.id===LIVE_CLASS?', somados às respostas da estudante neste navegador':''}.`; }
 function pageProfRecos(cd){
   const ranked = rankedRecos(cd), cid = cd.cls.id;
   const card = (x, i) => { const st = state.recos[recoKey(cid, x.r.id)]; const n = cd.students.filter(s=>x.r.skills.some(k=>{ const [a,e]=s.skills[k]; return a>=2 && e/a>=.4; })).length;
-    return `<article class="reco ${st||''}"><div class="row" style="justify-content:space-between"><span class="xs muted">#${i+1} · ${x.all.map(a=>SKILL_SHORT[a.k]).join(' e ')}</span>${st?`<span class="tag ${st==='realizada'?'green':'gold'}">${st==='realizada'?'Realizada':'Planejada'}</span>`:`<span class="tag ${PRIORITY(x.main.rate).c}">${Math.round(x.main.rate*100)}% de erros</span>`}</div>
+    return `<article class="reco ${st||''}"><div class="row" style="justify-content:space-between"><span class="xs muted">#${i+1} · ${x.all.map(a=>SKILL_SHORT[a.k]).join(' e ')}</span>${st?`<span class="tag ${st==='realizada'?'green':'gold'}">${st==='realizada'?'Realizada':'Planejada'}</span>`:`<span class="tag ${PRIORITY(x.main.rate).c}">${Math.round(x.main.rate*100)}% de erros${x.main.src==='desafio'?' nos desafios':''}</span>`}</div>
     <h3>${x.r.title}</h3><dl><dt>Recomendação</dt><dd>${x.r.reco}</dd><dt>Leitura</dt><dd>${x.r.leitura}</dd><dt>Atividade</dt><dd>${x.r.atividade}</dd><dt>Objetivo</dt><dd>${x.r.objetivo}</dd><dt>Estudantes</dt><dd>${n} da turma podem se beneficiar</dd></dl>
     <div class="row"><button type="button" class="btn btn-secondary btn-sm" data-act="reco" data-id="${x.r.id}">Ver justificativa</button><button type="button" class="btn btn-sm ${st==='planejada'?'on':'btn-quiet'}" data-act="reco-st" data-id="${x.r.id}" data-st="planejada" aria-pressed="${st==='planejada'}">Planejada</button><button type="button" class="btn btn-sm ${st==='realizada'?'on':'btn-quiet'}" data-act="reco-st" data-id="${x.r.id}" data-st="realizada" aria-pressed="${st==='realizada'}">Realizada</button></div></article>`; };
-  return `<div class="wrap page">${classBar(cd)}${tHead(`Turma ${cd.cls.name} · ${cd.cls.yearLabel}`,'Recomendações pedagógicas','Intervenções ordenadas pelas habilidades com mais erros nesta turma. A marcação de planejada ou realizada vale só para esta turma.', classTag(cd))}
+  const ch = challengeStats(cd), rows = ch.perQ.slice().sort((a,b)=>b.d.localeCompare(a.d) || b.rate-a.rate);
+  return `<div class="wrap page">${classBar(cd)}${tHead(`Turma ${cd.cls.name} · ${cd.cls.yearLabel}`,'Recomendações pedagógicas','Intervenções ordenadas pelos erros da turma nos desafios do dia, que agora são questões de vestibular. A marcação de planejada ou realizada vale só para esta turma.', classTag(cd))}
+  <section class="section"><div class="section-head"><div><h2>Desafios do dia da turma</h2><p>As mesmas 3 questões de vestibular para toda a turma a cada dia. Últimos ${CH_DAYS} dias.</p></div></div>
+  <div class="table-wrap"><table style="min-width:760px"><thead><tr><th scope="col">Dia</th><th scope="col">Vestibular</th><th scope="col">Questão</th><th scope="col">Habilidade</th><th scope="col">Responderam</th><th scope="col">Erros</th></tr></thead><tbody>
+  ${rows.map(x=>{ const pr = PRIORITY(x.rate); return `<tr><td class="small" style="white-space:nowrap">${x.d===today()?'hoje':fmtShort(x.d)}</td><td><span class="tag official">${EXAMS[x.q.exam].name}</span></td><td class="small">${esc(x.q.q)}${x.q.work&&WORK(x.q.work)?` <span class="muted xs">· ${esc(WORK(x.q.work).title)}</span>`:''}</td><td class="small">${SKILL_SHORT[x.q.skill]}</td><td class="num small">${x.att}</td><td><span class="tag ${pr.c}">${Math.round(x.rate*100)}%</span></td></tr>`; }).join('')}
+  </tbody></table></div></section>
   <div class="disclaimer">${ic('bulb')}<span>As recomendações apoiam a decisão do professor: cruzam os erros registrados na turma com um banco de atividades e leituras. A escolha final considera o que você conhece da turma.</span></div>
   <div class="grid-3">${ranked.map(card).join('')}</div>
   <div class="row"><button type="button" class="btn btn-secondary" data-act="go" data-to="prof-recursos">${ic('file')} Explorar recursos pedagógicos</button></div></div>`;
@@ -2348,7 +2623,7 @@ function render(){
     const cs = $('#classSwitch'); if(cs) cs.addEventListener('change', ()=>{ Object.assign(ui, { tSearch:'', tFilter:'todos' }); go(`${route}/${cs.value}`); });
     const ct = $('#ctSort'); if(ct){ ct.value = ui.ctSort; ct.addEventListener('change', ()=>{ ui.ctSort = ct.value; render(); }); }
   }
-  else main.innerHTML = P[route]();
+  else { if(syncStudentNotices()){ save(); renderHeader(); } main.innerHTML = P[route](); }
   if(route==='catalogo') bindCatalogo();
   if(route==='leitura') bindLeitura();
   if(route==='prof-turma'){ const ts = $('#tSort'); ts.value = ui.tSort; ts.addEventListener('change', ()=>{ ui.tSort = ts.value; render(); });
@@ -2369,6 +2644,7 @@ const actions = {
   'menu': el => { const n = $('#mainNav'); n.classList.toggle('open'); el.setAttribute('aria-expanded', String(n.classList.contains('open'))); },
   'profile': () => toggleProfile(),
   'close-modal': () => closeModal(),
+  'tstage': el => openTrailStage(el.dataset.id),
   'stage': el => openStage(el.dataset.id), 'session': el => openSessionForm(el.dataset.id), 'quick-page': el => openQuickPage(el.dataset.id),
   'book': el => openBookDetail(el.dataset.id), 'add-book': el => openBookForm(null, el.dataset.type), 'edit-book': el => openBookForm(el.dataset.id),
   'delete-book': el => deleteBook(el.dataset.id), 'return': el => openReturn(el.dataset.id), 'due': el => openDue(el.dataset.id),
@@ -2380,7 +2656,8 @@ const actions = {
   'cat-clear': () => { Object.assign(ui, { catQ:'', catCat:'todas', catExam:'todos', catSerie:'todas', catGenre:'todos' }); render(); },
   'exam-tab': el => { ui.exam = el.dataset.exam; render(); const t = $(`.tabs [data-exam="${ui.exam}"]`); t && t.focus(); },
   'exam-go': el => { ui.exam = el.dataset.exam; go('vestibulares'); },
-  'claim': el => { const m = MISSIONS.find(x=>x.id===el.dataset.id); const s = missionState(m); if(!s.done||s.claimed) return; state.claimed[missionKey(m)] = today(); grant(m.xp, m.marks); pushEvent('target', `Meta cumprida: ${m.title}`); commit(); toast(`Meta cumprida: +${m.xp} XP e +${m.marks} marcadores.`, 'gold'); },
+  'claim': el => { const m = MISSIONS.find(x=>x.id===el.dataset.id); const s = missionState(m); if(!s.done||s.claimed) return; state.claimed[missionKey(m)] = today(); grant(m.xp, m.marks); pushEvent('target', `Meta cumprida: ${m.title}`); commit(); toast(`Meta cumprida: +${m.xp} pontos e +${m.marks} marcadores.`, 'gold'); },
+  'vest-quiz': el => openVestQuiz(el.dataset.exam),
   'read-now': el => openReadNow(el.dataset.id), 'quiz': () => openQuickQuiz(), 'challenge': () => openChallenge(), 'streak': () => openStreak(),
   'go-metas': () => { go('desafios'); setTimeout(()=>{ const e=document.getElementById('metas'); e&&e.scrollIntoView({behavior:'smooth',block:'start'}); },80); },
   'go-conquistas': () => { const e=document.getElementById('conquistas'); e&&e.scrollIntoView({behavior:'smooth',block:'start'}); },
@@ -2389,6 +2666,18 @@ const actions = {
   'student': el => openStudent(el.dataset.id), 'reco': el => openReco(el.dataset.id),
   'reco-st': el => { const cid = currentClass(); if(!cid) return; const key = recoKey(cid, el.dataset.id), st = el.dataset.st; if(state.recos[key]===st && !el.dataset.close) delete state.recos[key]; else state.recos[key] = st; save(); render(); toast(state.recos[key]? `${st==='planejada'?'Atividade marcada como planejada':'Atividade marcada como realizada'} para a turma ${CLASS_BY_ID[cid].name}.` : 'Marcação removida.'); },
   'ct-year': el => { ui.ctYear = el.dataset.k; render(); },
+  'gtab': el => { ui.geralTab = el.dataset.k; render(); const t = $(`.tabs [data-k="${ui.geralTab}"]`); t && t.focus(); },
+  'tr-bim': el => { ui.trBim = +el.dataset.k; render(); },
+  'tr-create': () => { const { cid, bim } = trCtx(); const cr = (state.commonReads[cid]||{})[bim]; if(!cr || !cr.work) return;
+    const doIt = () => { state.trails[cid] = state.trails[cid] || {}; state.trails[cid][bim] = newTrail(cr.work, bim, false);
+      if(cid===LIVE_CLASS) pushEvent('path', `Seu professor publicou a trilha de ${WORK(cr.work).title} (${bim}º bimestre). As etapas serão liberadas ao longo do bimestre.`, 'trail:'+bim);
+      save(); render(); toast('Trilha criada. Revise as datas e as perguntas de cada etapa.'); };
+    if(trailOf(cid,bim)) confirmBox({ title:'Criar nova trilha?', text:'A trilha atual deste bimestre e as respostas ligadas a ela serão substituídas.', okLabel:'Criar nova trilha', danger:true, onOk:doIt }); else doIt(); },
+  'tr-st-add': () => { const { tr, bim } = trCtx(); if(!tr) return; const last = tr.stages[tr.stages.length-1]; tr.stages.push({ id:uid('et'), title:`Etapa ${tr.stages.length+1}`, release: last ? addDays(last.release, 14) : bimRange(bim).start, qs:[] }); save(); render(); toast('Etapa adicionada.'); },
+  'tr-st-del': el => { const { tr } = trCtx(); if(!tr) return; confirmBox({ title:'Remover etapa?', text:'A etapa e as perguntas dela serão apagadas.', okLabel:'Remover', danger:true, onOk:()=>{ tr.stages = tr.stages.filter(s=>s.id!==el.dataset.st); save(); render(); toast('Etapa removida.'); } }); },
+  'tr-q-add': el => openTrailQForm(el.dataset.st),
+  'tr-q-edit': el => openTrailQForm(el.dataset.st, el.dataset.q),
+  'tr-q-del': el => { const { tr } = trCtx(); if(!tr) return; const st = tr.stages.find(s=>s.id===el.dataset.st); if(!st) return; confirmBox({ title:'Apagar pergunta?', text:'A pergunta será removida da etapa.', okLabel:'Apagar', danger:true, onOk:()=>{ st.qs = st.qs.filter(q=>q.id!==el.dataset.q); save(); render(); toast('Pergunta apagada.'); } }); },
   'filter-inc': el => { ui.tFilter = 'incentivo'; ui.tSearch = ''; go(`prof-turma/${el.dataset.cid}`); },
   'res-filter': el => { ui.resType = el.dataset.k; render(); },
   'res-go': el => { ui.resType = el.dataset.k; go('prof-recursos'); },
@@ -2397,7 +2686,7 @@ const actions = {
 /* Permissão por ação: além das rotas, cada ação da interface só executa para o perfil autorizado */
 const PUBLIC_ACTS = new Set(['go','go-home','menu','close-modal','about','pw-toggle','fill-demo']);
 const SHARED_ACTS = new Set(['profile','work','reset','logout']);
-const PROF_ACTS = new Set(['student','reco','reco-st','res-filter','res-go','plan','ct-year','filter-inc']);
+const PROF_ACTS = new Set(['student','reco','reco-st','res-filter','res-go','plan','ct-year','filter-inc','gtab','tr-bim','tr-create','tr-st-add','tr-st-del','tr-q-add','tr-q-edit','tr-q-del']);
 function actionAllowed(act){
   if(PUBLIC_ACTS.has(act)) return true;
   if(!session) return false;
