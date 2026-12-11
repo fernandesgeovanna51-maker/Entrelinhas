@@ -575,7 +575,11 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background
 .src-list{border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;background:var(--white)}
 .src-list ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
 .src-list a{display:inline-flex;align-items:center;gap:6px;font-size:.88rem}
-.vq-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.vq-cta{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:center;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--white);padding:24px 26px;margin-bottom:10px}
+.vq-main{display:flex;flex-direction:column;gap:8px}.vq-main h2{font-size:1.35rem}.vq-main p{color:var(--muted);max-width:60ch}
+.vq-side{display:flex;flex-direction:column;gap:12px}
+.vq-stats{display:flex;gap:22px;margin:0}.vq-stats dt{font-size:.75rem;color:var(--muted)}.vq-stats dd{margin:0;font-size:1.5rem;font-weight:600;color:var(--forest-ink)}
+@media (max-width:760px){.vq-cta{grid-template-columns:1fr}}
 .vq{border:1px solid var(--line);border-radius:var(--r);padding:12px;background:var(--white);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .vq p{flex-basis:100%;margin-top:2px}
 .gov-band{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--white);padding:26px;display:flex;flex-direction:column;gap:18px}
@@ -1538,11 +1542,20 @@ function incidHTML(k){
 const vestPool = k => k==='outros' ? VEST_Q.slice() : VEST_Q.filter(q=>q.exam===k);
 function vestBankHTML(k){
   const list = vestPool(k), done = state.vestDone || {};
-  const solved = list.filter(q=>done[q.id]).length;
-  return `<section class="section" id="banco-vest"><div class="section-head"><div><h2>Perguntas de vestibular · ${k==='outros'?'todos os processos':EXAMS[k].name}</h2><p>${list.length} ${plural(list.length,'questão comentada','questões comentadas')}${(()=>{const o=list.filter(q=>q.official).length;return o?` (${o} ${plural(o,'oficial','oficiais')} de provas anteriores)`:` no estilo ${k==='outros'?'dos vestibulares':`do ${EXAMS[k].name}`}`;})()} · ${solved} ${plural(solved,'acertada','acertadas')} por você. As mesmas questões aparecem no desafio do dia.</p></div>
-    <button type="button" class="btn btn-primary" data-act="vest-quiz" data-exam="${k}">${ic('question')} Responder agora</button></div>
-    <div class="vq-list">${list.map(q=>`<div class="vq"><span class="tag official">${EXAMS[q.exam].name}</span>${q.official?`<span class="tag gold">Questão oficial · ENEM 2023, q. ${q.official.split('questão ')[1]}</span>`:'<span class="tag line">Elaborada pela equipe</span>'}<span class="tag line">${SKILL_SHORT[q.skill]}</span>${q.work&&WORK(q.work)?`<button type="button" class="link-btn small" data-act="work" data-id="${q.work}">${esc(WORK(q.work).title)}</button>`:''}${done[q.id]?`<span class="tag green">${ic('check')} acertada</span>`:''}<p class="small">${esc(q.q)}</p></div>`).join('')}</div>
-    ${list.some(q=>q.official)?`<p class="xs muted">As questões marcadas como oficiais são do ENEM 2023 (1º dia, caderno azul, INEP), com enunciado, alternativas e gabarito oficiais; o texto de apoio aparece resumido e pode ser lido na íntegra no <a href="${ENEM23_PDF}" target="_blank" rel="noopener">caderno oficial</a>. As demais foram elaboradas pela equipe do Entrelinhas no estilo de cada processo seletivo.</p>`:`<p class="xs muted">Questões elaboradas pela equipe do Entrelinhas no estilo deste processo seletivo, para treino.</p>`}</section>`;
+  const solved = list.filter(q=>done[q.id]).length, off = list.filter(q=>q.official).length;
+  const skills = [...new Set(list.map(q=>q.skill))].map(s=>SKILL_SHORT[s]);
+  const pct = list.length ? Math.round(solved*100/list.length) : 0;
+  const name = k==='outros' ? 'todos os vestibulares' : EXAMS[k].name;
+  return `<section class="section" id="banco-vest"><div class="vq-cta">
+    <div class="vq-main"><span class="kicker" style="margin:0">Treino</span><h2>Perguntas de vestibular · ${name}</h2>
+      <p>Responda uma sequência de questões comentadas${k==='outros'?' de vários vestibulares':` no estilo do ${EXAMS[k].name}`}. Você vê a explicação logo depois de cada resposta, e cada acerto inédito vale pontos.</p>
+      <div class="row" style="gap:6px">${skills.map(s=>`<span class="tag line">${s}</span>`).join('')}</div></div>
+    <div class="vq-side">
+      <dl class="vq-stats"><div><dt>Questões</dt><dd>${list.length}</dd></div>${off?`<div><dt>Oficiais</dt><dd>${off}</dd></div>`:''}<div><dt>Acertadas</dt><dd>${solved}</dd></div></dl>
+      <div class="progress" aria-label="${pct}% acertadas"><i style="width:${pct}%"></i></div>
+      <button type="button" class="btn btn-primary btn-block" data-act="vest-quiz" data-exam="${k}">${ic('question')} ${solved?'Continuar treinando':'Começar agora'}</button>
+    </div></div>
+    ${off?`<p class="xs muted">${off} ${plural(off,'questão é oficial','questões são oficiais')} do ENEM 2023 (1º dia, caderno azul, INEP), com enunciado, alternativas e gabarito oficiais; o texto de apoio aparece resumido e pode ser lido na íntegra no <a href="${ENEM23_PDF}" target="_blank" rel="noopener">caderno oficial</a>. As demais foram elaboradas pela equipe do Entrelinhas. As mesmas questões aparecem no desafio do dia.</p>`:`<p class="xs muted">Questões elaboradas pela equipe do Entrelinhas no estilo deste processo seletivo, para treino. As mesmas questões aparecem no desafio do dia.</p>`}</section>`;
 }
 function openVestQuiz(k){
   const list = vestPool(k||'outros'); const done = state.vestDone = state.vestDone || {};
