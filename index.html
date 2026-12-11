@@ -1040,6 +1040,7 @@ function migrate(s){
   if(!s.trails) s.trails = seedTrails(s);
   s.books.forEach(b=>{ if(b.loan && b.loan.library==='Biblioteca Escolar Monteiro Lobato') b.loan.library = LIB_NAME; });
   if(!s.lib) s.lib = seedLib(s);
+  if(!s.lib.sent) s.lib.sent = [{ id:'pd1', num:1, date:addDays(today(),-40), items:[{ work:'w_vs', n:5, why:'Reposição do acervo' },{ work:'w_ca', n:3, why:'Leitura comum do 1º C' }], status:'recebido', recvDate:addDays(today(),-25) }];
   return s;
 }
 let state = readKey(STORE_KEY) || readKey(OLD_KEY);
@@ -1282,7 +1283,7 @@ const STUDENT_ROUTES = new Set(STUDENT_NAV.map(x=>x[0]));
 const PROF_ROUTES = new Set(PROF_NAV.map(x=>x[0]).concat('prof-dificuldades'));
 const GESTOR_NAV = [['gestor','Painel da escola']];
 const GESTOR_ROUTES = new Set(GESTOR_NAV.map(x=>x[0]));
-const BIBLIO_NAV = [['biblioteca','Empréstimos'],['biblio-acervo','Acervo'],['biblio-pedidos','Pedidos e leitura comum']];
+const BIBLIO_NAV = [['biblioteca','Empréstimos'],['biblio-acervo','Acervo'],['biblio-pedidos','Leitura comum'],['biblio-compras','Pedidos']];
 const BIBLIO_ROUTES = new Set(BIBLIO_NAV.map(x=>x[0]));
 const PUBLIC_ROUTES = new Set(['entrada','login-aluno','login-prof','login-gestor','login-biblio']);
 const routeRole = r => STUDENT_ROUTES.has(r) ? 'aluno' : PROF_ROUTES.has(r) ? 'prof' : GESTOR_ROUTES.has(r) ? 'gestor' : BIBLIO_ROUTES.has(r) ? 'biblio' : null;
@@ -1394,9 +1395,9 @@ function pageEntrada(){
     <a class="access-card prof" href="#login-prof"><span class="ai">${ic('teacher')}</span><h2>Área do Professor</h2><p>Para professores acompanharem a turma e planejarem intervenções de leitura.</p>
       <ul><li>Indicadores de leitura e desempenho da turma</li><li>Dificuldades por habilidade de interpretação</li><li>Recomendações pedagógicas justificadas</li><li>Recursos e planejamento de aulas</li></ul><span class="go">Entrar como professor ${ic('arrow')}</span></a>
     <a class="access-card gestor" href="#login-gestor"><span class="ai">${ic('chart')}</span><h2>Área do Gestor</h2><p>Para a direção acompanhar a leitura na própria escola, turma por turma.</p>
-      <ul><li>Painel com os indicadores de leitura da escola</li><li>Comparação entre turmas e evolução por bimestre</li><li>Habilidades com mais dificuldade</li><li>Onde agir primeiro, com relatório para imprimir</li></ul><span class="go">Entrar como gestor ${ic('arrow')}</span></a>
+      <ul><li>Painel com os indicadores de leitura da escola</li><li>Comparação entre turmas e evolução por bimestre</li><li>Habilidades com mais dificuldade</li><li>Onde agir primeiro, com relatório para imprimir</li></ul><span class="go">Entrar como gestor(a) ${ic('arrow')}</span></a>
     <a class="access-card biblio" href="#login-biblio"><span class="ai">${ic('library')}</span><h2>Área da Biblioteca</h2><p>Para quem cuida da biblioteca da escola organizar empréstimos e acervo.</p>
-      <ul><li>Empréstimos e devoluções ligados à área do estudante</li><li>Lista de atrasos com lembrete para o aluno</li><li>Acervo com exemplares e versão digital gratuita</li><li>Kits da leitura comum e lista do que comprar</li></ul><span class="go">Entrar como biblioteca ${ic('arrow')}</span></a>
+      <ul><li>Empréstimos e devoluções ligados à área do estudante</li><li>Lista de atrasos com lembrete para o aluno</li><li>Acervo com exemplares e versão digital gratuita</li><li>Kits da leitura comum e lista do que comprar</li></ul><span class="go">Entrar como bibliotecário(a) ${ic('arrow')}</span></a>
   </section>
   <section class="objectives" aria-label="Objetivos da plataforma">
     <div><span class="n">i.</span><h3>Hábito de leitura</h3><p>Sessões, metas diárias e acompanhamento de cada livro, inclusive empréstimos da biblioteca.</p></div>
@@ -1425,8 +1426,8 @@ function pageLogin(role){
     : ['Veja indicadores e gráficos da turma','Identifique dificuldades por habilidade','Planeje atividades com recursos prontos'];
   return `<div class="wrap page" style="gap:28px"><div><button type="button" class="btn btn-quiet btn-sm" data-act="go" data-to="entrada" style="padding-left:0">${ic('arrow').replace('<svg class="ic ','<svg style="transform:rotate(180deg)" class="ic ')} Voltar à página inicial</button></div>
   <div class="login-layout">
-    <section class="login-card" aria-labelledby="loginTitle"><span class="role-pill ${role==='prof'?'prof':''}">${ic(role==='aluno'?'student':'teacher')} ${R0.area}</span>
-      <div><h1 id="loginTitle">Entrar como ${role==='aluno'?'estudante':'professor'}</h1><p class="small muted" style="margin-top:6px">Use seu usuário ou e-mail e a senha deste perfil.</p></div>
+    <section class="login-card" aria-labelledby="loginTitle"><span class="role-pill ${role==='prof'?'prof':''}">${ic({ aluno:'student', prof:'teacher', gestor:'chart', biblio:'library' }[role])} ${R0.area}</span>
+      <div><h1 id="loginTitle">Entrar como ${{ aluno:'estudante', prof:'professor(a)', gestor:'gestor(a)', biblio:'bibliotecário(a)' }[role]}</h1><p class="small muted" style="margin-top:6px">Use seu usuário ou e-mail e a senha deste perfil.</p></div>
       <div id="loginError" class="form-error" role="alert" hidden></div>
       <form class="form" id="loginForm" novalidate>
         <div class="field"><label for="f_luser">Usuário ou e-mail</label><input id="f_luser" class="input" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"><span class="err" id="e_luser"></span></div>
@@ -1434,7 +1435,7 @@ function pageLogin(role){
         <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Entrar</button>
         <p class="small muted" style="margin:0">Ao entrar, você concorda com o uso dos seus dados escolares para fins pedagógicos. <button type="button" class="link-btn" data-act="privacy" style="font-size:inherit;padding:0">Veja como cuidamos da sua privacidade</button>.</p>
       </form>
-      <p class="small muted">${role==='aluno'?'É professor?':'É estudante?'} <a href="#${ROLES[other].login}">Acesse a ${ROLES[other].area}</a>.</p>
+      <p class="small muted">${role==='aluno'||role==='prof' ? `${role==='aluno'?'É professor?':'É estudante?'} <a href="#${ROLES[other].login}">Acesse a ${ROLES[other].area}</a>.` : `Outro perfil? <a href="#entrada">Escolha na página inicial</a>.`}</p>
     </section>
     <aside class="stack" style="gap:20px">
       <div class="panel beige stack"><h2 style="font-size:1.2rem">Credenciais de demonstração</h2><p class="small">Válidas somente na ${R0.area}.</p>
@@ -2393,7 +2394,7 @@ function pageAcervo(){
     <td><span class="lb-stepper"><button type="button" data-act="lb-copies" data-id="${w.id}" data-d="-1" aria-label="Remover exemplar">−</button><b class="num">${c}</b><button type="button" data-act="lb-copies" data-id="${w.id}" data-d="1" aria-label="Adicionar exemplar">+</button></span></td><td class="num">${out}</td>
     <td>${av?`<span class="tag green">${av} ${plural(av,'disponível','disponíveis')}</span>`:'<span class="tag red">nenhum</span>'}</td>
     <td>${w.free?`<a href="${FREE_LINKS[0][1]}" target="_blank" rel="noopener" class="small">${ic('globe')} Grátis no MEC Livros</a>`:'<span class="xs muted">—</span>'}</td>
-    <td><div class="acts">${av?`<button type="button" class="btn btn-quiet btn-sm" data-act="lb-new" data-work="${w.id}">Emprestar</button>`:''}${state.lib.orders[w.id]?'<span class="tag gold">no pedido</span>':`<button type="button" class="btn btn-quiet btn-sm" data-act="lb-order" data-id="${w.id}" data-n="3" data-why="Reposição do acervo">Pedir mais</button>`}</div></td></tr>`; }).join('')}
+    <td><div class="acts">${av?`<button type="button" class="btn btn-quiet btn-sm" data-act="lb-new" data-work="${w.id}">Emprestar</button>`:''}${state.lib.orders[w.id]?`<button type="button" class="btn btn-quiet btn-sm" data-act="go" data-to="biblio-compras">${ic('check')} No pedido</button>`:`<button type="button" class="btn btn-quiet btn-sm" data-act="lb-order" data-id="${w.id}" data-n="3" data-why="Reposição do acervo">Pedir mais</button>`}</div></td></tr>`; }).join('')}
   </tbody></table></div></section></div>`;
 }
 function pagePedidos(){
@@ -2404,15 +2405,41 @@ function pagePedidos(){
     <div class="row" style="justify-content:flex-end">${k.sep?'<span class="tag green">'+ic('check')+' kit separado</span>':`<button type="button" class="btn btn-secondary btn-sm" data-act="lb-kit" data-cls="${k.cid}">Marcar kit separado</button>`}${missing && !state.lib.orders[k.w.id]?`<button type="button" class="btn btn-primary btn-sm" data-act="lb-order" data-id="${k.w.id}" data-n="${missing}" data-why="Leitura comum do ${k.cl.name}">Pedir ${missing}</button>`:''}</div></div>`; };
   const gaps = WORKS.filter(w=>w.exams.length && (state.lib.copies[w.id]||0)<2 && !state.lib.orders[w.id]);
   const orders = Object.entries(state.lib.orders);
-  return `<div class="wrap page">${libHead('Pedidos e leitura comum', 'Prepare os kits das leituras escolhidas pelos professores e monte a lista do que comprar.')}
+  const cartN = Object.values(state.lib.orders).reduce((a,o)=>a+o.n,0);
+  return `<div class="wrap page">${libHead('Leitura comum', 'Prepare os kits das leituras escolhidas pelos professores e veja o que falta comprar.')}
+  ${cartN?`<div class="notice row" style="justify-content:space-between"><span><b>${cartN} ${plural(cartN,'exemplar','exemplares')}</b> no pedido em preparação.</span><button type="button" class="btn btn-secondary btn-sm" data-act="go" data-to="biblio-compras">Ver pedidos ${ic('arrow')}</button></div>`:''}
   <section class="section"><div class="section-head"><div><h2>Leitura comum do ${b}º bimestre</h2><p>Obras escolhidas pelos professores para cada turma. Assim que o professor define a obra, ela aparece aqui.</p></div></div>
     <div class="stack">${kits.map(kitHTML).join('') || '<p class="small muted">Nenhuma turma definiu a leitura comum deste bimestre.</p>'}</div></section>
   <section class="section"><div class="section-head"><div><h2>Sugestões de compra</h2><p>Obras de listas oficiais de vestibular com menos de 2 exemplares no acervo.</p></div></div>
     <div class="table-wrap"><table class="lb-table"><thead><tr><th scope="col">Obra</th><th scope="col">Motivo</th><th scope="col">No acervo</th><th scope="col"><span class="sr-only">Ação</span></th></tr></thead><tbody>
     ${gaps.map(w=>`<tr><th scope="row" style="font-weight:600">${esc(w.title)}<span class="xs muted" style="display:block;font-weight:400">${esc(w.author)}</span></th><td class="small">Lista oficial ${w.exams.map(e=>EXAMS[e.x].name+' '+e.ed).join(', ')}</td><td class="num">${state.lib.copies[w.id]||0}</td><td><div class="acts"><button type="button" class="btn btn-quiet btn-sm" data-act="lb-order" data-id="${w.id}" data-n="5" data-why="Lista de vestibular">${ic('plus')} Adicionar 5 ao pedido</button></div></td></tr>`).join('') || '<tr><td colspan="4" class="small muted">O acervo já cobre as listas de vestibular.</td></tr>'}
     </tbody></table></div></section>
-  <section class="section"><div class="section-head"><div><h2>Pedido de compra</h2><p>Lista para enviar à direção. ${orders.length?`${orders.reduce((a,[,o])=>a+o.n,0)} exemplares de ${orders.length} ${plural(orders.length,'obra')}.`:''}</p></div>${orders.length?`<button type="button" class="btn btn-secondary btn-sm no-print" data-act="lb-print">${ic('file')} Imprimir pedido</button>`:''}</div>
-    ${orders.length?`<div class="table-wrap"><table class="lb-table"><thead><tr><th scope="col">Obra</th><th scope="col">Quantidade</th><th scope="col">Motivo</th><th scope="col"><span class="sr-only">Ação</span></th></tr></thead><tbody>${orders.map(([id,o])=>`<tr><th scope="row" style="font-weight:600">${esc(WORK(id)?WORK(id).title:id)}</th><td class="num">${o.n}</td><td class="small">${esc(o.why||'')}</td><td><div class="acts"><button type="button" class="btn btn-quiet btn-sm no-print" data-act="lb-unorder" data-id="${id}">Tirar</button></div></td></tr>`).join('')}</tbody></table></div>`:'<p class="small muted">Nenhuma obra no pedido ainda. Use os botões “Pedir” acima ou no Acervo.</p>'}</section></div>`;
+</div>`;
+}
+function pageCompras(){
+  const cart = Object.entries(state.lib.orders), cartN = cart.reduce((a,[,o])=>a+o.n,0);
+  const sent = (state.lib.sent||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
+  const stTag = o => o.status==='recebido' ? `<span class="tag green">${ic('check')} Recebido em ${fmtDate(o.recvDate)}</span>` : `<span class="tag orange">${ic('clock')} Enviado à direção · aguardando</span>`;
+  return `<div class="wrap page">${libHead('Pedidos', 'Acompanhe o pedido que você está montando e os pedidos já enviados à direção.')}
+  <section class="section"><div class="section-head"><div><h2>Pedido em preparação</h2><p>${cart.length?`${cartN} ${plural(cartN,'exemplar','exemplares')} de ${cart.length} ${plural(cart.length,'obra')}. Ajuste as quantidades e envie à direção quando estiver pronto.`:'Nenhuma obra ainda. Use os botões “Pedir” no Acervo ou em Leitura comum.'}</p></div>
+    ${cart.length?`<div class="row no-print"><button type="button" class="btn btn-secondary btn-sm" data-act="lb-print">${ic('file')} Imprimir</button><button type="button" class="btn btn-primary btn-sm" data-act="lb-send">${ic('check')} Enviar pedido à direção</button></div>`:''}</div>
+    ${cart.length?`<div class="table-wrap"><table class="lb-table"><thead><tr><th scope="col">Obra</th><th scope="col">Quantidade</th><th scope="col">Motivo</th><th scope="col"><span class="sr-only">Ação</span></th></tr></thead><tbody>${cart.map(([id,o])=>`<tr><th scope="row" style="font-weight:600">${esc(WORK(id)?WORK(id).title:id)}<span class="xs muted" style="display:block;font-weight:400">${WORK(id)?esc(WORK(id).author):''}</span></th><td><span class="lb-stepper"><button type="button" data-act="lb-qty" data-id="${id}" data-d="-1" aria-label="Diminuir">−</button><b class="num">${o.n}</b><button type="button" data-act="lb-qty" data-id="${id}" data-d="1" aria-label="Aumentar">+</button></span></td><td class="small">${esc(o.why||'')}</td><td><div class="acts"><button type="button" class="btn btn-quiet btn-sm no-print" data-act="lb-unorder" data-id="${id}">Tirar</button></div></td></tr>`).join('')}</tbody></table></div>`:''}</section>
+  <section class="section"><div class="section-head"><div><h2>Pedidos enviados</h2><p>Histórico do que já foi pedido. Quando os livros chegarem, marque como recebido e eles entram no acervo.</p></div></div>
+    <div class="stack">${sent.map(o=>{ const n = o.items.reduce((a,x)=>a+x.n,0); return `<div class="lb-kit"><div><b>Pedido nº ${o.num} · ${fmtDate(o.date)}</b><span class="small muted" style="display:block">${n} ${plural(n,'exemplar','exemplares')}: ${o.items.map(x=>`${x.n} × ${esc(WORK(x.work)?WORK(x.work).title:x.work)}`).join('; ')}</span></div>
+      <div class="row" style="justify-content:flex-end">${stTag(o)}${o.status!=='recebido'?`<button type="button" class="btn btn-secondary btn-sm" data-act="lb-recv" data-id="${o.id}">Marcar como recebido</button>`:''}</div></div>`; }).join('') || '<p class="small muted">Nenhum pedido enviado ainda.</p>'}</div>
+    <p class="xs muted">Na versão oficial, o pedido chega para a direção na Área do Gestor, que aprova ou ajusta antes da compra.</p></section></div>`;
+}
+function libSend(){
+  const items = Object.entries(state.lib.orders).map(([work,o])=>({ work, n:o.n, why:o.why }));
+  if(!items.length) return;
+  const num = (state.lib.sent||[]).reduce((m,o)=>Math.max(m,o.num||0),0) + 1;
+  state.lib.sent = state.lib.sent || []; state.lib.sent.push({ id:uid('pd'), num, date:today(), items, status:'enviado', recvDate:null });
+  state.lib.orders = {}; save(); render(); toast(`${ic('check')}<span>Pedido nº ${num} enviado à direção. Ele aparece em “Pedidos enviados”.</span>`);
+}
+function libRecv(id){
+  const o = (state.lib.sent||[]).find(x=>x.id===id); if(!o) return;
+  o.status = 'recebido'; o.recvDate = today(); o.items.forEach(x=>{ state.lib.copies[x.work] = (state.lib.copies[x.work]||0) + x.n; });
+  save(); render(); toast(`${ic('check')}<span>Pedido nº ${o.num} recebido. Os exemplares já estão no acervo.</span>`);
 }
 function bindBiblio(){
   const q = $('#lbQ'); if(q) q.addEventListener('input', ()=>{ ui.lbQ = q.value; const p = q.selectionStart; render(); const n = $('#lbQ'); n.focus(); n.setSelectionRange(p,p); });
@@ -2460,7 +2487,7 @@ function libRenew(id){
   save(); render(); toast(`${ic('check')}<span>Prazo renovado até ${fmtDate(nd)}.</span>`);
 }
 function libCopies(id, d){ const c = state.lib.copies; c[id] = Math.max(libOut(id), (c[id]||0)+d); save(); render(); }
-function libOrder(id, n, why){ state.lib.orders[id] = { n, why, date:today() }; save(); render(); toast(`${ic('check')}<span>${n} ${plural(n,'exemplar','exemplares')} de <b>${esc(WORK(id).title)}</b> no pedido.</span>`); }
+function libOrder(id, n, why){ state.lib.orders[id] = { n, why, date:today() }; save(); render(); toast(`${ic('check')}<span>${n} ${plural(n,'exemplar','exemplares')} de <b>${esc(WORK(id).title)}</b> no pedido em preparação. Veja na aba Pedidos.</span>`); }
 function libKit(cid){ state.lib.kits = state.lib.kits || {}; state.lib.kits[cid+':'+currentBim()] = today(); save(); render(); }
 
 function openPrivacy(){
@@ -3152,7 +3179,7 @@ function render(){
   }
   const P = { home:pageHome, catalogo:pageCatalogo, vestibulares:pageVestibulares, leitura:pageLeitura, trilhas:pageTrilhas, desafios:pageDesafios };
   if(isGestor()){ main.innerHTML = pageGestor(); bindGestor(); }
-  else if(isBiblio()){ main.innerHTML = ({ biblioteca:pageBiblio, 'biblio-acervo':pageAcervo, 'biblio-pedidos':pagePedidos })[route](); bindBiblio(); }
+  else if(isBiblio()){ main.innerHTML = ({ biblioteca:pageBiblio, 'biblio-acervo':pageAcervo, 'biblio-pedidos':pagePedidos, 'biblio-compras':pageCompras })[route](); bindBiblio(); }
   else if(isProf()){
     const T = { 'prof-turmas':pageProfTurmas, 'prof-geral':pageProfGeral, 'prof-turma':pageProfTurma, 'prof-desempenho':pageProfDesempenho, 'prof-recos':pageProfRecos, 'prof-recursos':pageProfRecursos };
     main.innerHTML = CLASS_ROUTES.has(route) ? T[route](classData(routeClass)) : T[route]();
@@ -3201,7 +3228,7 @@ const actions = {
   'g-print': () => window.print(),
   'lb-new': el => openLibLoan(el.dataset.work), 'lb-return': el => libReturn(el.dataset.id), 'lb-remind': el => libRemind(el.dataset.id), 'lb-remind-all': () => libRemindAll(),
   'lb-renew': el => libRenew(el.dataset.id), 'lb-copies': el => libCopies(el.dataset.id, +el.dataset.d),
-  'lb-order': el => libOrder(el.dataset.id, +el.dataset.n||1, el.dataset.why), 'lb-unorder': el => { delete state.lib.orders[el.dataset.id]; save(); render(); }, 'lb-kit': el => libKit(el.dataset.cls), 'lb-print': () => window.print(),
+  'lb-order': el => libOrder(el.dataset.id, +el.dataset.n||1, el.dataset.why), 'lb-unorder': el => { delete state.lib.orders[el.dataset.id]; save(); render(); }, 'lb-kit': el => libKit(el.dataset.cls), 'lb-send': () => libSend(), 'lb-recv': el => libRecv(el.dataset.id), 'lb-qty': el => { const o = state.lib.orders[el.dataset.id]; if(o){ o.n = Math.max(1, o.n + (+el.dataset.d)); save(); render(); } }, 'lb-print': () => window.print(),
   'g-class': el => { ui.gClass = el.dataset.id; render(); window.scrollTo({ top:0, behavior:'smooth' }); },
   'notif-go': el => { const a = el.dataset.anchor; while(modalStack.length) closeModal(); go(el.dataset.to);
     setTimeout(()=>{ const t = a && document.getElementById(a); if(t){ t.scrollIntoView({ behavior:'smooth', block:'start' }); t.classList.add('flash'); setTimeout(()=>t.classList.remove('flash'), 1900); } }, 260); }, 'a11y-info': () => openModal({ title:'Acessibilidade', body:`<p>O Entrelinhas segue as recomendações do eMAG (Modelo de Acessibilidade em Governo Eletrônico).</p><ul class="small stack" style="margin:8px 0 0;padding-left:18px;gap:6px"><li><b>Tamanho da letra:</b> use A+ e A− no topo da página.</li><li><b>Alto contraste:</b> botão “Alto contraste” no topo da página. A escolha fica salva neste navegador.</li><li><b>Libras:</b> o tradutor VLibras, do Governo Federal, aparece no canto da tela e traduz textos selecionados para Libras.</li><li><b>Teclado e leitores de tela:</b> todas as funções podem ser usadas pelo teclado, com foco visível, rótulos e textos alternativos.</li></ul>` }),
@@ -3230,7 +3257,7 @@ const actions = {
 const PUBLIC_ACTS = new Set(['go','go-home','menu','close-modal','about','privacy','a11y-info','pw-toggle','fill-demo']);
 const SHARED_ACTS = new Set(['profile','work','reset','logout']);
 const GESTOR_ACTS = new Set(['g-print','g-class']);
-const BIBLIO_ACTS = new Set(['lb-new','lb-return','lb-remind','lb-remind-all','lb-renew','lb-copies','lb-order','lb-unorder','lb-kit','lb-print']);
+const BIBLIO_ACTS = new Set(['lb-send','lb-recv','lb-qty','lb-new','lb-return','lb-remind','lb-remind-all','lb-renew','lb-copies','lb-order','lb-unorder','lb-kit','lb-print']);
 const PROF_ACTS = new Set(['student','reco','reco-st','res-filter','res-go','plan','ct-year','filter-inc','gtab','tr-bim','tr-create','tr-st-add','tr-st-del','tr-q-add','tr-q-edit','tr-q-del']);
 function actionAllowed(act){
   if(PUBLIC_ACTS.has(act)) return true;
