@@ -304,6 +304,20 @@ button.hist:hover,button.hist:focus-visible{background:var(--sage-soft)}
 .hist .go{font-size:.78rem;color:var(--forest);font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 [id^="sec-"],#metas{scroll-margin-top:96px}
 .access-card.gestor .ai{background:var(--forest-ink);color:#fff}
+.access-card.biblio .ai{background:var(--gold-soft);color:var(--gold)}
+.lb-kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--white)}
+.lb-kpis > div{padding:16px 18px;display:flex;flex-direction:column;gap:2px}.lb-kpis > div + div{border-left:1px solid var(--line)}
+.lb-kpis .v{font-size:1.8rem;font-weight:600;color:var(--forest-ink)}.lb-kpis .k{font-size:.82rem;color:var(--muted)}
+.lb-kpis .v.lb-late{color:var(--alert)}
+.lb-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.lb-tools > .row{flex-wrap:nowrap;align-items:center}.lb-tools .select{width:auto}
+.lb-table td,.lb-table th{font-size:.87rem;vertical-align:middle}
+.lb-table .acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:nowrap}.lb-table .acts .btn{white-space:nowrap}
+.lb-stepper{display:inline-flex;align-items:center;gap:6px}
+.lb-stepper button{width:26px;height:26px;border:1px solid var(--line-2);border-radius:6px;background:var(--white);font-weight:700;line-height:1;padding:0}
+.lb-kit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--white);padding:16px 18px}
+.lb-kit .meter{height:10px;background:var(--sage-soft);border-radius:0 4px 4px 0;overflow:hidden;margin-top:8px}.lb-kit .meter i{display:block;height:100%;background:var(--forest)}
+@media (max-width:820px){.lb-kpis{grid-template-columns:1fr 1fr}.lb-kpis > div:nth-child(3){border-left:0}.lb-kpis > div:nth-child(n+3){border-top:1px solid var(--line)}.lb-kit{grid-template-columns:1fr}}
 .g-filters{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
 .g-filters .filter-group{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--muted)}
 .g-kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--white)}
@@ -508,8 +522,7 @@ td .progress{width:80px;display:inline-block;vertical-align:middle;margin-right:
 .land-hero h1{font-size:clamp(2.3rem,5.2vw,3.8rem);font-weight:500;color:var(--forest-ink);line-height:1.05;letter-spacing:-.025em}
 .land-hero h1 em{font-style:italic;color:var(--forest-2)}
 .land-hero .lead{font-size:1.08rem;color:var(--muted);max-width:56ch}
-.access{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-@media (max-width:1100px){.access{grid-template-columns:1fr 1fr}}
+.access{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 @media (max-width:760px){.access{grid-template-columns:1fr}}
 .access-card{display:flex;flex-direction:column;gap:14px;padding:28px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--white);text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s}
 .access-card:hover{border-color:var(--forest);box-shadow:0 10px 30px rgba(20,40,30,.08)}
@@ -959,17 +972,32 @@ try { localStorage.setItem('__el_t','1'); localStorage.removeItem('__el_t'); } c
 function readKey(k){ if(!storageOK) return null; try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch(e){ return null; } }
 function save(){ if(!storageOK) return; try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){ storageOK=false; $('#storageWarn').hidden=false; } }
 
+/* ---------- Biblioteca da escola (dados de demonstração) ---------- */
+const LIB_NAME = 'Biblioteca da Escola Paulo Freire';
+const LIB_PEOPLE = [['Ana Beatriz Souza','1º A'],['Pedro Henrique Lima','1º C'],['Larissa Oliveira','2º A'],['João Victor Santos','2º C'],['Gabriela Ferreira','2º B'],['Lucas Martins','3º A'],['Yasmin Rodrigues','3º B'],['Rafael Alves','3º D'],['Isabela Carvalho','1º B'],['Matheus Pereira','2º E'],['Beatriz Gomes','3º C'],['Kauã Ribeiro','1º E']];
+function seedLib(s){
+  const rnd = mulberry32(hashStr('acervo')), t = today(), copies = {};
+  WORKS.forEach(w=>{ if(w.cats.includes('online') && !w.free) return; copies[w.id] = rnd()<.18 ? 0 : 2 + Math.floor(rnd()*9); });
+  Object.assign(copies, { w_dc:12, w_ca:6, w_vs:8, w_co:5, w_ir:4, w_mp:6, w_qd:0 });
+  const pick = ['w_dc','w_co','w_ir','w_mp','w_ca','w_vs','w_he','w_dc','w_mp','w_co','w_dc','w_ir'];
+  const loans = LIB_PEOPLE.map(([name, cls], i)=>{ const out = -2 - Math.floor(rnd()*20); const due = addDays(t, out + 14);
+    return { id:'ln'+i, name, cls, work:pick[i], loanDate:addDays(t,out), dueDate:due, returned:false, reminded:null, renewals:0 }; });
+  loans.forEach(l=>{ const n = loans.filter(x=>x.work===l.work).length + 1; if((copies[l.work]||0) < n) copies[l.work] = n; });
+  ['1a','3a'].forEach((c,i)=>{ const cr = s.commonReads[c] = s.commonReads[c] || {}; const b = currentBim(); if(!cr[b]) cr[b] = { work:['w_ir','w_mp'][i], mode:'casa' }; });
+  return { copies, loans, orders:{} };
+}
+
 function buildDemo(){
   const t = today(), D = n => addDays(t, -n);
   const books = [
     { id:'b_dc', origin:'demo', catId:'w_dc', title:'Dom Casmurro', author:'Machado de Assis', total:256, type:'fisico', start:D(20), current:92, credited:92, goal:15, status:'lendo', finish:null, completionRewarded:false },
     { id:'b_ca', origin:'demo', catId:'w_ca', title:'Capitães da Areia', author:'Jorge Amado', total:280, type:'emprestado', start:D(11), current:86, credited:86, goal:20, status:'lendo', finish:null, completionRewarded:false,
-      loan:{ library:'Biblioteca Escolar Monteiro Lobato', loanDate:D(12), dueDate:addDays(t,2), returned:false, returnedDate:null, renewals:0 } },
+      loan:{ library:LIB_NAME, loanDate:D(12), dueDate:addDays(t,2), returned:false, returnedDate:null, renewals:0 } },
     { id:'b_vs', origin:'demo', catId:'w_vs', title:'Vidas Secas', author:'Graciliano Ramos', total:176, type:'emprestado', start:D(2), current:12, credited:12, goal:10, status:'lendo', finish:null, completionRewarded:false,
       loan:{ library:'Biblioteca Municipal do Bairro', loanDate:D(3), dueDate:addDays(t,12), returned:false, returnedDate:null, renewals:0 } },
     { id:'b_pp', origin:'demo', catId:'w_pp', title:'O Pequeno Príncipe', author:'Antoine de Saint-Exupéry', total:96, type:'fisico', start:D(40), current:96, credited:96, goal:null, status:'concluido', finish:D(31), completionRewarded:true },
     { id:'b_he', origin:'demo', catId:'w_he', title:'A Hora da Estrela', author:'Clarice Lispector', total:88, type:'emprestado', start:D(58), current:88, credited:88, goal:null, status:'concluido', finish:D(50), completionRewarded:true,
-      loan:{ library:'Biblioteca Escolar Monteiro Lobato', loanDate:D(60), dueDate:D(45), returned:true, returnedDate:D(47), renewals:0 } },
+      loan:{ library:LIB_NAME, loanDate:D(60), dueDate:D(45), returned:true, returnedDate:D(47), renewals:0 } },
     { id:'b_lv', origin:'demo', fictional:true, title:'O Mistério da Lagoa Verde', author:'Helena Prado', total:180, type:'digital', start:D(30), current:54, credited:54, goal:10, status:'pausado', finish:null, completionRewarded:false },
     { id:'b_qd', origin:'demo', catId:'w_qd', title:'Quarto de Despejo', author:'Carolina Maria de Jesus', total:200, type:'fisico', start:null, current:0, credited:0, goal:null, status:'quero', finish:null, completionRewarded:false }
   ];
@@ -1010,6 +1038,8 @@ function migrate(s){
   Object.keys(s.recos).forEach(k=>{ if(!k.includes(':')){ s.recos['2b:'+k] = s.recos[k]; delete s.recos[k]; } }); // marcações antigas eram da turma 2º B
   s.books.forEach(b=>{ if(!b.catId){ const w = workByTitle(b.title); if(w) b.catId = w.id; } delete b.emoji; });
   if(!s.trails) s.trails = seedTrails(s);
+  s.books.forEach(b=>{ if(b.loan && b.loan.library==='Biblioteca Escolar Monteiro Lobato') b.loan.library = LIB_NAME; });
+  if(!s.lib) s.lib = seedLib(s);
   return s;
 }
 let state = readKey(STORE_KEY) || readKey(OLD_KEY);
@@ -1210,14 +1240,16 @@ const CLASS_ROUTES = new Set(PROF_CLASS_PAGES.map(x=>x[0]));
 const ROLES = {
   aluno:{ label:'Estudante', area:'Área do Estudante', home:'home', login:'login-aluno' },
   prof:{ label:'Professor', area:'Área do Professor', home:'prof-turmas', login:'login-prof' },
-  gestor:{ label:'Gestor', area:'Área do Gestor', home:'gestor', login:'login-gestor' }
+  gestor:{ label:'Gestor', area:'Área do Gestor', home:'gestor', login:'login-gestor' },
+  biblio:{ label:'Biblioteca', area:'Área da Biblioteca', home:'biblioteca', login:'login-biblio' }
 };
 const AUTH = (()=>{
   const KEY = 'entrelinhas.sessao', TTL = 8*60*60*1000;
   const DEMO_USERS = [
     { id:'u_aluno', role:'aluno', username:'estudante', email:'estudante@entrelinhas.demo', password:'aluno123', name:'Marina Costa', detail:'2º ano B' },
     { id:'u_prof', role:'prof', username:'professor', email:'professor@entrelinhas.demo', password:'prof123', name:'Prof.ª Regina Souza', detail:'Língua Portuguesa · Ensino Médio' },
-    { id:'u_gestor', role:'gestor', username:'gestor', email:'gestor@entrelinhas.demo', password:'gestor123', name:'Carlos Menezes', detail:'Direção · Escola Paulo Freire' }
+    { id:'u_gestor', role:'gestor', username:'gestor', email:'gestor@entrelinhas.demo', password:'gestor123', name:'Carlos Menezes', detail:'Direção · Escola Paulo Freire' },
+    { id:'u_biblio', role:'biblio', username:'biblioteca', email:'biblioteca@entrelinhas.demo', password:'biblio123', name:'Márcia Ribeiro', detail:'Biblioteca · Escola Paulo Freire' }
   ];
   let mem = null; // reserva para navegadores sem sessionStorage
   let useMem = false;
@@ -1250,11 +1282,15 @@ const STUDENT_ROUTES = new Set(STUDENT_NAV.map(x=>x[0]));
 const PROF_ROUTES = new Set(PROF_NAV.map(x=>x[0]).concat('prof-dificuldades'));
 const GESTOR_NAV = [['gestor','Painel da escola']];
 const GESTOR_ROUTES = new Set(GESTOR_NAV.map(x=>x[0]));
-const PUBLIC_ROUTES = new Set(['entrada','login-aluno','login-prof','login-gestor']);
-const routeRole = r => STUDENT_ROUTES.has(r) ? 'aluno' : PROF_ROUTES.has(r) ? 'prof' : GESTOR_ROUTES.has(r) ? 'gestor' : null;
+const BIBLIO_NAV = [['biblioteca','Empréstimos'],['biblio-acervo','Acervo'],['biblio-pedidos','Pedidos e leitura comum']];
+const BIBLIO_ROUTES = new Set(BIBLIO_NAV.map(x=>x[0]));
+const PUBLIC_ROUTES = new Set(['entrada','login-aluno','login-prof','login-gestor','login-biblio']);
+const routeRole = r => STUDENT_ROUTES.has(r) ? 'aluno' : PROF_ROUTES.has(r) ? 'prof' : GESTOR_ROUTES.has(r) ? 'gestor' : BIBLIO_ROUTES.has(r) ? 'biblio' : null;
 let route = 'entrada', routeClass = null, session = null, pendingRoute = null;
 const isProf = () => !!session && session.role==='prof';
 const isGestor = () => !!session && session.role==='gestor';
+const isBiblio = () => !!session && session.role==='biblio';
+const isStaff = () => isProf() || isGestor() || isBiblio();
 const isPublic = () => PUBLIC_ROUTES.has(route);
 function guard(h){
   session = AUTH.current();
@@ -1268,7 +1304,7 @@ function guard(h){
     return { r:'entrada' };
   }
   const home = ROLES[session.role].home;
-  if(h==='login-aluno' || h==='login-prof' || h==='login-gestor') return { r:home, notice:`Você já está conectado na ${ROLES[session.role].area}. Para usar outro perfil, encerre a sessão.` };
+  if(PUBLIC_ROUTES.has(h) && h!=='entrada') return { r:home, notice:`Você já está conectado na ${ROLES[session.role].area}. Para usar outro perfil, encerre a sessão.` };
   if(!need) return { r:home };
   if(need!==session.role) return { r:home, deny:true, notice: `Acesso negado: esta área não pertence à ${ROLES[session.role].area}.` };
   if(CLASS_ROUTES.has(base)){
@@ -1294,18 +1330,19 @@ function notifCount(){ return loanAlerts().filter(a=>a.s.level!=='distante').len
 function renderHeader(){
   const pub = !session;
   const cid = isProf() ? (routeClass || ui.classId) : null;
-  const nav = pub ? [['entrada','Início'],['login-aluno','Área do Estudante'],['login-prof','Área do Professor'],['login-gestor','Área do Gestor']] : isGestor() ? GESTOR_NAV : isProf() ? PROF_NAV.filter(([r])=>cid || !CLASS_ROUTES.has(r)).map(([r,l])=>[CLASS_ROUTES.has(r)?`${r}/${cid}`:r, l]) : STUDENT_NAV;
-  $('#mainNav').innerHTML = nav.map(([r,l])=>`<a href="#${r}" ${r.split('/')[0]===route?'aria-current="page"':''}>${l}</a>`).join('') + ((isProf()||isGestor()) ? `<button type="button" class="nav-out" data-act="logout">${ic('logout')} Sair</button>` : '') + (session && !isProf() ? `<form class="mobile-search" data-search="1" role="search"><label class="sr-only" for="hq2">Pesquisar obras</label><input id="hq2" class="input" type="search" placeholder="Pesquisar obras e autores"></form>` : '');
+  const nav = pub ? [['entrada','Início'],['login-aluno','Área do Estudante'],['login-prof','Área do Professor'],['login-gestor','Área do Gestor'],['login-biblio','Área da Biblioteca']] : isGestor() ? GESTOR_NAV : isBiblio() ? BIBLIO_NAV : isProf() ? PROF_NAV.filter(([r])=>cid || !CLASS_ROUTES.has(r)).map(([r,l])=>[CLASS_ROUTES.has(r)?`${r}/${cid}`:r, l]) : STUDENT_NAV;
+  $('#mainNav').innerHTML = nav.map(([r,l])=>`<a href="#${r}" ${r.split('/')[0]===route?'aria-current="page"':''}>${l}</a>`).join('') + (isStaff() ? `<button type="button" class="nav-out" data-act="logout">${ic('logout')} Sair</button>` : '') + (session && !isProf() ? `<form class="mobile-search" data-search="1" role="search"><label class="sr-only" for="hq2">Pesquisar obras</label><input id="hq2" class="input" type="search" placeholder="Pesquisar obras e autores"></form>` : '');
   $('#sessionBar').innerHTML = pub ? `<span>Acesso de demonstração · login simulado</span>`
     : `<span>Conectado: <span class="who">${ROLES[session.role].area}</span></span><button type="button" data-act="logout">Sair</button>`;
-  $('#hSearch').hidden = pub || isProf() || isGestor();
+  $('#hSearch').hidden = pub || isStaff();
   $('#profileBtn').parentElement.hidden = pub;
   if(pub){ $('#bellBtn').hidden = true; return; }
-  const n = (isProf()||isGestor()) ? 0 : notifCount();
-  $('#bellBtn').hidden = isProf() || isGestor();
+  const n = isStaff() ? 0 : notifCount();
+  $('#bellBtn').hidden = isStaff();
   $('#bellBtn').innerHTML = ic('bell') + (n?`<span class="count-dot num">${n}</span>`:'');
   $('#bellBtn').setAttribute('aria-label', `Notificações: ${n} ${plural(n,'nova','novas')}`); $('#bellBtn').title = 'Notificações';
-  $('#profileBtn').innerHTML = isGestor() ? `<span class="avatar">CM</span><span class="pmeta"><b>${esc(session.name)}</b><small>${esc(session.detail)}</small></span>`
+  $('#profileBtn').innerHTML = isBiblio() ? `<span class="avatar">MR</span><span class="pmeta"><b>${esc(session.name)}</b><small>${esc(session.detail)}</small></span>`
+    : isGestor() ? `<span class="avatar">CM</span><span class="pmeta"><b>${esc(session.name)}</b><small>${esc(session.detail)}</small></span>`
     : isProf()
     ? `<span class="avatar">RS</span><span class="pmeta"><b>${esc(session.name)}</b><small>${esc(session.detail)}</small></span>`
     : `<span class="avatar">MC</span><span class="pmeta"><b>${esc(state.profile.name)}</b><small class="num">Nível ${levelOf(state.xp)} · ${state.xp} pontos</small></span>`;
@@ -1314,7 +1351,12 @@ function closePopovers(){ const p = $('#profilePop'); if(p && !p.hidden){ p.hidd
 function toggleProfile(){
   const p = $('#profilePop'); if(!p.hidden){ closePopovers(); return; }
   const lv = levelOf(state.xp);
-  p.innerHTML = isGestor()
+  p.innerHTML = isBiblio()
+    ? `<div><b>${esc(session.name)}</b><div class="xs muted">Área da Biblioteca · conta de demonstração</div></div><div class="rule"></div>
+       ${BIBLIO_NAV.map(([r,l])=>`<button type="button" class="row-link" data-act="go" data-to="${r}">${ic('library')} ${l}</button>`).join('')}
+       <button type="button" class="row-link" data-act="about">${ic('info')} Sobre o protótipo</button>
+       <button type="button" class="row-link" data-act="logout">${ic('logout')} Encerrar sessão</button>`
+    : isGestor()
     ? `<div><b>${esc(session.name)}</b><div class="xs muted">Área do Gestor · conta de demonstração</div></div><div class="rule"></div>
        <button type="button" class="row-link" data-act="go" data-to="gestor">${ic('chart')} Painel da escola</button>
        <button type="button" class="row-link" data-act="about">${ic('info')} Sobre o protótipo</button>
@@ -1353,6 +1395,8 @@ function pageEntrada(){
       <ul><li>Indicadores de leitura e desempenho da turma</li><li>Dificuldades por habilidade de interpretação</li><li>Recomendações pedagógicas justificadas</li><li>Recursos e planejamento de aulas</li></ul><span class="go">Entrar como professor ${ic('arrow')}</span></a>
     <a class="access-card gestor" href="#login-gestor"><span class="ai">${ic('chart')}</span><h2>Área do Gestor</h2><p>Para a direção acompanhar a leitura na própria escola, turma por turma.</p>
       <ul><li>Painel com os indicadores de leitura da escola</li><li>Comparação entre turmas e evolução por bimestre</li><li>Habilidades com mais dificuldade</li><li>Onde agir primeiro, com relatório para imprimir</li></ul><span class="go">Entrar como gestor ${ic('arrow')}</span></a>
+    <a class="access-card biblio" href="#login-biblio"><span class="ai">${ic('library')}</span><h2>Área da Biblioteca</h2><p>Para quem cuida da biblioteca da escola organizar empréstimos e acervo.</p>
+      <ul><li>Empréstimos e devoluções ligados à área do estudante</li><li>Lista de atrasos com lembrete para o aluno</li><li>Acervo com exemplares e versão digital gratuita</li><li>Kits da leitura comum e lista do que comprar</li></ul><span class="go">Entrar como biblioteca ${ic('arrow')}</span></a>
   </section>
   <section class="objectives" aria-label="Objetivos da plataforma">
     <div><span class="n">i.</span><h3>Hábito de leitura</h3><p>Sessões, metas diárias e acompanhamento de cada livro, inclusive empréstimos da biblioteca.</p></div>
@@ -1376,6 +1420,7 @@ function pageLogin(role){
   const R0 = ROLES[role], other = role==='aluno' ? 'prof' : role==='prof' ? 'aluno' : 'prof', c = AUTH.demoCredentials(role);
   const feats = role==='aluno'
     ? ['Continue suas leituras e registre sessões','Acompanhe prazos de devolução','Faça trilhas, quizzes e o desafio do dia']
+    : role==='biblio' ? ['Registre empréstimos e devoluções','Acompanhe atrasos e avise os estudantes','Organize o acervo e os pedidos de compra']
     : role==='gestor' ? ['Acompanhe os indicadores de leitura da sua escola','Compare turmas e veja a evolução por bimestre','Saiba onde agir primeiro']
     : ['Veja indicadores e gráficos da turma','Identifique dificuldades por habilidade','Planeje atividades com recursos prontos'];
   return `<div class="wrap page" style="gap:28px"><div><button type="button" class="btn btn-quiet btn-sm" data-act="go" data-to="entrada" style="padding-left:0">${ic('arrow').replace('<svg class="ic ','<svg style="transform:rotate(180deg)" class="ic ')} Voltar à página inicial</button></div>
@@ -1428,8 +1473,9 @@ function bindLogin(role){
 function renderFooter(){
   const about = `<div><h4>Sobre o protótipo</h4><ul><li><button type="button" data-act="about">Dados, armazenamento e limitações</button></li><li><button type="button" data-act="privacy">Privacidade e proteção de dados (LGPD)</button></li><li><button type="button" data-act="a11y-info">Acessibilidade</button></li>${session&&session.role==='aluno'?`<li><button type="button" data-act="rules">Como funciona a pontuação</button></li>`:''}${session?`<li><button type="button" data-act="reset">Restaurar dados de demonstração</button></li><li><button type="button" data-act="logout">Encerrar sessão</button></li>`:''}</ul></div>`;
   const links = (title, list) => `<div><h4>${title}</h4><ul>${list.map(([r,l])=>`<li><button type="button" data-act="go" data-to="${r}">${l}</button></li>`).join('')}</ul></div>`;
-  const cols = !session ? links('Acesso', [['entrada','Página inicial'],['login-aluno','Área do Estudante'],['login-prof','Área do Professor'],['login-gestor','Área do Gestor']])
+  const cols = !session ? links('Acesso', [['entrada','Página inicial'],['login-aluno','Área do Estudante'],['login-prof','Área do Professor'],['login-gestor','Área do Gestor'],['login-biblio','Área da Biblioteca']])
     : isGestor() ? links('Área do Gestor', [['gestor','Painel da escola']])
+    : isBiblio() ? links('Área da Biblioteca', BIBLIO_NAV)
     : isProf() ? links('Área do Professor', [['prof-turmas','Minhas Turmas'], ...(ui.classId ? PROF_CLASS_PAGES.map(([r,l])=>[`${r}/${ui.classId}`, `${l} · ${CLASS_BY_ID[ui.classId].name}`]) : []), ['prof-recursos','Recursos pedagógicos']])
     : links('Área do Estudante', [['catalogo','Catálogo de obras'],['vestibulares','ENEM e vestibulares'],['leitura','Minha leitura'],['trilhas','Trilhas de interpretação'],['desafios','Desafios e metas']]);
   $('#footerInner').innerHTML = `<div class="brand"><b>Entrelinhas</b><p style="margin-top:8px;max-width:38ch">Plataforma de incentivo à leitura para o Ensino Médio: hábito de leitura, interpretação de textos e preparação para ENEM e vestibulares, com apoio pedagógico para professores.</p></div>
@@ -2182,7 +2228,7 @@ function eventDest(e){
   if(g.startsWith('trail:') || /^Nova etapa liberada|^Etapa concluída/.test(t)) return ['trilhas','sec-trilha-bim','Abrir trilha'];
   if(/^Módulo concluído/.test(t)) return ['trilhas','sec-modulos','Ver trilhas'];
   if(/^Meta |nível/.test(t)) return ['desafios','metas','Ver metas'];
-  if(/^Livro concluído|^Devolução registrada/.test(t)) return ['leitura','','Ver leituras'];
+  if(/^Livro concluído|^Devolução registrada|^Empréstimo registrado|^Lembrete da biblioteca|^Prazo renovado/.test(t)) return ['leitura','','Ver leituras'];
   return null;
 }
 function openNotifs(){
@@ -2304,6 +2350,118 @@ function bindGestor(){
   if(y){ y.value = ui.gYear || 'todas'; y.addEventListener('change', ()=>{ ui.gYear = y.value; ui.gClass = ''; render(); $('#gYear').focus(); }); }
   if(bm){ bm.value = String(ui.gBim); bm.addEventListener('change', ()=>{ ui.gBim = +bm.value; render(); $('#gBim').focus(); }); }
 }
+
+/* =========================================================
+   Área da Biblioteca
+   ========================================================= */
+function libStudentLoans(){ return state.books.filter(b=>activeLoan(b) && b.loan.library===LIB_NAME).map(b=>({ id:'st:'+b.id, name:state.profile.name, cls:'2º B', work:b.catId, title:b.title, loanDate:b.loan.loanDate, dueDate:b.loan.dueDate, reminded:b.loan.reminded||null, renewals:b.loan.renewals||0, live:true, bookId:b.id })); }
+function libActive(){ return state.lib.loans.filter(l=>!l.returned).map(l=>({ ...l, title:WORK(l.work)?WORK(l.work).title:'' })).concat(libStudentLoans()).sort((a,b)=>a.dueDate.localeCompare(b.dueDate)); }
+function libOut(wid){ return libActive().filter(l=>l.work===wid).length; }
+function libAvail(wid){ return Math.max(0, (state.lib.copies[wid]||0) - libOut(wid)); }
+function libLoanState(l){ const d = diffDays(today(), l.dueDate); return d<0 ? ['red',`Atrasado ${-d} ${plural(-d,'dia')}`] : d<=3 ? ['orange', d===0?'Vence hoje':`Vence em ${d} ${plural(d,'dia')}`] : ['green','No prazo']; }
+function libFind(id){ if(id.startsWith('st:')) return libStudentLoans().find(l=>l.id===id); return state.lib.loans.find(l=>l.id===id); }
+function libHead(title, desc){
+  const act = libActive(), late = act.filter(l=>l.dueDate<today()).length;
+  const totalCopies = Object.values(state.lib.copies).reduce((a,b)=>a+b,0);
+  const month = today().slice(0,7), monthLoans = state.lib.loans.filter(l=>l.loanDate.slice(0,7)===month).length + state.books.filter(b=>b.loan && b.loan.library===LIB_NAME && b.loan.loanDate.slice(0,7)===month).length;
+  return `<div class="page-head"><div><span class="kicker">Área da Biblioteca · ${LIB_NAME}</span><h1>${title}</h1><p>${desc}</p></div><span class="tag line">Dados de demonstração</span></div>
+  <div class="lb-kpis"><div><span class="k">Empréstimos ativos</span><span class="v num">${act.length}</span></div><div><span class="k">Atrasados</span><span class="v num ${late?'lb-late':''}">${late}</span></div><div><span class="k">Empréstimos neste mês</span><span class="v num">${monthLoans}</span></div><div><span class="k">Exemplares no acervo</span><span class="v num">${totalCopies}</span></div></div>`;
+}
+function pageBiblio(){
+  const act = libActive(), late = act.filter(l=>l.dueDate<today()), q = (ui.lbQ||'').toLowerCase();
+  const shown = act.filter(l=>!q || (l.name+' '+l.title+' '+l.cls).toLowerCase().includes(q));
+  const row = l => { const st = libLoanState(l); return `<tr><th scope="row" style="font-weight:600">${esc(l.name)}${l.live?' <span class="tag gold" title="Estudante que usa a área do estudante neste navegador">conectada</span>':''}<span class="xs muted" style="display:block;font-weight:400">${esc(l.cls)}</span></th><td>${esc(l.title)}</td><td class="num">${fmtDate(l.loanDate)}</td><td class="num">${fmtDate(l.dueDate)}</td><td><span class="tag ${st[0]}">${st[1]}</span>${l.reminded?`<span class="xs muted" style="display:block">lembrado em ${fmtDate(l.reminded)}</span>`:''}</td>
+    <td><div class="acts">${l.dueDate<today()?`<button type="button" class="btn btn-secondary btn-sm" data-act="lb-remind" data-id="${l.id}">${ic('bell')} Lembrar</button>`:''}<button type="button" class="btn btn-quiet btn-sm" data-act="lb-renew" data-id="${l.id}">Renovar</button><button type="button" class="btn btn-primary btn-sm" data-act="lb-return" data-id="${l.id}">${ic('ret')} Devolver</button></div></td></tr>`; };
+  return `<div class="wrap page">${libHead('Empréstimos', 'Registre empréstimos e devoluções. O empréstimo aparece na área do estudante, com prazo e lembretes automáticos.')}
+  <div class="lb-tools"><div class="field" style="min-width:260px;margin:0"><label class="sr-only" for="lbQ">Buscar</label><input id="lbQ" class="input" type="search" placeholder="Buscar estudante, turma ou livro" value="${esc(ui.lbQ||'')}"></div>
+    <div class="row">${late.length?`<button type="button" class="btn btn-secondary" data-act="lb-remind-all">${ic('bell')} Lembrar todos os atrasados (${late.length})</button>`:''}<button type="button" class="btn btn-primary" data-act="lb-new">${ic('plus')} Novo empréstimo</button></div></div>
+  <section class="section"><div class="table-wrap"><table class="lb-table" style="min-width:980px"><thead><tr><th scope="col">Estudante</th><th scope="col">Livro</th><th scope="col">Emprestado em</th><th scope="col">Devolver até</th><th scope="col">Situação</th><th scope="col"><span class="sr-only">Ações</span></th></tr></thead><tbody>${shown.map(row).join('') || `<tr><td colspan="6" class="small muted">Nenhum empréstimo encontrado.</td></tr>`}</tbody></table></div>
+  <p class="xs muted">O lembrete chega nas notificações do estudante. Neste protótipo, só a estudante marcada como “conectada” (Marina Costa, 2º B) recebe de verdade, porque é quem usa a área do estudante neste navegador.</p></section></div>`;
+}
+function pageAcervo(){
+  const q = (ui.lbAq||'').toLowerCase(), f = ui.lbAf || 'todos';
+  let list = WORKS.filter(w=>state.lib.copies[w.id]!==undefined);
+  if(q) list = list.filter(w=>(w.title+' '+w.author).toLowerCase().includes(q));
+  if(f==='zero') list = list.filter(w=>libAvail(w.id)===0);
+  if(f==='vest') list = list.filter(w=>w.exams.length);
+  list.sort((a,b)=>a.title.localeCompare(b.title,'pt'));
+  return `<div class="wrap page">${libHead('Acervo', 'Quantos exemplares a escola tem de cada obra e quantos estão disponíveis. Quando não houver exemplar, indique a versão digital gratuita.')}
+  <div class="lb-tools"><div class="row"><div class="field" style="min-width:240px;margin:0"><label class="sr-only" for="lbAq">Buscar no acervo</label><input id="lbAq" class="input" type="search" placeholder="Buscar obra ou autor" value="${esc(ui.lbAq||'')}"></div>
+    <select id="lbAf" class="select" aria-label="Filtrar acervo"><option value="todos">Todas as obras</option><option value="zero">Sem exemplar disponível</option><option value="vest">Listas de vestibular</option></select></div><span class="small muted">${list.length} ${plural(list.length,'obra')}</span></div>
+  <section class="section"><div class="table-wrap"><table class="lb-table" style="min-width:860px"><thead><tr><th scope="col">Obra</th><th scope="col">Exemplares</th><th scope="col">Emprestados</th><th scope="col">Disponíveis</th><th scope="col">Versão digital</th><th scope="col"><span class="sr-only">Ações</span></th></tr></thead><tbody>
+  ${list.map(w=>{ const c = state.lib.copies[w.id]||0, out = libOut(w.id), av = libAvail(w.id); return `<tr><th scope="row" style="font-weight:600"><button type="button" class="link-btn" data-act="work" data-id="${w.id}">${esc(w.title)}</button><span class="xs muted" style="display:block;font-weight:400">${esc(w.author)}${w.exams.length?' · '+w.exams.map(e=>EXAMS[e.x].name+' '+e.ed).join(', '):''}</span></th>
+    <td><span class="lb-stepper"><button type="button" data-act="lb-copies" data-id="${w.id}" data-d="-1" aria-label="Remover exemplar">−</button><b class="num">${c}</b><button type="button" data-act="lb-copies" data-id="${w.id}" data-d="1" aria-label="Adicionar exemplar">+</button></span></td><td class="num">${out}</td>
+    <td>${av?`<span class="tag green">${av} ${plural(av,'disponível','disponíveis')}</span>`:'<span class="tag red">nenhum</span>'}</td>
+    <td>${w.free?`<a href="${FREE_LINKS[0][1]}" target="_blank" rel="noopener" class="small">${ic('globe')} Grátis no MEC Livros</a>`:'<span class="xs muted">—</span>'}</td>
+    <td><div class="acts">${av?`<button type="button" class="btn btn-quiet btn-sm" data-act="lb-new" data-work="${w.id}">Emprestar</button>`:''}${state.lib.orders[w.id]?'<span class="tag gold">no pedido</span>':`<button type="button" class="btn btn-quiet btn-sm" data-act="lb-order" data-id="${w.id}" data-n="3" data-why="Reposição do acervo">Pedir mais</button>`}</div></td></tr>`; }).join('')}
+  </tbody></table></div></section></div>`;
+}
+function pagePedidos(){
+  const b = currentBim();
+  const kits = Object.keys(state.commonReads).map(cid=>{ const c = (state.commonReads[cid]||{})[b]; const cl = CLASS_BY_ID[cid]; if(!c || !c.work || !WORK(c.work) || !cl) return null; return { cid, cl, w:WORK(c.work), need:cl.size, have:libAvail(c.work), sep:(state.lib.kits||{})[cid+':'+b] }; }).filter(Boolean);
+  const kitHTML = k => { const missing = Math.max(0, k.need - k.have), pct = Math.min(100, Math.round(k.have*100/k.need)); return `<div class="lb-kit"><div><b>${k.cl.name} · ${esc(k.w.title)}</b><span class="small muted" style="display:block">${k.need} estudantes · ${k.have} ${plural(k.have,'exemplar disponível','exemplares disponíveis')}${k.sep?` · kit separado em ${fmtDate(k.sep)}`:''}</span><div class="meter" role="img" aria-label="${pct}% dos exemplares necessários"><i style="width:${pct}%"></i></div>
+    <span class="small" style="display:block;margin-top:6px">${missing?`Faltam <b>${missing}</b> exemplares.${k.w.free?' A obra é gratuita no MEC Livros: os demais estudantes podem ler a versão digital.':''}`:'Há exemplares para toda a turma.'}</span></div>
+    <div class="row" style="justify-content:flex-end">${k.sep?'<span class="tag green">'+ic('check')+' kit separado</span>':`<button type="button" class="btn btn-secondary btn-sm" data-act="lb-kit" data-cls="${k.cid}">Marcar kit separado</button>`}${missing && !state.lib.orders[k.w.id]?`<button type="button" class="btn btn-primary btn-sm" data-act="lb-order" data-id="${k.w.id}" data-n="${missing}" data-why="Leitura comum do ${k.cl.name}">Pedir ${missing}</button>`:''}</div></div>`; };
+  const gaps = WORKS.filter(w=>w.exams.length && (state.lib.copies[w.id]||0)<2 && !state.lib.orders[w.id]);
+  const orders = Object.entries(state.lib.orders);
+  return `<div class="wrap page">${libHead('Pedidos e leitura comum', 'Prepare os kits das leituras escolhidas pelos professores e monte a lista do que comprar.')}
+  <section class="section"><div class="section-head"><div><h2>Leitura comum do ${b}º bimestre</h2><p>Obras escolhidas pelos professores para cada turma. Assim que o professor define a obra, ela aparece aqui.</p></div></div>
+    <div class="stack">${kits.map(kitHTML).join('') || '<p class="small muted">Nenhuma turma definiu a leitura comum deste bimestre.</p>'}</div></section>
+  <section class="section"><div class="section-head"><div><h2>Sugestões de compra</h2><p>Obras de listas oficiais de vestibular com menos de 2 exemplares no acervo.</p></div></div>
+    <div class="table-wrap"><table class="lb-table"><thead><tr><th scope="col">Obra</th><th scope="col">Motivo</th><th scope="col">No acervo</th><th scope="col"><span class="sr-only">Ação</span></th></tr></thead><tbody>
+    ${gaps.map(w=>`<tr><th scope="row" style="font-weight:600">${esc(w.title)}<span class="xs muted" style="display:block;font-weight:400">${esc(w.author)}</span></th><td class="small">Lista oficial ${w.exams.map(e=>EXAMS[e.x].name+' '+e.ed).join(', ')}</td><td class="num">${state.lib.copies[w.id]||0}</td><td><div class="acts"><button type="button" class="btn btn-quiet btn-sm" data-act="lb-order" data-id="${w.id}" data-n="5" data-why="Lista de vestibular">${ic('plus')} Adicionar 5 ao pedido</button></div></td></tr>`).join('') || '<tr><td colspan="4" class="small muted">O acervo já cobre as listas de vestibular.</td></tr>'}
+    </tbody></table></div></section>
+  <section class="section"><div class="section-head"><div><h2>Pedido de compra</h2><p>Lista para enviar à direção. ${orders.length?`${orders.reduce((a,[,o])=>a+o.n,0)} exemplares de ${orders.length} ${plural(orders.length,'obra')}.`:''}</p></div>${orders.length?`<button type="button" class="btn btn-secondary btn-sm no-print" data-act="lb-print">${ic('file')} Imprimir pedido</button>`:''}</div>
+    ${orders.length?`<div class="table-wrap"><table class="lb-table"><thead><tr><th scope="col">Obra</th><th scope="col">Quantidade</th><th scope="col">Motivo</th><th scope="col"><span class="sr-only">Ação</span></th></tr></thead><tbody>${orders.map(([id,o])=>`<tr><th scope="row" style="font-weight:600">${esc(WORK(id)?WORK(id).title:id)}</th><td class="num">${o.n}</td><td class="small">${esc(o.why||'')}</td><td><div class="acts"><button type="button" class="btn btn-quiet btn-sm no-print" data-act="lb-unorder" data-id="${id}">Tirar</button></div></td></tr>`).join('')}</tbody></table></div>`:'<p class="small muted">Nenhuma obra no pedido ainda. Use os botões “Pedir” acima ou no Acervo.</p>'}</section></div>`;
+}
+function bindBiblio(){
+  const q = $('#lbQ'); if(q) q.addEventListener('input', ()=>{ ui.lbQ = q.value; const p = q.selectionStart; render(); const n = $('#lbQ'); n.focus(); n.setSelectionRange(p,p); });
+  const aq = $('#lbAq'); if(aq) aq.addEventListener('input', ()=>{ ui.lbAq = aq.value; const p = aq.selectionStart; render(); const n = $('#lbAq'); n.focus(); n.setSelectionRange(p,p); });
+  const af = $('#lbAf'); if(af){ af.value = ui.lbAf || 'todos'; af.addEventListener('change', ()=>{ ui.lbAf = af.value; render(); $('#lbAf').focus(); }); }
+}
+function openLibLoan(workId){
+  const avail = WORKS.filter(w=>state.lib.copies[w.id]!==undefined && libAvail(w.id)>0).sort((a,b)=>a.title.localeCompare(b.title,'pt'));
+  const people = [[state.profile.name, '2º B', true]].concat(LIB_PEOPLE.map(p=>[p[0],p[1],false]));
+  const el = openModal({ title:'Novo empréstimo', body:`<form class="form" id="lbForm" novalidate>
+    <div class="field"><label for="f_lbp">Estudante</label><select id="f_lbp" class="select">${people.map((p,i)=>`<option value="${i}">${esc(p[0])} · ${p[1]}${p[2]?' (conectada)':''}</option>`).join('')}</select></div>
+    <div class="field"><label for="f_lbw">Livro</label><select id="f_lbw" class="select">${avail.map(w=>`<option value="${w.id}">${esc(w.title)} · ${esc(shortAuthor(w.author))} (${libAvail(w.id)} ${plural(libAvail(w.id),'disponível','disponíveis')})</option>`).join('')}</select></div>
+    <div class="field"><label for="f_lbd">Devolver até</label><input id="f_lbd" type="date" class="input" value="${addDays(today(),14)}"><span class="hint">Prazo padrão de 14 dias.</span></div>
+    <div class="row"><button type="submit" class="btn btn-primary">${ic('check')} Registrar empréstimo</button><button type="button" class="btn btn-quiet" data-act="close-modal">Cancelar</button></div></form>` });
+  if(workId) el.querySelector('#f_lbw').value = workId;
+  el.querySelector('#lbForm').addEventListener('submit', ev=>{ ev.preventDefault();
+    const p = people[+el.querySelector('#f_lbp').value], w = WORK(el.querySelector('#f_lbw').value), due = el.querySelector('#f_lbd').value || addDays(today(),14);
+    if(!w) return;
+    if(p[2]){
+      let b = state.books.find(x=>x.catId===w.id && !activeLoan(x) && x.status!=='concluido');
+      const loan = { library:LIB_NAME, loanDate:today(), dueDate:due, returned:false, returnedDate:null, renewals:0 };
+      if(b){ b.type = 'emprestado'; b.loan = loan; }
+      else { b = { id:uid('b'), origin:'user', catId:w.id, title:w.title, author:w.author, total:w.pages||null, type:'emprestado', start:null, current:0, credited:0, goal:null, status:'quero', finish:null, completionRewarded:false, loan }; state.books.push(b); }
+      pushEvent('library', `Empréstimo registrado: ${w.title}. Devolva até ${fmtDate(due)}.`);
+    } else state.lib.loans.push({ id:uid('ln'), name:p[0], cls:p[1], work:w.id, loanDate:today(), dueDate:due, returned:false, reminded:null, renewals:0 });
+    save(); closeModal(); render(); toast(`${ic('check')}<span>Empréstimo de <b>${esc(w.title)}</b> registrado para ${esc(p[0])}.${p[2]?' Já aparece na área da estudante.':''}</span>`); });
+}
+function libReturn(id){
+  const l = libFind(id); if(!l) return;
+  if(l.live){ const b = getBook(l.bookId); b.loan.returned = true; b.loan.returnedDate = today(); if(b.status==='lendo') b.status = 'pausado'; pushEvent('ret', `Devolução registrada: ${b.title}`); }
+  else { l.returned = true; l.returnedDate = today(); }
+  save(); render(); toast(`${ic('check')}<span>Devolução de <b>${esc(l.title||WORK(l.work).title)}</b> registrada.</span>`);
+}
+function libRemind(id, quiet){
+  const l = libFind(id); if(!l) return;
+  if(l.live){ const b = getBook(l.bookId); b.loan.reminded = today(); pushEvent('alert', `Lembrete da biblioteca: o prazo de ${b.title} venceu em ${fmtDate(b.loan.dueDate)}. Devolva ou peça renovação.`, 'libr:'+b.id); }
+  else l.reminded = today();
+  if(!quiet){ save(); render(); toast(`${ic('bell')}<span>Lembrete enviado para ${esc(l.name)}.</span>`); }
+}
+function libRemindAll(){ const late = libActive().filter(l=>l.dueDate<today()); late.forEach(l=>libRemind(l.id, true)); save(); render(); toast(`${ic('bell')}<span>${late.length} ${plural(late.length,'lembrete enviado','lembretes enviados')}.</span>`); }
+function libRenew(id){
+  const l = libFind(id); if(!l) return; const nd = addDays(l.dueDate<today()?today():l.dueDate, 7);
+  if(l.live){ const b = getBook(l.bookId); b.loan.dueDate = nd; b.loan.renewals = (b.loan.renewals||0)+1; pushEvent('calendar', `Prazo renovado pela biblioteca: ${b.title}, devolver até ${fmtDate(nd)}.`); }
+  else { l.dueDate = nd; l.renewals = (l.renewals||0)+1; }
+  save(); render(); toast(`${ic('check')}<span>Prazo renovado até ${fmtDate(nd)}.</span>`);
+}
+function libCopies(id, d){ const c = state.lib.copies; c[id] = Math.max(libOut(id), (c[id]||0)+d); save(); render(); }
+function libOrder(id, n, why){ state.lib.orders[id] = { n, why, date:today() }; save(); render(); toast(`${ic('check')}<span>${n} ${plural(n,'exemplar','exemplares')} de <b>${esc(WORK(id).title)}</b> no pedido.</span>`); }
+function libKit(cid){ state.lib.kits = state.lib.kits || {}; state.lib.kits[cid+':'+currentBim()] = today(); save(); render(); }
 
 function openPrivacy(){
   openModal({ title:'Privacidade e proteção de dados', wide:true, body:`<div class="privacy">
@@ -2987,13 +3145,14 @@ function render(){
   const main = $('#main');
   if(isPublic()){
     if(route==='entrada') main.innerHTML = pageEntrada();
-    else { const role = route==='login-prof' ? 'prof' : route==='login-gestor' ? 'gestor' : 'aluno'; main.innerHTML = pageLogin(role); bindLogin(role); }
+    else { const role = route==='login-prof' ? 'prof' : route==='login-gestor' ? 'gestor' : route==='login-biblio' ? 'biblio' : 'aluno'; main.innerHTML = pageLogin(role); bindLogin(role); }
     $('#storageWarn').hidden = storageOK;
-    document.title = route==='entrada' ? 'Entrelinhas' : `Entrelinhas · Login ${route==='login-prof'?'do professor':route==='login-gestor'?'do gestor':'do estudante'}`;
+    document.title = route==='entrada' ? 'Entrelinhas' : `Entrelinhas · Login ${route==='login-prof'?'do professor':route==='login-gestor'?'do gestor':route==='login-biblio'?'da biblioteca':'do estudante'}`;
     return;
   }
   const P = { home:pageHome, catalogo:pageCatalogo, vestibulares:pageVestibulares, leitura:pageLeitura, trilhas:pageTrilhas, desafios:pageDesafios };
   if(isGestor()){ main.innerHTML = pageGestor(); bindGestor(); }
+  else if(isBiblio()){ main.innerHTML = ({ biblioteca:pageBiblio, 'biblio-acervo':pageAcervo, 'biblio-pedidos':pagePedidos })[route](); bindBiblio(); }
   else if(isProf()){
     const T = { 'prof-turmas':pageProfTurmas, 'prof-geral':pageProfGeral, 'prof-turma':pageProfTurma, 'prof-desempenho':pageProfDesempenho, 'prof-recos':pageProfRecos, 'prof-recursos':pageProfRecursos };
     main.innerHTML = CLASS_ROUTES.has(route) ? T[route](classData(routeClass)) : T[route]();
@@ -3007,7 +3166,7 @@ function render(){
     const tf = $('#tFilter'); tf.value = ui.tFilter; tf.addEventListener('change', ()=>{ ui.tFilter = tf.value; render(); });
     const si = $('#tSearch'); si.addEventListener('input', ()=>{ ui.tSearch = si.value; const p = si.selectionStart; render(); const n = $('#tSearch'); n.focus(); n.setSelectionRange(p,p); }); }
   $('#storageWarn').hidden = storageOK;
-  document.title = isGestor() ? 'Entrelinhas · Área do Gestor' : isProf() ? `Entrelinhas · Área do Professor${routeClass?' · '+CLASS_BY_ID[routeClass].name:''}` : 'Entrelinhas · Área do Estudante';
+  document.title = isBiblio() ? 'Entrelinhas · Área da Biblioteca' : isGestor() ? 'Entrelinhas · Área do Gestor' : isProf() ? `Entrelinhas · Área do Professor${routeClass?' · '+CLASS_BY_ID[routeClass].name:''}` : 'Entrelinhas · Área do Estudante';
 }
 function doSearch(v){ ui.catQ = v; ui.catCat='todas'; ui.catExam='todos'; ui.catSerie='todas'; ui.catGenre='todos'; go('catalogo'); }
 $('#hSearch').addEventListener('submit', e=>{ e.preventDefault(); doSearch($('#hq').value.trim()); });
@@ -3040,6 +3199,9 @@ const actions = {
   'go-conquistas': () => { const e=document.getElementById('conquistas'); e&&e.scrollIntoView({behavior:'smooth',block:'start'}); },
   'notifs': () => openNotifs(), 'rules': () => openRules(), 'about': () => { closePopovers(); openAbout(); }, 'privacy': () => { closePopovers(); openPrivacy(); },
   'g-print': () => window.print(),
+  'lb-new': el => openLibLoan(el.dataset.work), 'lb-return': el => libReturn(el.dataset.id), 'lb-remind': el => libRemind(el.dataset.id), 'lb-remind-all': () => libRemindAll(),
+  'lb-renew': el => libRenew(el.dataset.id), 'lb-copies': el => libCopies(el.dataset.id, +el.dataset.d),
+  'lb-order': el => libOrder(el.dataset.id, +el.dataset.n||1, el.dataset.why), 'lb-unorder': el => { delete state.lib.orders[el.dataset.id]; save(); render(); }, 'lb-kit': el => libKit(el.dataset.cls), 'lb-print': () => window.print(),
   'g-class': el => { ui.gClass = el.dataset.id; render(); window.scrollTo({ top:0, behavior:'smooth' }); },
   'notif-go': el => { const a = el.dataset.anchor; while(modalStack.length) closeModal(); go(el.dataset.to);
     setTimeout(()=>{ const t = a && document.getElementById(a); if(t){ t.scrollIntoView({ behavior:'smooth', block:'start' }); t.classList.add('flash'); setTimeout(()=>t.classList.remove('flash'), 1900); } }, 260); }, 'a11y-info': () => openModal({ title:'Acessibilidade', body:`<p>O Entrelinhas segue as recomendações do eMAG (Modelo de Acessibilidade em Governo Eletrônico).</p><ul class="small stack" style="margin:8px 0 0;padding-left:18px;gap:6px"><li><b>Tamanho da letra:</b> use A+ e A− no topo da página.</li><li><b>Alto contraste:</b> botão “Alto contraste” no topo da página. A escolha fica salva neste navegador.</li><li><b>Libras:</b> o tradutor VLibras, do Governo Federal, aparece no canto da tela e traduz textos selecionados para Libras.</li><li><b>Teclado e leitores de tela:</b> todas as funções podem ser usadas pelo teclado, com foco visível, rótulos e textos alternativos.</li></ul>` }),
@@ -3068,12 +3230,14 @@ const actions = {
 const PUBLIC_ACTS = new Set(['go','go-home','menu','close-modal','about','privacy','a11y-info','pw-toggle','fill-demo']);
 const SHARED_ACTS = new Set(['profile','work','reset','logout']);
 const GESTOR_ACTS = new Set(['g-print','g-class']);
+const BIBLIO_ACTS = new Set(['lb-new','lb-return','lb-remind','lb-remind-all','lb-renew','lb-copies','lb-order','lb-unorder','lb-kit','lb-print']);
 const PROF_ACTS = new Set(['student','reco','reco-st','res-filter','res-go','plan','ct-year','filter-inc','gtab','tr-bim','tr-create','tr-st-add','tr-st-del','tr-q-add','tr-q-edit','tr-q-del']);
 function actionAllowed(act){
   if(PUBLIC_ACTS.has(act)) return true;
   if(!session) return false;
   if(SHARED_ACTS.has(act)) return true;
   if(GESTOR_ACTS.has(act)) return session.role==='gestor';
+  if(BIBLIO_ACTS.has(act)) return session.role==='biblio';
   return PROF_ACTS.has(act) ? session.role==='prof' : session.role==='aluno';
 }
 function dispatch(el, e){
