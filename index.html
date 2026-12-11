@@ -335,7 +335,7 @@ button.hist:hover,button.hist:focus-visible{background:var(--sage-soft)}
 .g-table td,.g-table th{font-size:.86rem;vertical-align:middle}
 .g-table .mini{display:inline-block;width:70px;height:8px;background:var(--sage-soft);border-radius:0 3px 3px 0;margin-right:8px;vertical-align:middle;overflow:hidden}
 .g-table .mini i{display:block;height:100%;background:var(--forest)}
-.g-table tr.sel td{background:var(--sage-soft)}
+.g-table tr.sel td,.g-table tr.sel th{background:var(--sage-soft)}
 .g-act{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .g-act > div{border-left:3px solid var(--forest);padding:4px 0 4px 14px;display:flex;flex-direction:column;gap:4px}
 .g-act > div.g-warn{border-color:var(--warn)}.g-act > div.g-alert{border-color:var(--alert)}
@@ -1217,7 +1217,7 @@ const AUTH = (()=>{
   const DEMO_USERS = [
     { id:'u_aluno', role:'aluno', username:'estudante', email:'estudante@entrelinhas.demo', password:'aluno123', name:'Marina Costa', detail:'2º ano B' },
     { id:'u_prof', role:'prof', username:'professor', email:'professor@entrelinhas.demo', password:'prof123', name:'Prof.ª Regina Souza', detail:'Língua Portuguesa · Ensino Médio' },
-    { id:'u_gestor', role:'gestor', username:'gestor', email:'gestor@entrelinhas.demo', password:'gestor123', name:'Carlos Menezes', detail:'Diretoria de Ensino (demonstração)' }
+    { id:'u_gestor', role:'gestor', username:'gestor', email:'gestor@entrelinhas.demo', password:'gestor123', name:'Carlos Menezes', detail:'Direção · Escola Paulo Freire' }
   ];
   let mem = null; // reserva para navegadores sem sessionStorage
   let useMem = false;
@@ -1248,7 +1248,7 @@ const AUTH = (()=>{
 /* Rotas e permissões: cada rota pertence a um perfil; a verificação acontece sempre que a rota muda */
 const STUDENT_ROUTES = new Set(STUDENT_NAV.map(x=>x[0]));
 const PROF_ROUTES = new Set(PROF_NAV.map(x=>x[0]).concat('prof-dificuldades'));
-const GESTOR_NAV = [['gestor','Painel da rede']];
+const GESTOR_NAV = [['gestor','Painel da escola']];
 const GESTOR_ROUTES = new Set(GESTOR_NAV.map(x=>x[0]));
 const PUBLIC_ROUTES = new Set(['entrada','login-aluno','login-prof','login-gestor']);
 const routeRole = r => STUDENT_ROUTES.has(r) ? 'aluno' : PROF_ROUTES.has(r) ? 'prof' : GESTOR_ROUTES.has(r) ? 'gestor' : null;
@@ -1316,7 +1316,7 @@ function toggleProfile(){
   const lv = levelOf(state.xp);
   p.innerHTML = isGestor()
     ? `<div><b>${esc(session.name)}</b><div class="xs muted">Área do Gestor · conta de demonstração</div></div><div class="rule"></div>
-       <button type="button" class="row-link" data-act="go" data-to="gestor">${ic('chart')} Painel da rede</button>
+       <button type="button" class="row-link" data-act="go" data-to="gestor">${ic('chart')} Painel da escola</button>
        <button type="button" class="row-link" data-act="about">${ic('info')} Sobre o protótipo</button>
        <button type="button" class="row-link" data-act="logout">${ic('logout')} Encerrar sessão</button>`
     : isProf()
@@ -1351,8 +1351,8 @@ function pageEntrada(){
       <ul><li>Leitura, estante e empréstimos da biblioteca</li><li>Catálogo de obras e listas de vestibulares</li><li>Trilhas de interpretação e questionários</li><li>Desafios e metas com questões de vestibular</li></ul><span class="go">Entrar como estudante ${ic('arrow')}</span></a>
     <a class="access-card prof" href="#login-prof"><span class="ai">${ic('teacher')}</span><h2>Área do Professor</h2><p>Para professores acompanharem a turma e planejarem intervenções de leitura.</p>
       <ul><li>Indicadores de leitura e desempenho da turma</li><li>Dificuldades por habilidade de interpretação</li><li>Recomendações pedagógicas justificadas</li><li>Recursos e planejamento de aulas</li></ul><span class="go">Entrar como professor ${ic('arrow')}</span></a>
-    <a class="access-card gestor" href="#login-gestor"><span class="ai">${ic('chart')}</span><h2>Área do Gestor</h2><p>Para gestores da escola, da Diretoria de Ensino e da Secretaria acompanharem a rede.</p>
-      <ul><li>Painel com os indicadores de leitura da rede</li><li>Comparação entre escolas e evolução por bimestre</li><li>Habilidades com mais dificuldade</li><li>Onde agir primeiro, com relatório para imprimir</li></ul><span class="go">Entrar como gestor ${ic('arrow')}</span></a>
+    <a class="access-card gestor" href="#login-gestor"><span class="ai">${ic('chart')}</span><h2>Área do Gestor</h2><p>Para a direção acompanhar a leitura na própria escola, turma por turma.</p>
+      <ul><li>Painel com os indicadores de leitura da escola</li><li>Comparação entre turmas e evolução por bimestre</li><li>Habilidades com mais dificuldade</li><li>Onde agir primeiro, com relatório para imprimir</li></ul><span class="go">Entrar como gestor ${ic('arrow')}</span></a>
   </section>
   <section class="objectives" aria-label="Objetivos da plataforma">
     <div><span class="n">i.</span><h3>Hábito de leitura</h3><p>Sessões, metas diárias e acompanhamento de cada livro, inclusive empréstimos da biblioteca.</p></div>
@@ -1376,7 +1376,7 @@ function pageLogin(role){
   const R0 = ROLES[role], other = role==='aluno' ? 'prof' : role==='prof' ? 'aluno' : 'prof', c = AUTH.demoCredentials(role);
   const feats = role==='aluno'
     ? ['Continue suas leituras e registre sessões','Acompanhe prazos de devolução','Faça trilhas, quizzes e o desafio do dia']
-    : role==='gestor' ? ['Acompanhe os indicadores de leitura da rede','Compare escolas e veja a evolução por bimestre','Saiba onde agir primeiro']
+    : role==='gestor' ? ['Acompanhe os indicadores de leitura da sua escola','Compare turmas e veja a evolução por bimestre','Saiba onde agir primeiro']
     : ['Veja indicadores e gráficos da turma','Identifique dificuldades por habilidade','Planeje atividades com recursos prontos'];
   return `<div class="wrap page" style="gap:28px"><div><button type="button" class="btn btn-quiet btn-sm" data-act="go" data-to="entrada" style="padding-left:0">${ic('arrow').replace('<svg class="ic ','<svg style="transform:rotate(180deg)" class="ic ')} Voltar à página inicial</button></div>
   <div class="login-layout">
@@ -1429,7 +1429,7 @@ function renderFooter(){
   const about = `<div><h4>Sobre o protótipo</h4><ul><li><button type="button" data-act="about">Dados, armazenamento e limitações</button></li><li><button type="button" data-act="privacy">Privacidade e proteção de dados (LGPD)</button></li><li><button type="button" data-act="a11y-info">Acessibilidade</button></li>${session&&session.role==='aluno'?`<li><button type="button" data-act="rules">Como funciona a pontuação</button></li>`:''}${session?`<li><button type="button" data-act="reset">Restaurar dados de demonstração</button></li><li><button type="button" data-act="logout">Encerrar sessão</button></li>`:''}</ul></div>`;
   const links = (title, list) => `<div><h4>${title}</h4><ul>${list.map(([r,l])=>`<li><button type="button" data-act="go" data-to="${r}">${l}</button></li>`).join('')}</ul></div>`;
   const cols = !session ? links('Acesso', [['entrada','Página inicial'],['login-aluno','Área do Estudante'],['login-prof','Área do Professor'],['login-gestor','Área do Gestor']])
-    : isGestor() ? links('Área do Gestor', [['gestor','Painel da rede']])
+    : isGestor() ? links('Área do Gestor', [['gestor','Painel da escola']])
     : isProf() ? links('Área do Professor', [['prof-turmas','Minhas Turmas'], ...(ui.classId ? PROF_CLASS_PAGES.map(([r,l])=>[`${r}/${ui.classId}`, `${l} · ${CLASS_BY_ID[ui.classId].name}`]) : []), ['prof-recursos','Recursos pedagógicos']])
     : links('Área do Estudante', [['catalogo','Catálogo de obras'],['vestibulares','ENEM e vestibulares'],['leitura','Minha leitura'],['trilhas','Trilhas de interpretação'],['desafios','Desafios e metas']]);
   $('#footerInner').innerHTML = `<div class="brand"><b>Entrelinhas</b><p style="margin-top:8px;max-width:38ch">Plataforma de incentivo à leitura para o Ensino Médio: hábito de leitura, interpretação de textos e preparação para ENEM e vestibulares, com apoio pedagógico para professores.</p></div>
@@ -2229,21 +2229,18 @@ applyA11y();
 /* =========================================================
    Área do Gestor · painel da rede (dados fictícios de demonstração)
    ========================================================= */
-const G_SCHOOLS = (()=>{
-  const names = ['EE Professora Ana Rosa','EE Jardim das Palmeiras','EE Vila Esperança','EE Dom Pedro II','EE Parque das Árvores','EE Monteiro Lobato','EE Cecília Meireles','EE Nova Conquista'];
-  return names.map((n,i)=>{
-    const rnd = mulberry32(hashStr('gs'+i));
-    const base = .3 + rnd()*.38, grow = .02 + rnd()*.05;
-    const students = 380 + Math.round(rnd()*620);
-    const bims = [1,2,3,4].map(b=>{
-      const eng = Math.min(.97, base + grow*(b-1) + (rnd()-.5)*.04);
-      return { eng, books: +(0.5 + eng*1.5 + (rnd()-.5)*.2).toFixed(1), acc: Math.round(48 + eng*30 + (rnd()-.5)*6), mins: Math.round(25 + eng*70) };
-    });
-    const skOff = { metaforas:-9, inferencia:-6, contexto:-2, figuras:2, ideia:6, gramatica:9 };
-    const skill = {}; Object.keys(SKILLS).forEach(k=>{ skill[k] = Math.round(48 + (skOff[k]||0) + base*28 + (rnd()-.5)*10); });
-    return { id:'g'+i, name:n, students, bims, skill };
+const G_SCHOOL_NAME = 'Escola Paulo Freire';
+function gClasses(){ if(!gClasses.v) gClasses.v = CLASS_CONFIG.map(c=>{
+  const rnd = mulberry32(hashStr('gc'+c.id));
+  const grow = .03 + rnd()*.04;
+  const bims = [1,2,3,4].map(b=>{
+    const eng = Math.max(.25, Math.min(.97, c.eng - grow*(4-b) + (rnd()-.5)*.03));
+    return { eng, books: +(0.5 + eng*1.5 + (rnd()-.5)*.2).toFixed(1), acc: Math.round(46 + eng*32 + (rnd()-.5)*6), mins: Math.round(25 + eng*70) };
   });
-})();
+  const skOff = { metaforas:-8, inferencia:-5, contexto:-2, figuras:2, ideia:5, gramatica:8 };
+  const skill = {}; Object.keys(SKILLS).forEach(k=>{ skill[k] = Math.round(46 + (skOff[k]||0) + c.eng*28 - ((c.bias||{})[k]||0)*100 + (rnd()-.5)*6); });
+  return { id:c.id, name:`${c.year}º ${c.letter}`, year:c.year, shift:c.shift, students:c.size, bims, skill };
+}); return gClasses.v; }
 const G_GOAL = { eng:.7, books:1.5, acc:65 };
 function gAgg(list, b){
   const tot = list.reduce((s,x)=>s+x.students,0) || 1;
@@ -2252,53 +2249,59 @@ function gAgg(list, b){
 }
 function gStatus(s, b){ const x = s.bims[b-1]; return x.eng>=G_GOAL.eng && x.acc>=G_GOAL.acc ? ['green','check','Em dia'] : x.eng>=.55 ? ['orange','alert','Atenção'] : ['red','alert','Prioridade']; }
 function pageGestor(){
+  const G_CLASSES = gClasses();
   const b = ui.gBim || currentBim(); ui.gBim = b;
-  const sel = ui.gSchool && ui.gSchool!=='todas' ? G_SCHOOLS.find(s=>s.id===ui.gSchool) : null;
-  const scope = sel ? [sel] : G_SCHOOLS;
+  const yr = ui.gYear || 'todas';
+  const selC = ui.gClass ? G_CLASSES.find(c=>c.id===ui.gClass) : null;
+  const scope = selC ? [selC] : G_CLASSES.filter(c=>yr==='todas' || String(c.year)===yr);
+  const label = selC ? `da turma ${selC.name}` : yr==='todas' ? 'da escola' : `do ${yr}º ano`;
   const cur = gAgg(scope, b), prev = b>1 ? gAgg(scope, b-1) : null;
   const pct = v => Math.round(v*100)+'%';
-  const delta = (a, p, fmt, unit) => { if(p==null) return '<span class="d">primeiro bimestre do ano</span>'; const d = a-p; const s = fmt(Math.abs(d)); return `<span class="d"><b class="${d<0?'down':''}">${d<0?'▼':'▲'} ${s}${unit||''}</b> em relação ao ${b-1}º bimestre</span>`; };
+  const dec = v => v.toFixed(1).replace('.',',');
+  const delta = (a, p, fmt, unit) => { if(p==null) return '<span class="d">primeiro bimestre do ano</span>'; const d = a-p; if(fmt(Math.abs(d))==='0'||fmt(Math.abs(d))==='0,0') return `<span class="d"><b>estável</b> em relação ao ${b-1}º bimestre</span>`; return `<span class="d"><b class="${d<0?'down':''}">${d<0?'▼':'▲'} ${fmt(Math.abs(d))}${unit||''}</b> em relação ao ${b-1}º bimestre</span>`; };
   const kpis = `<div class="g-kpis">
     <div><span class="k">Estudantes que leram no bimestre</span><span class="v num">${pct(cur.eng)}</span>${delta(cur.eng*100, prev&&prev.eng*100, v=>Math.round(v), ' p.p.')}</div>
-    <div><span class="k">Livros concluídos por estudante</span><span class="v num">${cur.books.toFixed(1).replace('.',',')}</span>${delta(cur.books, prev&&prev.books, v=>v.toFixed(1).replace('.',','))}</div>
+    <div><span class="k">Livros concluídos por estudante</span><span class="v num">${dec(cur.books)}</span>${delta(cur.books, prev&&prev.books, dec)}</div>
     <div><span class="k">Acerto nas questões de interpretação</span><span class="v num">${Math.round(cur.acc)}%</span>${delta(cur.acc, prev&&prev.acc, v=>Math.round(v), ' p.p.')}</div>
     <div><span class="k">Minutos de leitura por semana</span><span class="v num">${Math.round(cur.mins)}</span>${delta(cur.mins, prev&&prev.mins, v=>Math.round(v), ' min')}</div></div>`;
   const evo = [1,2,3,4].map(x=>({ b:x, v: x<=currentBim() ? gAgg(scope,x).books : null }));
   const maxB = Math.max(2.4, ...evo.map(e=>e.v||0));
-  const evoHTML = `<div class="g-card"><h2>Livros concluídos por estudante, por bimestre</h2><p>Média ${sel?'da escola':'da rede'}. A linha tracejada marca a meta de ${String(G_GOAL.books).replace('.',',')} livro por bimestre.</p>
-    <div class="g-cols" role="img" aria-label="${evo.filter(e=>e.v!=null).map(e=>`${e.b}º bimestre: ${e.v.toFixed(1)} livros`).join('; ')}">
+  const evoHTML = `<div class="g-card"><h2>Livros concluídos por estudante, por bimestre</h2><p>Média ${label}. A linha tracejada marca a meta de ${dec(G_GOAL.books)} livro por bimestre.</p>
+    <div class="g-cols" role="img" aria-label="${evo.filter(e=>e.v!=null).map(e=>`${e.b}º bimestre: ${dec(e.v)} livros`).join('; ')}">
       <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:${G_GOAL.books/maxB*172}px;border-top:2px dashed var(--line-2)"></div>
-      ${evo.map(e=>`<div class="g-col ${e.b===b?'cur':''}" ${e.v!=null?`tabindex="0" data-tip="${e.b}º bimestre: ${e.v.toFixed(1).replace('.',',')} livros por estudante"`:''}>${e.v!=null?`<span class="val num">${e.v.toFixed(1).replace('.',',')}</span><span class="bar" style="height:${e.v/maxB*172}px"></span>`:'<span class="xs muted">—</span>'}</div>`).join('')}
+      ${evo.map(e=>`<div class="g-col ${e.b===b?'cur':''}" ${e.v!=null?`tabindex="0" data-tip="${e.b}º bimestre: ${dec(e.v)} livros por estudante"`:''}>${e.v!=null?`<span class="val num">${dec(e.v)}</span><span class="bar" style="height:${e.v/maxB*172}px"></span>`:'<span class="xs muted">—</span>'}</div>`).join('')}
     </div><div class="g-axis">${evo.map(e=>`<span>${e.b}º bim.</span>`).join('')}</div></div>`;
-  const sk = Object.keys(SKILLS).map(k=>({ k, v: Math.round(scope.reduce((s,x)=>s + x.skill[k]*x.students,0)/scope.reduce((s,x)=>s+x.students,0)) })).sort((a,c)=>a.v-c.v);
+  const tot = scope.reduce((s,x)=>s+x.students,0);
+  const sk = Object.keys(SKILLS).map(k=>({ k, v: Math.round(scope.reduce((s,x)=>s + x.skill[k]*x.students,0)/tot) })).sort((a,c)=>a.v-c.v);
   const skHTML = `<div class="g-card"><h2>Acerto por habilidade de leitura</h2><p>Da mais difícil para a mais fácil. O traço vertical marca a meta de ${G_GOAL.acc}%.</p>
     <div class="g-hbars">${sk.map(x=>`<div class="g-hbar" tabindex="0" data-tip="${SKILLS[x.k]}: ${x.v}% de acerto"><span>${SKILL_SHORT[x.k]}</span><span class="track"><i style="width:${x.v}%"></i><span class="goal" style="left:${G_GOAL.acc}%"></span></span><b class="num">${x.v}%</b></div>`).join('')}</div></div>`;
-  const rows = G_SCHOOLS.slice().sort((a,c)=>c.bims[b-1].eng-a.bims[b-1].eng);
-  const table = `<section class="section"><div class="section-head"><div><h2>Escolas</h2><p>Clique em uma escola para ver o painel só dela. Situação: em dia (leitura e acerto na meta), atenção ou prioridade.</p></div></div>
-    <div class="table-wrap"><table class="g-table" style="min-width:760px"><thead><tr><th scope="col">Escola</th><th scope="col">Estudantes</th><th scope="col">Leram no bimestre</th><th scope="col">Livros por estudante</th><th scope="col">Acerto</th><th scope="col">Situação</th></tr></thead><tbody>
-    ${rows.map(s=>{ const x = s.bims[b-1], st = gStatus(s,b); return `<tr data-act="g-school" data-id="${s.id}" tabindex="0" style="cursor:pointer" class="${sel&&sel.id===s.id?'sel':''}"><th scope="row" style="font-weight:600">${esc(s.name)}</th><td class="num">${s.students}</td><td class="num"><span class="mini"><i style="width:${Math.round(x.eng*100)}%"></i></span>${pct(x.eng)}</td><td class="num">${x.books.toFixed(1).replace('.',',')}</td><td class="num">${x.acc}%</td><td><span class="tag ${st[0]}">${ic(st[1])} ${st[2]}</span></td></tr>`; }).join('')}
+  const list = G_CLASSES.filter(c=>yr==='todas' || String(c.year)===yr);
+  const rows = list.slice().sort((a,c)=>c.bims[b-1].eng-a.bims[b-1].eng);
+  const table = `<section class="section"><div class="section-head"><div><h2>Turmas</h2><p>Clique em uma turma para ver os números só dela. Situação: em dia (leitura e acerto na meta), atenção ou prioridade.</p></div></div>
+    <div class="table-wrap"><table class="g-table" style="min-width:760px"><thead><tr><th scope="col">Turma</th><th scope="col">Turno</th><th scope="col">Estudantes</th><th scope="col">Leram no bimestre</th><th scope="col">Livros por estudante</th><th scope="col">Acerto</th><th scope="col">Situação</th></tr></thead><tbody>
+    ${rows.map(s=>{ const x = s.bims[b-1], st = gStatus(s,b); return `<tr data-act="g-class" data-id="${s.id}" tabindex="0" style="cursor:pointer" class="${selC&&selC.id===s.id?'sel':''}"><th scope="row" style="font-weight:600">${s.name}</th><td>${s.shift}</td><td class="num">${s.students}</td><td class="num"><span class="mini"><i style="width:${Math.round(x.eng*100)}%"></i></span>${pct(x.eng)}</td><td class="num">${dec(x.books)}</td><td class="num">${x.acc}%</td><td><span class="tag ${st[0]}">${ic(st[1])} ${st[2]}</span></td></tr>`; }).join('')}
     </tbody></table></div></section>`;
   const low = rows.filter(s=>gStatus(s,b)[2]==='Prioridade'), weak = sk[0], best = rows[0];
   const act = `<section class="section"><div class="section-head"><div><h2>Onde agir primeiro</h2><p>Leitura automática dos dados do bimestre.</p></div></div><div class="g-act">
-    <div class="${low.length?'g-alert':''}"><b>${low.length ? `${low.length} ${plural(low.length,'escola precisa','escolas precisam')} de apoio` : 'Nenhuma escola em prioridade'}</b><p>${low.length ? `${low.map(s=>`${esc(s.name)} (${pct(s.bims[b-1].eng)} leram)`).join(', ')}: bem abaixo da meta de ${pct(G_GOAL.eng)} de estudantes lendo. Sugestão: visita da supervisão e reforço da leitura comum em sala.` : 'Todas as escolas têm mais da metade dos estudantes lendo.'}</p></div>
-    <div class="g-warn"><b>Habilidade mais difícil: ${SKILL_SHORT[weak.k]}</b><p>${weak.v}% de acerto ${sel?'na escola':'na rede'}. Sugestão: formação para professores e trilhas focadas nessa habilidade no próximo bimestre.</p></div>
-    <div><b>Boa prática: ${esc(best.name)}</b><p>${pct(best.bims[b-1].eng)} dos estudantes leram no bimestre. Vale compartilhar o que a escola faz com as demais.</p></div>
+    <div class="${low.length?'g-alert':''}"><b>${low.length ? `${low.length} ${plural(low.length,'turma precisa','turmas precisam')} de apoio` : 'Nenhuma turma em prioridade'}</b><p>${low.length ? `${low.map(s=>`${s.name} (${pct(s.bims[b-1].eng)} leram)`).join(', ')}: bem abaixo da meta de ${pct(G_GOAL.eng)} de estudantes lendo. Sugestão: conversar com os professores e reforçar a leitura comum em sala.` : 'Todas as turmas têm mais da metade dos estudantes lendo.'}</p></div>
+    <div class="g-warn"><b>Habilidade mais difícil: ${SKILL_SHORT[weak.k]}</b><p>${weak.v}% de acerto ${label}. Sugestão: levar o tema ao planejamento (ATPC) e usar trilhas focadas nessa habilidade no próximo bimestre.</p></div>
+    <div><b>Destaque: turma ${best.name}</b><p>${pct(best.bims[b-1].eng)} dos estudantes leram no bimestre. Vale compartilhar a prática dessa turma com as demais.</p></div>
   </div></section>`;
-  return `<div class="wrap page"><div class="page-head"><div><span class="kicker">Área do Gestor · Diretoria de Ensino</span><h1>Painel da rede</h1><p>Como está a leitura nas escolas: quem está lendo, quanto e com que compreensão. Números agregados, sem identificar estudantes.</p></div><span class="tag line">Dados fictícios de demonstração · ${G_SCHOOLS.length} escolas</span></div>
-    <div class="g-filters"><div class="filter-group"><label for="gSchool">Escola</label><select id="gSchool" class="select"><option value="todas">Todas as escolas</option>${G_SCHOOLS.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
+  return `<div class="wrap page"><div class="page-head"><div><span class="kicker">Área do Gestor · Direção da escola</span><h1>${G_SCHOOL_NAME}</h1><p>Como está a leitura na sua escola: quem está lendo, quanto e com que compreensão, turma por turma. Números agregados, sem identificar estudantes.</p></div><span class="tag line">Dados fictícios de demonstração · ${G_CLASSES.length} turmas · ${G_CLASSES.reduce((s,c)=>s+c.students,0)} estudantes</span></div>
+    <div class="g-filters"><div class="filter-group"><label for="gYear">Série</label><select id="gYear" class="select"><option value="todas">Todas as séries</option><option value="1">1º ano</option><option value="2">2º ano</option><option value="3">3º ano</option></select></div>
       <div class="filter-group"><label for="gBim">Bimestre</label><select id="gBim" class="select">${[1,2,3,4].filter(x=>x<=currentBim()).map(x=>`<option value="${x}">${x}º bimestre${x===currentBim()?' (atual)':''}</option>`).join('')}</select></div>
       <button type="button" class="btn btn-secondary btn-sm no-print" data-act="g-print" style="margin-left:auto">${ic('file')} Imprimir relatório</button></div>
-    ${sel?`<div class="notice">Mostrando apenas <b>${esc(sel.name)}</b> (${sel.students} estudantes). <button type="button" class="link-btn" data-act="g-school" data-id="todas">Ver todas as escolas</button></div>`:''}
+    ${selC?`<div class="notice">Mostrando apenas a turma <b>${selC.name}</b> (${selC.students} estudantes, ${selC.shift.toLowerCase()}). <button type="button" class="link-btn" data-act="g-class" data-id="">Ver a escola toda</button></div>`:''}
     ${kpis}
     <div class="g-grid">${evoHTML}${skHTML}</div>
     ${act}
     ${table}
-    <p class="xs muted">Na versão oficial, estes números viriam das leituras, sessões e respostas registradas pelos estudantes na plataforma, agrupados por escola e turma. O gestor vê apenas totais e médias, como prevê a política de privacidade.</p>
+    <p class="xs muted">Na versão oficial, estes números viriam das leituras, sessões e respostas registradas pelos estudantes na plataforma, agrupados por turma. A direção vê apenas totais e médias da própria escola, como prevê a política de privacidade.</p>
   </div>`;
 }
 function bindGestor(){
-  const s = $('#gSchool'), bm = $('#gBim');
-  if(s){ s.value = ui.gSchool || 'todas'; s.addEventListener('change', ()=>{ ui.gSchool = s.value; render(); $('#gSchool').focus(); }); }
+  const y = $('#gYear'), bm = $('#gBim');
+  if(y){ y.value = ui.gYear || 'todas'; y.addEventListener('change', ()=>{ ui.gYear = y.value; ui.gClass = ''; render(); $('#gYear').focus(); }); }
   if(bm){ bm.value = String(ui.gBim); bm.addEventListener('change', ()=>{ ui.gBim = +bm.value; render(); $('#gBim').focus(); }); }
 }
 
@@ -3037,7 +3040,7 @@ const actions = {
   'go-conquistas': () => { const e=document.getElementById('conquistas'); e&&e.scrollIntoView({behavior:'smooth',block:'start'}); },
   'notifs': () => openNotifs(), 'rules': () => openRules(), 'about': () => { closePopovers(); openAbout(); }, 'privacy': () => { closePopovers(); openPrivacy(); },
   'g-print': () => window.print(),
-  'g-school': el => { ui.gSchool = el.dataset.id; render(); window.scrollTo({ top:0, behavior:'smooth' }); },
+  'g-class': el => { ui.gClass = el.dataset.id; render(); window.scrollTo({ top:0, behavior:'smooth' }); },
   'notif-go': el => { const a = el.dataset.anchor; while(modalStack.length) closeModal(); go(el.dataset.to);
     setTimeout(()=>{ const t = a && document.getElementById(a); if(t){ t.scrollIntoView({ behavior:'smooth', block:'start' }); t.classList.add('flash'); setTimeout(()=>t.classList.remove('flash'), 1900); } }, 260); }, 'a11y-info': () => openModal({ title:'Acessibilidade', body:`<p>O Entrelinhas segue as recomendações do eMAG (Modelo de Acessibilidade em Governo Eletrônico).</p><ul class="small stack" style="margin:8px 0 0;padding-left:18px;gap:6px"><li><b>Tamanho da letra:</b> use A+ e A− no topo da página.</li><li><b>Alto contraste:</b> botão “Alto contraste” no topo da página. A escolha fica salva neste navegador.</li><li><b>Libras:</b> o tradutor VLibras, do Governo Federal, aparece no canto da tela e traduz textos selecionados para Libras.</li><li><b>Teclado e leitores de tela:</b> todas as funções podem ser usadas pelo teclado, com foco visível, rótulos e textos alternativos.</li></ul>` }),
   'reset': () => confirmBox({ title:'Restaurar demonstração?', text:'Livros, sessões, pontos, respostas e planejamento salvos neste navegador serão substituídos pelos dados de exemplo.', okLabel:'Restaurar', danger:true, onOk:()=>{ while(modalStack.length) closeModal(); state = buildDemo(); save(); render(); toast('Dados de demonstração restaurados.'); } }),
@@ -3064,7 +3067,7 @@ const actions = {
 /* Permissão por ação: além das rotas, cada ação da interface só executa para o perfil autorizado */
 const PUBLIC_ACTS = new Set(['go','go-home','menu','close-modal','about','privacy','a11y-info','pw-toggle','fill-demo']);
 const SHARED_ACTS = new Set(['profile','work','reset','logout']);
-const GESTOR_ACTS = new Set(['g-print','g-school']);
+const GESTOR_ACTS = new Set(['g-print','g-class']);
 const PROF_ACTS = new Set(['student','reco','reco-st','res-filter','res-go','plan','ct-year','filter-inc','gtab','tr-bim','tr-create','tr-st-add','tr-st-del','tr-q-add','tr-q-edit','tr-q-del']);
 function actionAllowed(act){
   if(PUBLIC_ACTS.has(act)) return true;
